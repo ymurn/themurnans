@@ -1,5 +1,5 @@
 /* 2026, month by month, in David's words: whole sentences from his posts,
-   cut down but never reworded. January to July so far.
+   cut down but never reworded. January to mid-September so far.
 
    The page is not linked from anywhere yet: 2026 carries "hidden": true in
    years/index.js until the year is over. Its trips are already on the home
@@ -20,16 +20,16 @@
 window.MW_YEAR = {
  "year": "2026",
  "from": 1,
- "to": 7,
+ "to": 9,
 
  "facts": [
   { "k": "A new citizen", "v": "10:30 am", "s": "February 4, at the courthouse in Brooklyn. Yinja came out a citizen and a Murnan." },
   { "k": "Big birthdays", "v": "30", "s": "Yinja turned 30 on June 10, in the redwoods at Muir Woods." },
-  { "k": "National parks", "v": "6", "s": "The Everglades, Congaree, Mammoth Cave, Kings Canyon, Sequoia and Yosemite, by July." },
+  { "k": "National parks", "v": "8", "s": "The Everglades, Congaree, Mammoth Cave, Kings Canyon, Sequoia, Yosemite, Shenandoah and Theodore Roosevelt, so far." },
   { "k": "Evergrain stops", "v": "3", "s": "The brewery on the drive home, in January, March and May." }
  ],
 
- "note": "January to July so far. The rest of the year, the Christmas card and the New Year's letter are still to come.",
+ "note": "January to mid-September so far. The rest of the year and the New Year's letter are still to come.",
 
  "months": [
   {
@@ -217,6 +217,84 @@ window.MW_YEAR = {
     { "src": "continued_trips/2026-07-vermont/2026-07-vermont-08.jpg", "cap": "Ridgelines from Camel's Hump" },
     { "src": "continued_trips/2026-07-vermont/2026-07-vermont-01.jpg", "cap": "The porch at Marsh-Billings-Rockefeller" },
     { "src": "continued_trips/2026-07-vermont/2026-07-vermont-09.jpg", "cap": "A rest on the way down" }
+   ]
+  },
+  {
+   "month": 8,
+   "trips": [
+    {
+     "dates": "July 31 to August 1",
+     "place": "The Thousand Islands, Singer Castle & Boldt Castle, NY",
+     "text": [
+      "Yinja’s parents came to visit, and after some time seeing NYC we took them Upstate! The first stop upstate was the Thousand Islands and from Alexandria Bay we did a boat tour! It was a lovely ride up the St Lawrence to  Singer Castle where we were treated to a very interesting and informative tour! The castle was extremely cool with some awesome rooms, secret passages, and epic views! From Singer Castle, the boat tour took us to Boldt Castle where we did a self guided tour of the grounds, which were definitely quite packed with people! Boldt Castle was definitely nice and the history about it being built for his wife who died before it was finished was neat to learn. It was this reason that the castle is unfinished on the upper floors."
+     ]
+    },
+    {
+     "dates": "August 2 to 4",
+     "place": "Finger Lakes Waterfalls, Corning, NY & Ricketts Glen, PA",
+     "text": [
+      "We took Yinja’s parents to see waterfalls! Taughannock, Buttermilk, Lucifer, Triphammer, and Itchaca! Letchworth’s High and Middle Falls, and all the falls in Rickett’s Glen State Park! Truly so many waterfalls! Before Letchworth we also took them to the Corning Museum of Glass. In addition to seeing all the glass artwork, we also watch many glass making shows and also toured the gift shop!"
+     ]
+    },
+    {
+     "dates": "August 3",
+     "place": "Niagara Falls, NY",
+     "text": [
+      "Surprise! We took Yinja’s parents on an unplanned (to them) trip to Niagara Falls! They were blown away by all the sights at the Falls, but we took them on the Cave of the Winds Tour. It starts obnoxiously slow, but it once you go down the elevator the slow start is absolutely paid off with ultra intimate, close, and drenching views of the American Falls! It was TRULY awesome! After Niagara we stopped at Brick Oven Pizza on Grand Island for some pizza that Yinja’s parents loved, and that wraps up the major stops of the Upstate trip!"
+     ]
+    },
+    {
+     "dates": "August 9 to 12",
+     "place": "Shenandoah, Luray Caverns, VA & Washington, DC",
+     "text": [
+      "To close out Yinja’s parents’ adventures in the USA, we took them to Washington DC! But before we did this, we stopped in Shenandoah National Park to take them along Skyline Drive! They took in the views and after seeing enough of them we drove to Luray Caverns where we did the cave tour! They absolutely loved the cave tour and it was as always a lovely cave tour. Following the Cave Tour, we took them to Buc-ee’s for a true American experience before heading north to DC.",
+      "In DC, we did a lot of fun things! Museums, the Zoo, sights and sounds! They saw so much and ate so much. Chercher, Ambar, Nandos’, it was all lovely and they enjoyed all the food they had. David is so happy that they really enjoyed Chercher! Everyone should love Ethiopian food! It was wonderful having them visit and we hope they enjoyed their time here as much as we enjoyed our time with them!"
+     ]
+    }
+   ],
+   "photos": [
+    { "src": "continued_trips/2026-08-thousand-islands/2026-08-thousand-islands-01.jpg", "cap": "On the boat tour, with Boldt Castle behind" },
+    { "src": "continued_trips/2026-08-thousand-islands/2026-08-thousand-islands-05.jpg", "cap": "With Yinja's parents at Singer Castle" },
+    { "src": "continued_trips/2026-08-niagara-falls/2026-08-niagara-falls-02.jpg", "cap": "Rain ponchos and a rainbow at the Cave of the Winds" },
+    { "src": "continued_trips/2026-08-finger-lakes/2026-08-finger-lakes-06.jpg", "cap": "At the foot of Taughannock Falls" },
+    { "src": "continued_trips/2026-08-luray-caverns/2026-08-luray-caverns-05.jpg", "cap": "Inside Luray Caverns" },
+    { "src": "continued_trips/2026-08-dc/2026-08-dc-03.jpg", "cap": "At the Washington Monument, Washington, DC" }
+   ],
+   "folders": ["2026-08-letchworth", "2026-08-ricketts-glen", "2026-08-shenandoah"]
+  },
+  {
+   "month": 9,
+   "trips": [
+    {
+     "dates": "September 12",
+     "place": "Theodore Roosevelt National Park & Medora, ND",
+     "text": [
+      "David has always said he wanted to visit the Badlands. So, four years after planning a potential trip to the Black Hills, we finally did it! First things first, we traveled from Bismarck to Medora! But before getting to Medora, we stopped at the Painted Canyon Visitor Center at Teddy Roosevelt National Park! There, we looked at the extremely colorful views of the hills and even did a hike! We traveled through the town and entered Teddy Roosevelt National Park and began the scenic drive within the South Unit! We first were treated to Prairie Dog Metropolis before crossing over I-94 into a wonderland of colorful hills and amazing views. We even got to see buffalo! After taking in all the sights in the South Unit, we continued to our hotel in Medora and then had our first dinner at Theodore’s Dining Room, which honestly was truly an amazing dinner experience."
+     ]
+    },
+    {
+     "dates": "September 13 to 14",
+     "place": "The North Unit, ND, Bear Butte & Spearfish Canyon, SD",
+     "text": [
+      "On Day 2, we drove to the Petrified Forest Trail in the South Unit of Teddy Roosevelt National Park! After the forest hike, we decided to jaunt 20 miles west into Montana to say we’ve been there before heading north to Watford City for a nice lunch at Stonehome Brewing Company. After lunch, we continued to the North Unit of Teddy Roosevelt National Park and made a beeline for the Caprock Coulee trail. The Caprock Coulee trail starts off so very boring. This boring trail eventually gets to some of, if not the most epic views in Teddy Roosevelt National Park! We then headed back to Medora for one more amazing meal at Theodore's then called it a night.",
+      "The next morning we headed south and did a hike at Bear Butte in South Dakota where the wind was howling and it got to a narrow section where the wind was so strong we elected not to continue. Nonetheless, it was a very nice hike and afterwards we traveled to the town of Spearfish where we had a very nice lunch at Spearfish Brewing Company. After lunch, we drove into the Spearfish Canyon and checked into the lodge for the night, and then saw some pretty waterfalls, a nice view of the canyon, some bighorn sheep, and had a lovely dinner inclusive of some truly amazing country fried steak."
+     ]
+    },
+    {
+     "dates": "September 15",
+     "place": "Devils Tower, WY & Deadwood, SD",
+     "text": [
+      "We started Day 3 at the Spearfish Canyon Lodge restaurant. There, we learned that the amazing country fried steak from dinner was also an amazing breakfast option that was substantially cheaper, had a larger serving that included eggs, and some awesome gravy. After having the morning start amazingly at breakfast, we continued into Wyoming and visited Devils Tower National Monument. The tower is truly an impressive monolith, and even though we never saw a UFO arrive, we did see some amazing views of not only the tower but also the valley around the tower. We did some very nice hikes, and after those hikes, we continued south into the Black Hills. First, we stopped at Wonderland Cave which was clearly a tourist trap but a little cute.  We then traveled to Deadwood and walked around. After Deadwood, we visited Lead, South Dakota and visited the mining history museum. Then, we drove to Hill City, SD, had beer at the Lost Canyon Brewing Company Taproom, then called it a night."
+     ]
+    }
+   ],
+   "photos": [
+    { "src": "continued_trips/2026-09-theodore-roosevelt/2026-09-theodore-roosevelt-06.jpg", "cap": "In the South Unit of Theodore Roosevelt National Park" },
+    { "src": "continued_trips/2026-09-theodore-roosevelt/2026-09-theodore-roosevelt-05.jpg", "cap": "A buffalo in the South Unit" },
+    { "src": "continued_trips/2026-09-theodore-roosevelt/2026-09-theodore-roosevelt-09.jpg", "cap": "Scrambling on the Caprock Coulee trail" },
+    { "src": "continued_trips/2026-09-theodore-roosevelt/2026-09-theodore-roosevelt-13.jpg", "cap": "Dinner at Theodore's in Medora", "pos": "60% 50%" },
+    { "src": "continued_trips/2026-09-bear-butte-spearfish/2026-09-bear-butte-spearfish-04.jpg", "cap": "Spearfish Falls in Spearfish Canyon" },
+    { "src": "continued_trips/2026-09-devils-tower-deadwood/2026-09-devils-tower-deadwood-04.jpg", "cap": "At Devils Tower" }
    ]
   }
  ]
