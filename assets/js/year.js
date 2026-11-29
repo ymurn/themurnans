@@ -319,9 +319,9 @@
   }
 
   /* ── The end of the page ───────────────────────────────────────────────
-     The same band every long page on the site ends on: the four cards, one
-     a year, and the two things we would rather someone did next. It is
-     assets/js/closing.js, shared with the trip pages. */
+     The same band every long page on the site ends on: the next year's card,
+     big, every year as a row of links, and the two things we would rather
+     someone did next. It is assets/js/closing.js, shared with the trip pages. */
 
   function renderClosing() {
     const host = $('#closing');
@@ -329,8 +329,7 @@
     window.MW_CLOSING(host, {
       here: Y.year,
       k: 'After the Wedding',
-      title: 'Every year since.',
-      text: "One page a year since the wedding, each of them David's posts as he wrote them. Or start with the days that got a page of their own."
+      title: 'Keep reading.'
     });
   }
 

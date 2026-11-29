@@ -351,7 +351,7 @@ window.MW_TRIP = {
  "closing": {
   "years": true,
   "k": "After the honeymoon",
-  "title": "Every year since.",
+  "title": "Keep reading.",
   "text": "We flew home to Brooklyn and the years kept going. One page a year, each of them David's posts as he wrote them."
  }
 };
