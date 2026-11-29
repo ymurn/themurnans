@@ -205,11 +205,12 @@ band 30% of the screen tall, zoomed in on the day you're reading, that tucks awa
 after the last day. Its **Whole route** button opens the full trip in a window. October to December follow
 month by month, the same as 2023 onward. A month with no trip shows greyed out in the bar.
 
-**The end of every year page** is the same band, built by **`assets/js/closing.js`**: the
-four Christmas cards, one a year, each opening that year's timeline, and the two things we
-would rather someone did next, **View highlights** and **Follow @themurnans**. The trip
-pages end on it too (a trip file asks for it with `"closing": { "years": true }`), so
-adding a year to `years/index.js` puts its card on the foot of every one of them.
+**The end of every year page** is the same band, built by **`assets/js/closing.js`**: **Keep
+reading.**, with the next year's Christmas card big (the year before, on the newest year),
+every year as a row of links under it, and the two things we would rather someone did next
+as text links, **View highlights** and **Follow @themurnans**. The trip pages end on it too
+(a trip file asks for it with `"closing": { "years": true }`, and its card is the first
+year), so adding a year to `years/index.js` puts it on the foot of every one of them.
 
 **The maps.** Every year page draws a map of where that year's photographs were taken, and
 The Long Way Round draws the same map beside its chapters. On a
@@ -301,7 +302,7 @@ sips -m "/System/Library/ColorSync/Profiles/sRGB Profile.icc" -s format jpeg -s 
 The home page's **Since 2022** section is built from the same `index.js`, so the new
 year's card turns up there by itself, with the "Latest" sticker moved onto it.
 
-The newest year's page ends with the earlier years' cards instead of a next one, and
+The newest year's page ends on the year before it instead of a next one, and
 every **After the Wedding** link opens on the newest year: the nav and footer on every
 page, the fourth door on the home page, The Long Way Round and Our Big Day. So once
 2026 is added, search the HTML files for `href="2025.html"` and change each to
