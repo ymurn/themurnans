@@ -39,7 +39,7 @@
 .ny__line { position: relative; display: block; width: var(--wide); height: 1.1em; margin-inline: auto; }
 .ny__line > * { position: absolute; left: var(--x); top: var(--y); width: var(--w); max-width: none; height: auto; }
 .ny__ltr { cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.ny__six { height: var(--h) !important; overflow: hidden; opacity: 0; pointer-events: none; }
+.ny__six { height: var(--h) !important; overflow: hidden; visibility: hidden; pointer-events: none; }
 .ny__six img { display: block; width: 400%; max-width: none; height: 100%; }
 .ny__crumbs { height: var(--h) !important; opacity: 0; pointer-events: none; }
 .ny__crumbs::before { content: ""; position: absolute; left: 50%; top: 50%; width: 1.5em; height: 1.5em; margin: -.75em; background: url("../art/newyear/crumbs.webp") 50% / contain no-repeat; }
@@ -160,12 +160,16 @@ html.is-at-cinema { overflow: hidden; }
     .ny__cookie { --at: calc(1s + var(--i) * .15s); }
     .ny__cookie img { animation: ny-land .62s var(--at) both; }
     .ny__cookie::before { animation: ny-puff .8s calc(var(--at) + .26s) var(--ease) both; }
-    /* three bites, and the 7. --eat is when it starts: newyear.js has it too */
-    .ny__title { --eat: 3.3s; }
-    .ny__title .ny__six { animation: ny-there 1.05s var(--eat) step-end both, ny-jolt .35s var(--eat) 3 both, ny-land .6s calc(.15s + var(--n) * .055s) backwards; }
-    .ny__title .ny__six img { animation: ny-bites 1.05s var(--eat) step-end both; }
-    .ny__title .ny__crumbs { animation: ny-crumbs .35s var(--eat) 3 both; }
-    .ny__title .ny__seven { animation: ny-land .7s calc(var(--eat) + 1.15s) both; }
+    /* The 6, then the 7. Which one is there, and how much of the 6, is only ever
+       switched by newyear.js (data-bite), never faded: an iPhone lets
+       go of an opacity that two animations share, and the 6 vanished uneaten. */
+    .ny__six { animation: ny-land .6s calc(.15s + var(--n) * .055s) backwards; }
+    .ny__title .ny__seven { animation: none; }
+    [data-bite] .ny__six { visibility: visible; }
+    [data-bite] .ny__seven { visibility: hidden; }
+    [data-bite="1"] .ny__six img { transform: translateX(-25%); }
+    [data-bite="2"] .ny__six img { transform: translateX(-50%); }
+    [data-bite="3"] .ny__six img { transform: translateX(-75%); }
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -180,11 +184,6 @@ html.is-at-cinema { overflow: hidden; }
   18%  { opacity: 1; }
   44%  { translate: 0 0; scale: 1; animation-timing-function: var(--ease); }
   60%  { scale: 1.035 .965; }
-  100% { translate: 0 0; scale: 1; }
+  100% { opacity: 1; translate: 0 0; scale: 1; }
 }
 @keyframes ny-puff { 0% { opacity: 0; scale: .55; } 18% { opacity: .95; } 100% { opacity: 0; scale: 1.14; } }
-/* gone a beat before the end: Safari never applies a step that lands on 100% */
-@keyframes ny-there { 0%, 95% { opacity: 1; visibility: visible; } 96%, 100% { opacity: 0; visibility: hidden; } }
-@keyframes ny-bites { 0% { transform: translateX(-25%); } 33.3% { transform: translateX(-50%); } 66.6%, 100% { transform: translateX(-75%); } }
-@keyframes ny-jolt { 0% { translate: 0 0; rotate: 0deg; } 20% { translate: -.05em .02em; rotate: -7deg; } 55% { translate: .015em 0; rotate: 2deg; } }
-@keyframes ny-crumbs { 0% { opacity: 0; scale: .4; } 15% { opacity: 1; } 100% { opacity: 0; scale: 1.15; translate: .1em .25em; } }

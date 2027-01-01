@@ -150,25 +150,42 @@
     return { run: on => { cancelAnimationFrame(raf); if (on && !calm) { last = performance.now(); raf = requestAnimationFrame(step); } } };
   })();
 
-  if (calm) { pause.hidden = true; return; }
+  const title = $('.ny__title');
+  if (calm) { pause.hidden = true; title.removeAttribute('data-bite'); return; }
 
   /* ── The letters ─────────────────────────────────────────────────────── */
-  const title = $('.ny__title'), letters = $$('.ny__ltr'), seven = $('.ny__seven');
+  const letters = $$('.ny__ltr'), six = $('.ny__six'), seven = $('.ny__seven'), crumbs = $('.ny__crumbs');
   const hop = (l, delay = 0, up = .16) => l.animate([
     { translate: '0 0', scale: '1 1', rotate: '0deg', easing: 'cubic-bezier(.2, .7, .4, 1)' },
     { offset: .4, translate: `0 ${-up}em`, scale: '.97 1.04', rotate: `${(letters.indexOf(l) % 2 ? 1 : -1) * up * 30}deg`, easing: 'cubic-bezier(.6, 0, .9, .5)' },
     { offset: .7, translate: '0 0', scale: '1.06 .93', rotate: '0deg', easing: 'ease-out' },
     { translate: '0 0', scale: '1 1', rotate: '0deg' }], { duration: 560, delay });
   const wave = () => letters.forEach((l, i) => hop(l, i * 38, .1));
-  // the bites and the 7 again: the same animations, wound back to where they start
-  const EATING = ['ny-there', 'ny-jolt', 'ny-bites', 'ny-crumbs'];
-  const eat = () => title.getAnimations({ subtree: true }).forEach(a => {
-    if (!EATING.includes(a.animationName) && !(a.animationName === 'ny-land' && a.effect.target === seven)) return;
-    a.currentTime = 3300;                    // --eat, in newyear.css
-    a.play();
-  });
+
+  /* Three bites, and the last piece goes in a puff of crumbs as the 7 starts to
+     drop, so the two are never there together. What shows is switched here; the
+     animations only shake it. */
+  const BITE = 350, DROPS = 3 * BITE;
+  const JOLT = [{ translate: '0 0', rotate: '0deg' }, { offset: .2, translate: '-.05em .02em', rotate: '-7deg' }, { offset: .55, translate: '.015em 0', rotate: '2deg' }, { translate: '0 0', rotate: '0deg' }];
+  const BURST = [{ opacity: 0, scale: .4, translate: '0 0' }, { offset: .15, opacity: 1, scale: .55, translate: '0 0' }, { opacity: 0, scale: 1.15, translate: '.1em .25em' }];
+  const FALL = [
+    { opacity: 0, translate: '0 -26%', scale: '1.55 1.55', easing: 'cubic-bezier(.55, 0, .9, .55)' },
+    { offset: .18, opacity: 1 },
+    { offset: .44, translate: '0 0', scale: '1 1', easing: 'ease-out' },
+    { offset: .6, scale: '1.035 .965' },
+    { opacity: 1, translate: '0 0', scale: '1 1' }];
+  let eating = false;
+  const eat = (after = 0) => {
+    if (eating) return;
+    eating = true;
+    const at = (ms, what) => setTimeout(what, after + ms);
+    title.dataset.bite = 0;
+    [1, 2, 3].forEach((k, i) => at(i * BITE, () => { title.dataset.bite = k; six.animate(JOLT, BITE); crumbs.animate(BURST, BITE); }));
+    at(DROPS, () => { title.removeAttribute('data-bite'); seven.animate(FALL, 700); crumbs.animate(BURST, BITE); });
+    at(DROPS + 700, () => { eating = false; begin(); });
+  };
   letters.forEach(l => {
-    l.addEventListener('click', () => { if (l === seven && begun) eat(); else hop(l); });
+    l.addEventListener('click', () => { if (l === seven && begun) eat(260); else hop(l); });
     l.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && begun && l !== seven) hop(l, 0, .1); });
   });
 
@@ -378,6 +395,14 @@
     wave();
     wait(1900);
   };
-  seven.addEventListener('animationend', begin);
-  setTimeout(begin, 12000);
+  // the 6 lands, sits a moment, and somebody gets to it. Not behind the curtain,
+  // and not in a tab nobody is looking at.
+  const root = document.documentElement;
+  const up = () => root.classList.contains('curtain-seen') || (!root.classList.contains('is-curtained') && !document.querySelector('.curtain:not(.is-up)'));
+  const landed = () => { if (!begun && up() && !document.hidden && !six.getAnimations().length) eat(1300); };
+  six.addEventListener('animationend', landed);
+  document.addEventListener('visibilitychange', landed);
+  landed();                                  // it may have been in before this file was
+  const late = () => { if (begun) return; landed(); setTimeout(late, 12000); };
+  setTimeout(late, 12000);
 })();
