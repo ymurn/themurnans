@@ -1,15 +1,12 @@
 /* 2026, month by month, in David's words: whole sentences from his posts,
-   cut down but never reworded. January to mid-September so far.
+   cut down but never reworded. The one exception: a trip marked "draft": true
+   is short placeholder copy, not his, written from the photographs to hold the
+   place until his post is in. Swap in his words and take "draft" out.
 
-   The page is not linked from anywhere yet: 2026 carries "hidden": true in
-   years/index.js until the year is over. Its trips are already on the home
-   page's map, built from this file by tools/build-memories.mjs.
-
-   "to" is the last month the bar shows while the year is still running; take
-   it out once December is written. A month's "label" replaces the "One trip"
-   count beside its name, for a month whose entry is not a trip. A trip's
-   "highlight" is the page that tells it at length, which is where the map on
-   the home page sends people for it while this page is hidden.
+   A month's "label" replaces the "One trip" count beside its name, for a
+   month whose entry is not a trip. A trip's "highlight" is the page that tells
+   it at length; the home page's map would send people there if this year were
+   ever hidden again (see years/index.js).
 
    Photos: each slot is { "src": "...", "cap": "..." }. "src" is a picture in
    assets/photos/2026/, or a path from assets/ like
@@ -20,16 +17,15 @@
 window.MW_YEAR = {
  "year": "2026",
  "from": 1,
- "to": 9,
 
  "facts": [
   { "k": "A new citizen", "v": "10:30 am", "s": "February 4, at the courthouse in Brooklyn. Yinja came out a citizen and a Murnan." },
   { "k": "Big birthdays", "v": "30", "s": "Yinja turned 30 on June 10, in the redwoods at Muir Woods." },
-  { "k": "National parks", "v": "8", "s": "The Everglades, Congaree, Mammoth Cave, Kings Canyon, Sequoia, Yosemite, Shenandoah and Theodore Roosevelt, so far." },
+  { "k": "National parks", "v": "10", "s": "From the Everglades in January to the Badlands in September." },
   { "k": "Evergrain stops", "v": "3", "s": "The brewery on the drive home, in January, March and May." }
  ],
 
- "note": "January to mid-September so far. The rest of the year and the New Year's letter are still to come.",
+ "note": "The words for Wind Cave, the Badlands and October are placeholders until David's posts are in.",
 
  "months": [
   {
@@ -118,7 +114,7 @@ window.MW_YEAR = {
      "dates": "April 17 to 20",
      "place": "Cincinnati, OH & Mammoth Cave, KY",
      "text": [
-      "We returned to Cincinnati for David’s birthday! Once there, we joined Eric, Jen, and Sully at the Cincinnati Zoo! We enjoyed the zoo with them and then had a nice dinner and beer at Shift in Bright.",
+      "We returned to Cincinnati for David’s birthday! Once there, we joined Eric and Jen at the Cincinnati Zoo! We enjoyed the zoo with them and then had a nice dinner and beer at Shift in Bright.",
       "Mammoth Cave! We did the River Styx tour and then the Violet City Lantern Tour, which honestly was really cool touring the caves by lantern. It was a fun trip, and we really enjoyed our time back in Cincinnati/KY!"
      ]
     }
@@ -264,38 +260,135 @@ window.MW_YEAR = {
   },
   {
    "month": 9,
+   "label": "One road trip",
    "trips": [
     {
-     "dates": "September 12",
+     "dates": "September 12 to 13",
      "place": "Theodore Roosevelt National Park & Medora, ND",
      "text": [
-      "David has always said he wanted to visit the Badlands. So, four years after planning a potential trip to the Black Hills, we finally did it! First things first, we traveled from Bismarck to Medora! But before getting to Medora, we stopped at the Painted Canyon Visitor Center at Teddy Roosevelt National Park! There, we looked at the extremely colorful views of the hills and even did a hike! We traveled through the town and entered Teddy Roosevelt National Park and began the scenic drive within the South Unit! We first were treated to Prairie Dog Metropolis before crossing over I-94 into a wonderland of colorful hills and amazing views. We even got to see buffalo! After taking in all the sights in the South Unit, we continued to our hotel in Medora and then had our first dinner at Theodore’s Dining Room, which honestly was truly an amazing dinner experience."
+      "David has always said he wanted to visit the Badlands. So, four years after planning a potential trip to the Black Hills, we finally did it! We first were treated to Prairie Dog Metropolis before crossing over I-94 into a wonderland of colorful hills and amazing views. We even got to see buffalo! The Caprock Coulee trail starts off so very boring. This boring trail eventually gets to some of, if not the most epic views in Teddy Roosevelt National Park!"
      ]
     },
     {
-     "dates": "September 13 to 14",
-     "place": "The North Unit, ND, Bear Butte & Spearfish Canyon, SD",
+     "dates": "September 14 to 15",
+     "place": "Bear Butte & Spearfish Canyon, SD & Devils Tower, WY",
      "text": [
-      "On Day 2, we drove to the Petrified Forest Trail in the South Unit of Teddy Roosevelt National Park! After the forest hike, we decided to jaunt 20 miles west into Montana to say we’ve been there before heading north to Watford City for a nice lunch at Stonehome Brewing Company. After lunch, we continued to the North Unit of Teddy Roosevelt National Park and made a beeline for the Caprock Coulee trail. The Caprock Coulee trail starts off so very boring. This boring trail eventually gets to some of, if not the most epic views in Teddy Roosevelt National Park! We then headed back to Medora for one more amazing meal at Theodore's then called it a night.",
-      "The next morning we headed south and did a hike at Bear Butte in South Dakota where the wind was howling and it got to a narrow section where the wind was so strong we elected not to continue. Nonetheless, it was a very nice hike and afterwards we traveled to the town of Spearfish where we had a very nice lunch at Spearfish Brewing Company. After lunch, we drove into the Spearfish Canyon and checked into the lodge for the night, and then saw some pretty waterfalls, a nice view of the canyon, some bighorn sheep, and had a lovely dinner inclusive of some truly amazing country fried steak."
+      "The next morning we headed south and did a hike at Bear Butte in South Dakota where the wind was howling and it got to a narrow section where the wind was so strong we elected not to continue. Devil’s Tower was a very cool place to visit. The tower is truly an impressive monolith, and even though we never saw a UFO arrive, we did see some amazing views of not only the tower but also the valley around the tower."
      ]
     },
     {
-     "dates": "September 15",
-     "place": "Devils Tower, WY & Deadwood, SD",
+     "dates": "September 16",
+     "place": "Mount Rushmore, Crazy Horse & the Needles Highway, SD",
      "text": [
-      "We started Day 3 at the Spearfish Canyon Lodge restaurant. There, we learned that the amazing country fried steak from dinner was also an amazing breakfast option that was substantially cheaper, had a larger serving that included eggs, and some awesome gravy. After having the morning start amazingly at breakfast, we continued into Wyoming and visited Devils Tower National Monument. The tower is truly an impressive monolith, and even though we never saw a UFO arrive, we did see some amazing views of not only the tower but also the valley around the tower. We did some very nice hikes, and after those hikes, we continued south into the Black Hills. First, we stopped at Wonderland Cave which was clearly a tourist trap but a little cute.  We then traveled to Deadwood and walked around. After Deadwood, we visited Lead, South Dakota and visited the mining history museum. Then, we drove to Hill City, SD, had beer at the Lost Canyon Brewing Company Taproom, then called it a night."
+      "After Mount Rushmore, we visited the Crazy Horse Memorial. From Prairie Dog taproom, we drove down the Iron Mountain Highway and David was infatuated with the loops along the road! After Iron Mountain, we traveled to the Needles Highway and that drive was quite impressive."
+     ]
+    },
+    {
+     "dates": "September 17 to 18",
+     "place": "Jewel Cave, Sylvan Lake & Black Elk Peak, SD",
+     "text": [
+      "Jewels! Well, gypsum crystals really. Jewel Cave had a lot of them, and we saw a lot of interesting formations in the Cave! The next morning, we had a quick breakfast at the lodge and then began our hike into the Black Elk Wilderness. As we ascended, we saw many amazing sights and views, but the highlight was absolutely at the top of the trail which happens to be the summit of Black Elk Peak, the tallest mountain in South Dakota."
+     ]
+    },
+    {
+     "dates": "September 18 to 21",
+     "place": "Wind Cave & the Badlands, SD, Scotts Bluff, NE & Fort Laramie, WY",
+     "draft": true,
+     "text": [
+      "From Black Elk Peak we went underground again at Wind Cave, then spent a full day in the Badlands. The next day took us to Agate Fossil Beds and Scotts Bluff in Nebraska and Fort Laramie in Wyoming, with a rainbow on the drive north. We finished where we started, back among the buffalo at Theodore Roosevelt."
      ]
     }
    ],
    "photos": [
-    { "src": "continued_trips/2026-09-theodore-roosevelt/2026-09-theodore-roosevelt-06.jpg", "cap": "In the South Unit of Theodore Roosevelt National Park" },
-    { "src": "continued_trips/2026-09-theodore-roosevelt/2026-09-theodore-roosevelt-05.jpg", "cap": "A buffalo in the South Unit" },
-    { "src": "continued_trips/2026-09-theodore-roosevelt/2026-09-theodore-roosevelt-09.jpg", "cap": "Scrambling on the Caprock Coulee trail" },
-    { "src": "continued_trips/2026-09-theodore-roosevelt/2026-09-theodore-roosevelt-13.jpg", "cap": "Dinner at Theodore's in Medora", "pos": "60% 50%" },
-    { "src": "continued_trips/2026-09-bear-butte-spearfish/2026-09-bear-butte-spearfish-04.jpg", "cap": "Spearfish Falls in Spearfish Canyon" },
-    { "src": "continued_trips/2026-09-devils-tower-deadwood/2026-09-devils-tower-deadwood-04.jpg", "cap": "At Devils Tower" }
+    { "src": "continued_trips/2026-09-theodore-roosevelt/2026-09-theodore-roosevelt-09.jpg", "cap": "Scrambling on the Caprock Coulee trail", "pos": "85% 50%" },
+    { "src": "continued_trips/2026-09-devils-tower-deadwood/2026-09-devils-tower-deadwood-04.jpg", "cap": "At Devils Tower" },
+    { "src": "continued_trips/2026-09-custer-black-elk-peak/2026-09-custer-black-elk-peak-05.jpg", "cap": "Cathedral Spires, off the Needles Highway", "pos": "35% 50%" },
+    { "src": "continued_trips/2026-09-custer-black-elk-peak/2026-09-custer-black-elk-peak-19.jpg", "cap": "On top of Black Elk Peak", "pos": "95% 50%" },
+    { "src": "continued_trips/2026-09-badlands/2026-09-badlands-08.jpg", "cap": "A bison in the Badlands" },
+    { "src": "continued_trips/2026-09-scotts-bluff-fort-laramie/2026-09-scotts-bluff-fort-laramie-04.jpg", "cap": "A covered wagon at Scotts Bluff", "pos": "30% 50%" }
+   ],
+   "folders": ["2026-09-bear-butte-spearfish", "2026-09-rushmore-crazy-horse", "2026-09-jewel-cave", "2026-09-wind-cave"]
+  },
+  {
+   "month": 10,
+   "trips": [
+    {
+     "dates": "October 17 to 18",
+     "place": "Shenandoah National Park, VA",
+     "draft": true,
+     "text": [
+      "We went back to Shenandoah for the fall color! We drove Skyline Drive with the leaves turning, hiked to the top of Hawksbill, the highest peak in the park, and stopped at Dark Hollow Falls."
+     ]
+    },
+    {
+     "dates": "October 31",
+     "place": "The Finger Lakes, NY",
+     "draft": true,
+     "text": [
+      "We spent Halloween in the Finger Lakes, with the hills all red and orange. We took in the view at Treman State Park and ended the day beside Cayuga Lake at Taughannock."
+     ]
+    }
+   ],
+   "photos": [
+    { "src": "continued_trips/2026-10-shenandoah/2026-10-shenandoah-03.jpg", "cap": "An overlook on Skyline Drive, Shenandoah", "pos": "45% 50%" },
+    { "src": "continued_trips/2026-10-shenandoah/2026-10-shenandoah-05.jpg", "cap": "On top of Hawksbill, Shenandoah", "pos": "95% 50%" },
+    { "src": "continued_trips/2026-10-shenandoah/2026-10-shenandoah-06.jpg", "cap": "Dark Hollow Falls, Shenandoah" },
+    { "src": "continued_trips/2026-10-finger-lakes/2026-10-finger-lakes-02.jpg", "cap": "Fall color in the Finger Lakes" },
+    { "src": "continued_trips/2026-10-finger-lakes/2026-10-finger-lakes-03.jpg", "cap": "A red maple near Cayuga Lake" }
    ]
+  },
+  {
+   "month": 11,
+   "label": "Thanksgiving",
+   "trips": [
+    {
+     "place": "Atlanta, GA & Little River Canyon, AL",
+     "text": [
+      "As we entered the Holiday Season, we spent Thanksgiving in Georgia and saw our Aunt Maureen, Uncle Dan, and cousins Brock, Carissa, Hadley and Hannah! We also hiked a bit in Little River National Preserve and did a Cave Tour at Cathedral Caverns in Alabama! Finally, we spent a day in Atlanta and did various touristy things such as the Zoo (pandas!), World of Coke, and Georgia Aquarium!"
+     ]
+    }
+   ],
+   "photos": [
+    { "src": "continued_trips/2026-11-atlanta/2026-11-atlanta-01.jpg", "cap": "Dinner near Atlanta", "pos": "55% 50%" },
+    { "src": "continued_trips/2026-11-atlanta/2026-11-atlanta-03.jpg", "cap": "The panda at Zoo Atlanta", "pos": "80% 50%" },
+    { "src": "continued_trips/2026-11-atlanta/2026-11-atlanta-05.jpg", "cap": "A beluga at the Georgia Aquarium", "pos": "50% 45%" },
+    { "src": "continued_trips/2026-11-alabama/2026-11-alabama-01.jpg", "cap": "The falls at Little River Canyon" },
+    { "src": "continued_trips/2026-11-alabama/2026-11-alabama-05.jpg", "cap": "Inside Cathedral Caverns, Alabama" },
+    { "src": "continued_trips/2026-11-blue-ridge/2026-11-blue-ridge-02.jpg", "cap": "On the Blue Ridge in Virginia", "pos": "70% 50%" }
+   ]
+  },
+  {
+   "month": 12,
+   "label": "The holidays",
+   "trips": [
+    {
+     "place": "Cincinnati, OH, New Orleans, LA & Savannah, GA",
+     "text": [
+      "For Christmastime, we returned to Cincinnati to see family and friends! We also got to run a lot on the Shaker Trace trail as the weather was great on Monday and Tuesday before Christmas! After Christmas, we headed south to Louisiana and had a bit of a bayou adventure doing swamp tours, the Tobasco Factory tour, and eating our way through New Orleans! We then drove east along the Gulf Coast to see the beach sights before doing a trail and glass bottom boat tour near Gainesville Florida! Finally, we are ringing in 2027 in Savannah!"
+     ]
+    }
+   ],
+   "photos": [
+    { "src": "continued_trips/2026-12-cincy/2026-12-cincy-04.jpg", "cap": "Christmas Eve lunch with family in Cincinnati", "pos": "50% 72%" },
+    { "src": "continued_trips/2026-12-honey-island-swamp/2026-12-honey-island-swamp-02.jpg", "cap": "Two raccoons on the swamp tour outside New Orleans", "pos": "45% 60%" },
+    { "src": "continued_trips/2026-12-lake-martin-avery-island/2026-12-lake-martin-avery-island-02.jpg", "cap": "Cypress trees on Lake Martin, Louisiana", "pos": "80% 50%" },
+    { "src": "continued_trips/2026-12-new-orleans/2026-12-new-orleans-08.jpg", "cap": "Bourbon Street, New Orleans" },
+    { "src": "continued_trips/2026-12-new-orleans/2026-12-new-orleans-07.jpg", "cap": "Dinner at Mr. B's Bistro, New Orleans", "pos": "65% 50%" },
+    { "src": "continued_trips/2026-12-gulf-coast/2026-12-gulf-coast-01.jpg", "cap": "White sand at Pensacola Beach, Florida", "pos": "60% 50%" }
+   ],
+   "folders": ["2026-12-tupelo"]
   }
- ]
+ ],
+
+ "letter": {
+  "date": "January 1, 2027",
+  "place": "Savannah, GA",
+  "title": "A letter from the Murnan Family",
+  "envelope": true,
+  "paras": [
+   "Happy 2027! Over the last year, the biggest event of the year occurred on February 4th, when Yinja both became a Murnan and a Citizen! Our newest nephew entered the world! He is truly a cutie! Yinja also turned 30 this year and he finally got to see Yosemite, amongst many other natural beauties in California for his birthday trip! On top of all this, Yinja’s parents came to visit in August and we took them on many trips, but the best two for them was a surprise trip to Niagara Falls where we did the Cave of the Winds tour (highly recommended), and also a tour of Luray Caverns!",
+   "We also did other fun trips this year, including a Memorial Day Weekend trip to San Diego where we got to meet up at the zoo with David’s brother Jake and his partner Matt (after a very eventful flight to SAN the night before), a fun 4th of July weekend trip to Vermont, a Black Hills trip full of sights, caves, and wildlife, and fall! Towards the end of the year we got to see family and friends both in Georgia and Cincinnati!",
+   "Here’s to a great 2027! May it be filled with friends, family, and plenty of adventures!"
+  ]
+ }
 };

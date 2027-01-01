@@ -41,7 +41,7 @@ body[data-page="year"] { --page: var(--wine-3); --page-ink: var(--wine); }
   rotate: 1.6deg;
   transition: rotate .7s var(--ease);
 }
-.ycover:hover { rotate: 0deg; }
+@media (hover: hover) { .ycover:hover { rotate: 0deg; } }
 .ycover__frame {
   position: relative;
   display: block;
@@ -54,7 +54,7 @@ body[data-page="year"] { --page: var(--wine-3); --page-ink: var(--wine); }
   transition: translate .45s var(--ease), box-shadow .45s var(--ease);
 }
 .ycover__frame[data-shot] { cursor: zoom-in; }
-.ycover__frame:hover { translate: 4px 4px; box-shadow: 8px 8px 0 var(--off, var(--gold)); }
+@media (hover: hover) { .ycover__frame:hover { translate: 4px 4px; box-shadow: 8px 8px 0 var(--off, var(--gold)); } }
 .ycover__frame img { width: 100%; height: 100%; object-fit: cover; }
 .ycover__cap {
   display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;
@@ -67,6 +67,7 @@ body[data-page="year"] { --page: var(--wine-3); --page-ink: var(--wine); }
 
 .ydeck { grid-area: deck; align-self: start; margin-top: clamp(2rem, 3.5vw, 3rem); }
 .ydeck__label { margin: 0 0 1.1rem; font-size: .64rem; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: var(--ink-3); }
+.ydeck .is-narrow { display: none; }
 .ydeck__list {
   list-style: none; margin: 0; padding: 0;
   display: grid;
@@ -90,12 +91,12 @@ body[data-page="year"] { --page: var(--wine-3); --page-ink: var(--wine); }
   transition: rotate .5s var(--ease), translate .5s var(--ease), box-shadow .5s var(--ease);
 }
 .ydeck__pic img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
-a.ydeck__card:hover .ydeck__pic,
 a.ydeck__card:focus-visible .ydeck__pic { rotate: 0deg; translate: 0 -6px; box-shadow: 6px 10px 0 var(--off, var(--blue)); }
-a.ydeck__card:hover .ydeck__pic img { transform: scale(1.05); }
+@media (hover: hover) { a.ydeck__card:hover .ydeck__pic { rotate: 0deg; translate: 0 -6px; box-shadow: 6px 10px 0 var(--off, var(--blue)); } }
+@media (hover: hover) { a.ydeck__card:hover .ydeck__pic img { transform: scale(1.05); } }
 .ydeck__year { font-family: var(--display); font-size: 1.2rem; line-height: 1; }
 .ydeck__name { font-size: .74rem; line-height: 1.35; color: var(--ink-3); text-wrap: balance; }
-a.ydeck__card:hover .ydeck__year { color: var(--page-ink); }
+@media (hover: hover) { a.ydeck__card:hover .ydeck__year { color: var(--page-ink); } }
 
 /* the card for the page you're on lies flat, with a sticker on it */
 .ydeck__card.is-here .ydeck__pic { rotate: 0deg; }
@@ -120,7 +121,7 @@ a.ydeck__card:hover .ydeck__year { color: var(--page-ink); }
 .ybar .yearbar__list { flex: none; }
 .ybar .yearbtn { padding-inline: .85em; }
 .yearbtn--empty { color: var(--ink-3); opacity: .45; cursor: default; }
-.yearbtn--empty:hover { color: var(--ink-3); box-shadow: none; }
+@media (hover: hover) { .yearbtn--empty:hover { color: var(--ink-3); box-shadow: none; } }
 
 /* 4 ── TIMELINE ROWS ───────────────────────────────────────────────────── */
 
@@ -163,7 +164,7 @@ a.ydeck__card:hover .ydeck__year { color: var(--page-ink); }
 .mrow__trips { display: grid; gap: 1.5rem; max-width: 62ch; }
 /* a link to a month (from the memory card on the home page) lands below the bars */
 .chap--month { scroll-margin-top: calc(var(--nav-h) + 4.5rem); }
-.mrow > .strip { margin-top: .25rem; position: sticky; top: calc(var(--nav-h) + 5.5rem); }
+.mrow > .strip { margin-top: .25rem; position: sticky; top: calc(var(--nav-top) + 5.5rem); }
 
 @media (min-width: 861px) {
   .chap--month { grid-template-columns: 170px 1fr; }
@@ -220,7 +221,7 @@ a.ydeck__card:hover .ydeck__year { color: var(--page-ink); }
 }
 .shot--empty::after { display: none; }
 .shot__doodle { width: clamp(30px, 24%, 56px); height: auto; opacity: .62; transition: rotate .6s var(--ease), scale .6s var(--ease); }
-.shot--empty:hover .shot__doodle { rotate: -8deg; scale: 1.08; }
+@media (hover: hover) { .shot--empty:hover .shot__doodle { rotate: -8deg; scale: 1.08; } }
 .shot__hint {
   max-width: 24ch;
   font-size: .62rem; font-weight: 500; line-height: 1.35;
@@ -303,30 +304,230 @@ a.ydeck__card:hover .ydeck__year { color: var(--page-ink); }
 .letter__sign img { width: clamp(96px, 11vw, 132px); height: auto; margin-block: -.9rem -1.1rem; rotate: -5deg; filter: invert(var(--art-invert)); }
 .letter__amp { font-family: var(--display); font-size: 1.5rem; color: var(--coral); }
 
+/* 7b ── ITS ENVELOPE ─────────────────────────────────────────────────────
+   The first time it is seen, the letter is in a sealed envelope and comes out
+   of it (assets/js/envelope.js). The sizes come from the script. It is a drawn
+   object, so like the cake and the glasses it keeps its own colors and its
+   black line at dusk. Front to back: flap, pocket, sheet, back; the flap goes
+   behind the sheet once it is past upright. */
+.env-stage { position: relative; }
+.letter.is-sealed { opacity: 0; pointer-events: none; }
+.env {
+  --paper-env: #E4705C;
+  --line-env: #14110D;
+  position: absolute; left: 50%; top: 0;
+  width: var(--e); height: calc(var(--top) + var(--h));
+  margin-left: calc(var(--e) / -2);
+  cursor: pointer;
+  opacity: 0; translate: 0 32px;
+  transition: opacity .5s var(--ease-soft), translate .9s var(--ease);
+}
+.env.is-here { opacity: 1; translate: 0 0; }
+.env svg { display: block; overflow: visible; }
+.env__back, .env__pocket, .env__flap { position: absolute; left: 0; top: var(--top); width: var(--e); }
+.env__back {
+  z-index: 0;
+  height: var(--h);
+  border: 2px solid var(--line-env);
+  border-radius: 4px 4px var(--r-md) var(--r-md);
+  background: #A9473A;
+  box-shadow: 8px 8px 0 var(--gold);
+}
+.env__pocket { z-index: 3; }
+.env__paper { fill: var(--paper-env); stroke: var(--line-env); stroke-width: 2; stroke-linejoin: round; }
+.env__fold { stroke: var(--line-env); stroke-width: 1.5; stroke-linecap: round; opacity: .35; }
+.env__liner { fill: #F0CE84; }
+.env__flap { z-index: 4; perspective: 1400px; perspective-origin: 50% 0; }
+.env__hinge { position: relative; height: var(--f); transform-style: preserve-3d; transform-origin: 50% 0; }
+.env__in, .env__out { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+/* the lining is drawn upside down, so that turned to the back it is the right way up */
+.env__in { transform: rotateX(180deg); }
+.env__seal {
+  position: absolute; left: 50%; top: 100%;
+  width: 72px; height: 72px; margin: -52px 0 0 -36px;
+  border: 2px solid var(--line-env); border-radius: 50%;
+  background: #6099B4;
+}
+.env__sheet { position: absolute; z-index: 2; left: 50%; top: 0; transform-origin: 50% 0; }
+/* one slice of the letter each. All of them start from the top of the sheet,
+   so they share one vanishing point, and the script moves each to its place */
+.env__leaf { position: absolute; left: 0; top: 0; width: 100%; overflow: hidden; transform-origin: 50% 0; }
+.env__leaf .letter { position: absolute; left: 0; max-width: none; margin: 0; rotate: none; box-shadow: none; }
+.env__shade { position: absolute; inset: 0; background: #5A3A1E; opacity: 0; }
+[data-theme="dusk"] .env__shade { background: #04110F; }
+.env__edge { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--ink); opacity: 0; }
+
 /* 8 ── CLOSING ─────────────────────────────────────────────────────────── */
 
-.yclose { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(2.25rem, 5.5vw, 5.5rem); align-items: center; }
-/* the footer below is the same oxblood and brings its own top padding, so the
-   closing keeps less of its own underneath, or the gap before the footer doubles */
-#closing.band { padding-bottom: clamp(3rem, 6vw, 5.5rem); }
-.yclose__btns { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: .5rem; }
-.yclose__name { margin: -.4rem 0 0; font-family: var(--display); font-size: clamp(1.5rem, 2.6vw, 2.2rem); line-height: 1.15; color: var(--ink-2); }
-.yclose__card {
-  justify-self: center;
+/* The way on: the heading, then every year's Christmas card in one row that
+   plays by itself (assets/js/closing.js), then two text links. The heading,
+   the front card, its words and the row of years all start on the same line;
+   from 1100px the links finish that last row at the right.
+
+   The whole of it fits on one screen under the bars. The words and buttons
+   take what they need, --rest, and the cards get the height that is left, so
+   if anything here gets taller, --rest has to grow by as much.
+
+   --b     the front card's width    --r  the size of the rest, against it
+   --g     the gap between cards     --d  how far a card is from the front,
+   --rest  everything but the             set by the script: 0 is in front,
+           picture, padding too           1 is next, 1.5 is halfway to it */
+#closing.band.has-ycar {
+  --rest: 328px;
+  --room: calc(100vh - var(--nav-h) - 60px - var(--rest));
+  --b: clamp(200px, calc(var(--room) * 1.4), min(80vw, 480px));
+  --r: .72;
+  --g: 16px;
+  --s: calc(var(--b) * var(--r));
+  padding-block: 32px;
+  /* the row runs off the right edge without giving the page a sideways scroll */
+  overflow: hidden; overflow: clip;
+}
+@supports (height: 1svh) {
+  #closing.band.has-ycar { --room: calc(100svh - var(--nav-h) - 60px - var(--rest)); }
+}
+.yclose {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "text" "stage" "bar" "links";
+  row-gap: 8px;
+}
+.yclose__text { grid-area: text; gap: 8px; max-width: 36rem; margin-bottom: 8px; }
+.yclose__text h2 { font-size: clamp(2.25rem, 4.4vw, 3.5rem); white-space: nowrap; }
+/* a line of its own under the heading (the honeymoon has one) costs a phone the
+   height the cards need, so it shows only where it can sit beside the heading */
+.yclose__text .lede { display: none; }
+@media (min-width: 700px) {
+  #closing.band.has-ycar { --rest: 392px; --g: 24px; padding-block: 48px; }
+  .yclose { row-gap: 16px; }
+}
+@media (min-width: 1100px) {
+  #closing.band.has-ycar { --rest: 360px; }
+  .yclose { grid-template-columns: var(--b) minmax(0, 1fr); grid-template-areas: "text text" "stage stage" "bar links"; }
+  .yclose .yclose__links { justify-self: end; align-self: center; }
+}
+@media (min-width: 1100px) and (min-height: 641px) {
+  #closing.band.has-ycar:has(.lede) { --rest: 368px; }
+  .yclose__text { display: grid; grid-template-columns: minmax(var(--b), max-content) minmax(0, 1fr); column-gap: var(--g); max-width: none; }
+  .yclose__text > * { grid-column: 1; }
+  .yclose__text .lede { display: block; grid-area: 2 / 2; align-self: end; max-width: 44ch; margin: 0; }
+}
+/* a short, wide screen: a phone on its side, or a low window. The cards go
+   beside the words, and stop at the words' edge as they leave */
+@media (min-width: 700px) and (max-height: 640px) {
+  #closing.band.has-ycar { --rest: 136px; padding-block: 24px; }
+  .yclose {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: 1fr auto auto;
+    grid-template-areas: "text stage" "bar stage" "links stage";
+    gap: 8px 48px;
+  }
+  .yclose .yclose__links { justify-self: start; }
+  .ycar__stage { clip-path: inset(-24px -100vw -24px -4px); }
+}
+
+.ycar { display: contents; }
+.ycar__stage { grid-area: stage; min-width: 0; }
+.ycar__row {
+  list-style: none; margin: 0; padding: 0;
+  display: grid;
+  touch-action: pan-y pinch-zoom;
+  user-select: none; -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+@media (hover: hover) and (pointer: fine) { .ycar__row { cursor: grab; } .ycar__row.is-held { cursor: grabbing; } }
+
+/* every card sits in the same cell and is moved out to its place. The gap
+   between two cards stays the same all the way through a move, because the
+   one growing takes exactly the room the one shrinking gives up. A card
+   fades as it leaves on the left, and as it joins the far end on the right. */
+.ycar__item {
+  grid-area: 1 / 1;
+  width: var(--b);
+  --away: min(1, max(var(--d), -1 * var(--d)));
+  opacity: calc(min(1, 1 + var(--d), var(--n) - 1 - var(--d)));
+  transform: translateX(calc(
+    min(var(--d), 0) * (var(--s) + var(--g)) +
+    max(0, min(var(--d), 1)) * (var(--b) + var(--g)) +
+    max(var(--d) - 1, 0) * (var(--s) + var(--g))));
+}
+/* the pictures shrink toward their bottom left corner, so their feet and
+   their words stay in line. Only what can be seen can be pressed: the box
+   round a small card is still the size of a big one */
+.ycar__card { display: grid; gap: 24px; align-content: start; color: var(--ink); text-decoration: none; pointer-events: none; }
+.ycar__pic {
   display: block;
-  width: min(100%, 540px);
   aspect-ratio: 7 / 5;
   overflow: hidden;
   border: var(--keyline);
   border-radius: var(--r-md);
   background: #2A0F18;
   box-shadow: 12px 12px 0 var(--off, var(--gold));
-  rotate: -2deg;
-  transition: rotate .6s var(--ease), translate .45s var(--ease), box-shadow .45s var(--ease);
+  transform: scale(calc(1 - (1 - var(--r)) * var(--away)));
+  transform-origin: 0 100%;
+  transition: translate .4s var(--ease), box-shadow .4s var(--ease);
+  pointer-events: auto;
 }
-a.yclose__card:hover { rotate: 0deg; translate: 4px 4px; box-shadow: 8px 8px 0 var(--off, var(--gold)); }
-.yclose__card img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
-a.yclose__card:hover img { transform: scale(1.04); }
+.ycar__pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ycar__cap { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-items: start; }
+.ycar__words { display: grid; gap: 8px; max-width: calc(var(--s) - 8px); pointer-events: auto; }
+.ycar__year { display: flex; align-items: baseline; gap: 16px; font-family: var(--display); font-size: 2.5rem; line-height: 1; }
+.ycar__tag { font-family: var(--sans, inherit); font-size: .68rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; white-space: nowrap; color: var(--brass-ink); }
+.ycar__title { color: var(--ink-2); line-height: 1.4; text-wrap: balance; }
+.ycar__go {
+  display: grid;
+  place-items: center;
+  width: 56px; height: 56px;
+  border: var(--keyline);
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--deep);
+  box-shadow: 4px 4px 0 var(--off, var(--gold));
+  opacity: calc(1 - 2 * var(--away));
+  transition: translate .4s var(--ease);
+}
+.ycar__item.is-on .ycar__go { pointer-events: auto; }
+.ycar__card:focus-visible { outline: 2px solid var(--ink); outline-offset: 16px; border-radius: var(--r-md); }
+@media (hover: hover) {
+  .ycar__card:hover .ycar__pic { translate: -4px -4px; box-shadow: 16px 16px 0 var(--off, var(--gold)); }
+  .ycar__card:hover .ycar__go { translate: 4px 0; }
+}
+
+/* a line for each year. The front one fills while its card is up, and that is
+   the clock: closing.js brings the next card in when the filling ends */
+.ycar__bar { grid-area: bar; display: flex; align-items: center; gap: 24px; min-width: 0; }
+.ycar__segs { flex: 1; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 8px; }
+.ycar__seg {
+  display: grid; align-content: center; justify-items: start; gap: 8px;
+  height: 48px; margin: 0; padding: 0;
+  border: 0; background: none;
+  font: inherit; font-size: .75rem; line-height: 1; letter-spacing: .06em;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: color .25s var(--ease);
+}
+.ycar__seg.is-on { color: var(--ink); }
+.ycar__line { position: relative; width: 100%; height: 2px; border-radius: 1px; overflow: hidden; background: color-mix(in srgb, var(--ink) 28%, transparent); }
+.ycar__line::after { content: ""; position: absolute; inset: 0; background: var(--brass-ink); transform: scaleX(0); transform-origin: 0 50%; }
+.ycar__seg.is-on .ycar__line::after { transform: none; }
+.ycar.is-playing .ycar__seg.is-on .ycar__line::after { animation: ycar-fill var(--dwell, 5s) linear both; }
+.ycar.is-waiting .ycar__seg.is-on .ycar__line::after { animation-play-state: paused; }
+@keyframes ycar-fill { from { transform: scaleX(0); } to { transform: none; } }
+.ycar__toggle {
+  flex: none;
+  display: grid; place-items: center;
+  width: 48px; height: 48px; padding: 0;
+  border: 1px solid color-mix(in srgb, var(--ink) 45%, transparent);
+  border-radius: 50%;
+  background: none; color: var(--ink);
+  cursor: pointer;
+  transition: border-color .25s var(--ease);
+}
+.ycar__toggle[hidden] { display: none; }
+.ycar__toggle svg { grid-area: 1 / 1; }
+.ycar.is-playing .ycar__play, .ycar:not(.is-playing) .ycar__pause { display: none; }
+@media (hover: hover) { .ycar__seg:hover { color: var(--ink); } .ycar__toggle:hover { border-color: currentColor; } }
+.ycar__seg:focus-visible, .ycar__toggle:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 
 /* the card that doesn't exist yet: plain stock, colors pinned for the dark band */
 .ycard-blank {
@@ -345,44 +546,42 @@ a.yclose__card:hover img { transform: scale(1.04); }
 .ycard-blank__year { font-family: var(--display); font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1; color: #14110D; }
 .ycard-blank__note { font-size: .62rem; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; }
 
-/* the newest year ends on the earlier years' cards, each one a way back */
-.yclose__cards {
-  list-style: none; margin: 0; padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 1.75rem clamp(1rem, 2vw, 1.6rem);
-  align-self: end;              /* the cards finish on the same line as the text */
+/* a phone on its side has room for a picture and two short lines under it: the
+   whole card is the way in, so the arrow goes, and only the front card has words */
+@media (min-width: 700px) and (max-height: 440px) {
+  #closing.band.has-ycar { --rest: 116px; padding-block: 16px; }
+  .ycar__card { gap: 16px; }
+  .ycar__go { display: none; }
+  .ycar__cap { grid-template-columns: minmax(0, 1fr); opacity: calc(1 - 2 * var(--away)); }
+  .ycar__words { max-width: none; gap: 4px; }
+  .ycar__year { font-size: 1.75rem; }
+  .ycar__title { font-size: .85rem; white-space: nowrap; }
 }
-/* four cards, two by two, at every width: three across would leave the
-   fourth alone on a line of its own */
-.yclose__cards[data-n="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-/* five cards, three then two, at every width: auto-fit leaves the fifth alone
-   under four, or under two pairs. The two sit centered under the three. */
-.yclose__cards[data-n="5"] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-.yclose__cards[data-n="5"] > * { grid-column: span 2; }
-.yclose__cards[data-n="5"] > :nth-child(4) { grid-column: 2 / span 2; }
-.yclose__item { min-width: 0; }
-/* the card for the page you are on lies flat, and its year is picked out */
-.yclose__item.is-here .yclose__year { color: var(--brass); }
-.yclose__mini { display: grid; gap: .3rem; color: var(--ink); }
-.yclose__pic {
-  display: block;
-  aspect-ratio: 7 / 5;
-  overflow: hidden;
-  margin-bottom: .65rem;
-  border: var(--keyline);
-  border-radius: var(--r-sm);
-  background: #2A0F18;
-  box-shadow: 7px 7px 0 var(--off, var(--gold));
-  rotate: var(--tilt, 0deg);
-  transition: rotate .5s var(--ease), translate .5s var(--ease), box-shadow .5s var(--ease);
+
+/* the back-to-top button steps aside while the cards have the screen, or it
+   sits on the links; it is back as soon as the footer comes up */
+@media (max-width: 1099px) { .at-closing .totop { opacity: 0; visibility: hidden; } }
+
+/* the two things to do next, as quiet text links */
+.yclose__links { grid-area: links; display: flex; flex-wrap: wrap; gap: 8px 32px; }
+.yclose__link {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: .75rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  transition: text-decoration-color .25s var(--ease);
 }
-.yclose__pic img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
-.yclose__mini:hover .yclose__pic,
-.yclose__mini:focus-visible .yclose__pic { rotate: 0deg; translate: 0 -6px; box-shadow: 7px 12px 0 var(--off, var(--gold)); }
-.yclose__mini:hover .yclose__pic img { transform: scale(1.05); }
-.yclose__year { font-family: var(--display); font-size: 1.45rem; line-height: 1; }
-.yclose__title { font-size: .78rem; line-height: 1.35; color: var(--ink-3); text-wrap: balance; }
+@media (hover: hover) { .yclose__link:hover { text-decoration-color: currentColor; } }
+
+/* smaller where there is less width, so the two stay on one line */
+@media (max-width: 620px), (min-width: 700px) and (max-height: 640px) {
+  .yclose__links { gap: 8px 24px; }
+  .yclose__link { font-size: .7rem; letter-spacing: .08em; }
+  .yclose__link svg { display: none; }
+}
 
 /* 9 ── RESPONSIVE ──────────────────────────────────────────────────────── */
 
@@ -399,24 +598,26 @@ a.yclose__card:hover img { transform: scale(1.04); }
   .yhead__grid { grid-template-columns: 1fr; grid-template-areas: "text" "cover" "deck"; row-gap: 2.75rem; }
   .ycover { width: min(100%, 560px); rotate: 1deg; }
   .ydeck { margin-top: 0; }
-  .yclose { grid-template-columns: 1fr; }
-  .yclose__card { width: min(100%, 460px); }
 }
 
 @media (max-width: 620px) {
-  /* every year's card in one short row with just the year under it, so the
-     head doesn't push the first month a screen further down */
-  .ydeck__list { gap: 1rem .8rem; }
-  .ydeck__name { display: none; }
-  .ydeck__pic { margin-bottom: .35rem; box-shadow: 3px 3px 0 var(--off, var(--blue)); }
-  .ydeck__year { font-size: 1.05rem; }
-  .ydeck__here { top: -.6rem; right: -.4rem; padding: .28em .5em .22em; font-size: .46rem; letter-spacing: .08em; }
-  /* three earlier cards share one row, rather than leaving the last one alone on a second */
-  .yclose__cards[data-n="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem .9rem; }
-  .yclose__cards[data-n="5"] { gap: 1.25rem .9rem; }
-  .yclose__cards:is([data-n="3"], [data-n="5"]) .yclose__pic { box-shadow: 5px 5px 0 var(--off, var(--gold)); }
-  .yclose__cards:is([data-n="3"], [data-n="5"]) .yclose__year { font-size: 1.15rem; }
-  .yclose__cards:is([data-n="3"], [data-n="5"]) .yclose__title { font-size: .68rem; }
+  /* The cards two by two. This year's is already up above, big, so with an odd
+     number of years it steps out of the list and the rest divide evenly: the
+     big one, then two, then two. An even number keeps it, and still divides. */
+  .ydeck__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; max-width: 32rem; }
+  .ydeck.is-odd .ydeck__item.is-here { display: none; }
+  .ydeck__pic { margin-bottom: 8px; }
+  .ydeck__name { font-size: .8rem; }
+  .ydeck.is-odd .is-wide { display: none; }
+  .ydeck.is-odd .is-narrow { display: inline; }
+  /* the closing: a smaller caption, and only the front card's, since what
+     shows of the next one is too narrow to read */
+  .ycar__pic { box-shadow: 8px 8px 0 var(--off, var(--gold)); }
+  .ycar__cap { opacity: calc(1 - 2 * var(--away)); }
+  .ycar__year { font-size: 2rem; }
+  .ycar__title { font-size: .9rem; }
+  .ycar__go { width: 48px; height: 48px; }
+  .ycar__bar { gap: 16px; }
   /* on a phone four or more photographs sit in one row you swipe through,
      running off the right edge so the next one peeks in, instead of stacking
      a screen tall; two or three stay a small mosaic that fits the screen */
@@ -440,9 +641,8 @@ a.yclose__card:hover img { transform: scale(1.04); }
    and on a screen this short a stacked month is a very long scroll. */
 @media (min-width: 700px) and (max-height: 520px) and (orientation: landscape) {
   .mrow { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
-  .mrow > .strip { position: sticky; top: calc(var(--nav-h) + 3.5rem); }
+  .mrow > .strip { position: sticky; top: calc(var(--nav-top) + 3.5rem); }
   .yhead__grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-areas: "text cover" "deck cover"; }
-  .yclose { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
   /* the photo strips go back to a mosaic: a swipe row of one photograph at a
      time is the slowest way through a month on a screen this wide */
   .strip--yr:is([data-n="4"], [data-n="5"], [data-n="6"]) {
@@ -457,5 +657,5 @@ a.yclose__card:hover img { transform: scale(1.04); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ycover, .ycover__frame, .ydeck__pic, .yclose__card, .shot__doodle { transition: none; }
+  .ycover, .ycover__frame, .ydeck__pic, .ycar__pic, .ycar__go, .shot__doodle { transition: none; }
 }

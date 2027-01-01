@@ -84,7 +84,7 @@ const TRIP = {
   closing: {
     years: true,                       // the band the year pages end on
     k: 'After the honeymoon',
-    title: 'Every year since.',
+    title: 'Keep reading.',
     text: 'We flew home to Brooklyn and the years kept going. One page a year, each of them David\'s posts as he wrote them.'
   }
 };

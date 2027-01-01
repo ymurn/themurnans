@@ -12,9 +12,9 @@ window.MW_YEAR = {
  "from": 1,
 
  "facts": [
-  { "k": "Utah's Mighty Five", "v": "5 of 5", "s": "Arches, Canyonlands, Capitol Reef, Bryce Canyon and Zion, all on one trip." },
+  { "k": "Utah's Mighty Five", "v": "5 of 5", "s": "All five of Utah’s, on one trip." },
   { "k": "Months with a trip", "v": "12 of 12", "s": "A trip in every month of the year." },
-  { "k": "Big birthdays", "v": "2", "s": "David's 40th at the Grand Canyon, and Yinja's last in his twenties in Austin." },
+  { "k": "Big birthdays", "v": "2", "s": "David’s 40th, Yinja’s 29th." },
   { "k": "Buc-ee's stops", "v": "3", "s": "Still the brisket sandwich." }
  ],
 
@@ -48,6 +48,8 @@ window.MW_YEAR = {
    ],
    "photos": [
     { "src": "continued_trips/2025-02-rhode-island/2025-02-rhode-island-05.jpg", "cap": "Nauset Light on Cape Cod" },
+    { "src": "continued_trips/2025-02-mystic/2025-02-mystic-01.jpg", "cap": "Sea lions at Mystic Aquarium" },
+    { "src": "continued_trips/2025-02-mystic/2025-02-mystic-02.jpg", "cap": "African penguins at Mystic" },
     { "src": "continued_trips/2025-02-rhode-island/2025-02-rhode-island-01.jpg", "cap": "On the rocks in Newport" },
     { "src": "continued_trips/2025-02-rhode-island/2025-02-rhode-island-03.jpg", "cap": "Beef Wellington at the White Horse Tavern" },
     { "src": "continued_trips/2025-02-rhode-island/2025-02-rhode-island-07.jpg", "cap": "Provincetown" }
@@ -73,8 +75,8 @@ window.MW_YEAR = {
    ],
    "photos": [
     { "src": "continued_trips/2025-03-beacon/2025-03-beacon-06.jpg", "cap": "Hiking from Cold Spring to Beacon" },
-    { "src": "continued_trips/2025-03-beacon/2025-03-beacon-03.jpg", "cap": "Snow on the far side" },
     { "src": "continued_trips/2025-03-beacon/2025-03-beacon-01.jpg", "cap": "Looking over the Hudson", "pos": "left" },
+    { "src": "continued_trips/2025-03-beacon/2025-03-beacon-03.jpg", "cap": "Snow on the far side" },
     { "src": "continued_trips/2025-03-baltimore/2025-03-baltimore-01.jpg", "cap": "Beers in Baltimore", "pos": "40% 50%" },
     { "src": "continued_trips/2025-03-baltimore/2025-03-baltimore-08.jpg", "cap": "Pinball in Baltimore", "pos": "right" }
    ]
@@ -94,12 +96,13 @@ window.MW_YEAR = {
    ],
    "photos": [
     { "src": "continued_trips/2025-04-zion/2025-04-zion-09.jpg", "cap": "Wading the Narrows" },
-    { "src": "continued_trips/2025-04-arches/2025-04-arches-01.jpg", "cap": "Delicate Arch", "pos": "65% 50%" },
-    { "src": "continued_trips/2025-04-grand-canyon/2025-04-grand-canyon-01.jpg", "cap": "The Grand Canyon" },
     { "src": "continued_trips/2025-04-death-valley/2025-04-death-valley-05.jpg", "cap": "Badwater Basin", "pos": "65% 50%" },
-    { "src": "continued_trips/2025-04-bryce-canyon/2025-04-bryce-canyon-02.jpg", "cap": "Bryce Canyon" }
+    { "src": "continued_trips/2025-04-grand-canyon/2025-04-grand-canyon-01.jpg", "cap": "The Grand Canyon" },
+    { "src": "continued_trips/2025-04-arches/2025-04-arches-01.jpg", "cap": "Delicate Arch", "pos": "65% 50%" },
+    { "src": "continued_trips/2025-04-bryce-canyon/2025-04-bryce-canyon-02.jpg", "cap": "Bryce Canyon" },
+    { "src": "continued_trips/2025-04-valley-of-fire-red-rock/2025-04-valley-of-fire-red-rock-02.jpg", "cap": "Valley of Fire, Nevada" }
    ],
-   "folders": ["2025-04-canyonlands", "2025-04-capitol-reef"]
+   "folders": ["2025-04-canyonlands", "2025-04-capitol-reef", "2025-04-vegas"]
   },
   {
    "month": 5,
@@ -122,10 +125,10 @@ window.MW_YEAR = {
    ],
    "photos": [
     { "src": "continued_trips/2025-05-longwood-gardens/2025-05-longwood-gardens-03.jpg", "cap": "The fountains at Longwood" },
+    { "src": "continued_trips/2025-05-tampa/2025-05-tampa-03.jpg", "cap": "Skyline Chili in Lakewood Ranch", "pos": "right" },
     { "src": "continued_trips/2025-05-tampa/2025-05-tampa-06.jpg", "cap": "Flagler College, St. Augustine" },
     { "src": "continued_trips/2025-05-tampa/2025-05-tampa-11.jpg", "cap": "Our cabana on Clearwater Beach" },
-    { "src": "continued_trips/2025-05-tampa/2025-05-tampa-32.jpg", "cap": "Yinja and the alligator", "pos": "60% 50%" },
-    { "src": "continued_trips/2025-05-tampa/2025-05-tampa-03.jpg", "cap": "Skyline Chili in Lakewood Ranch", "pos": "right" }
+    { "src": "continued_trips/2025-05-tampa/2025-05-tampa-32.jpg", "cap": "Yinja and the alligator", "pos": "60% 50%" }
    ]
   },
   {
@@ -164,8 +167,8 @@ window.MW_YEAR = {
    "photos": [
     { "src": "continued_trips/2025-07-vermont/2025-07-vermont-02.jpg", "cap": "Hiking in Vermont" },
     { "src": "continued_trips/2025-07-vermont/2025-07-vermont-01.jpg", "cap": "Saint-Gaudens National Historical Park" },
-    { "src": "continued_trips/2025-07-vermont/2025-07-vermont-04.jpg", "cap": "Arms up at the top" },
-    { "src": "continued_trips/2025-07-vermont/2025-07-vermont-03.jpg", "cap": "Scrambling up the rocks" }
+    { "src": "continued_trips/2025-07-vermont/2025-07-vermont-03.jpg", "cap": "Scrambling up the rocks" },
+    { "src": "continued_trips/2025-07-vermont/2025-07-vermont-04.jpg", "cap": "Arms up at the top" }
    ]
   },
   {
@@ -181,8 +184,8 @@ window.MW_YEAR = {
    ],
    "photos": [
     { "src": "continued_trips/2025-08-baltimore/2025-08-baltimore-05.jpg", "cap": "Baltimore's Washington Monument" },
-    { "src": "continued_trips/2025-08-baltimore/2025-08-baltimore-04.jpg", "cap": "Adam's 40th" },
-    { "src": "continued_trips/2025-08-baltimore/2025-08-baltimore-02.jpg", "cap": "Brunch in Baltimore" }
+    { "src": "continued_trips/2025-08-baltimore/2025-08-baltimore-02.jpg", "cap": "Brunch in Baltimore" },
+    { "src": "continued_trips/2025-08-baltimore/2025-08-baltimore-04.jpg", "cap": "Adam's 40th" }
    ]
   },
   {
@@ -218,8 +221,8 @@ window.MW_YEAR = {
    "photos": [
     { "src": "continued_trips/2025-10-thacher-park-lake-george/2025-10-thacher-park-lake-george-03.jpg", "cap": "Above Lake George" },
     { "src": "continued_trips/2025-10-thacher-park-lake-george/2025-10-thacher-park-lake-george-02.jpg", "cap": "Under the cliffs at Thacher Park" },
-    { "src": "continued_trips/2025-10-thacher-park-lake-george/2025-10-thacher-park-lake-george-05.jpg", "cap": "A boardwalk through the fall woods" },
-    { "src": "continued_trips/2025-10-thacher-park-lake-george/2025-10-thacher-park-lake-george-07.jpg", "cap": "Lake George in October" }
+    { "src": "continued_trips/2025-10-thacher-park-lake-george/2025-10-thacher-park-lake-george-07.jpg", "cap": "Lake George in October" },
+    { "src": "continued_trips/2025-10-thacher-park-lake-george/2025-10-thacher-park-lake-george-05.jpg", "cap": "A boardwalk through the fall woods" }
    ]
   },
   {
@@ -242,11 +245,11 @@ window.MW_YEAR = {
    ],
    "photos": [
     { "src": "continued_trips/2025-11-georgia-carolinas/2025-11-georgia-carolinas-08.jpg", "cap": "Providence Canyon" },
-    { "src": "continued_trips/2025-11-georgia-carolinas/2025-11-georgia-carolinas-04.jpg", "cap": "The falls at Cloudland Canyon" },
-    { "src": "continued_trips/2025-11-georgia-carolinas/2025-11-georgia-carolinas-05.jpg", "cap": "Thanksgiving in Georgia" },
+    { "src": "continued_trips/2025-11-georgia-carolinas/2025-11-georgia-carolinas-01.jpg", "cap": "At a brewery in Raleigh with Yao" },
     { "src": "continued_trips/2025-11-georgia-carolinas/2025-11-georgia-carolinas-03.jpg", "cap": "Dinner with family in Georgia" },
+    { "src": "continued_trips/2025-11-georgia-carolinas/2025-11-georgia-carolinas-04.jpg", "cap": "The falls at Cloudland Canyon" },
     { "src": "continued_trips/2025-11-georgia-carolinas/2025-11-georgia-carolinas-09.jpg", "cap": "An uprooted tree at Congaree" },
-    { "src": "continued_trips/2025-11-georgia-carolinas/2025-11-georgia-carolinas-01.jpg", "cap": "At a brewery in Raleigh with Yao" }
+    { "src": "continued_trips/2025-11-georgia-carolinas/2025-11-georgia-carolinas-10.jpg", "cap": "Sunset in the Virginia hills" }
    ]
   },
   {
@@ -279,8 +282,8 @@ window.MW_YEAR = {
     { "src": "continued_trips/2025-12-asheville/2025-12-asheville-05.jpg", "cap": "On the rocks above the valley" },
     { "src": "continued_trips/2025-12-cincy-clearwater-beach/2025-12-cincy-clearwater-beach-03.jpg", "cap": "Christmas in Cincinnati" },
     { "src": "continued_trips/2025-12-cincy-clearwater-beach/2025-12-cincy-clearwater-beach-04.jpg", "cap": "Our cabana on Clearwater Beach" },
-    { "src": "continued_trips/2025-12-everglades-big-cypress/2025-12-everglades-big-cypress-02.jpg", "cap": "The Everglades" },
-    { "src": "continued_trips/2025-12-everglades-big-cypress/2025-12-everglades-big-cypress-06.jpg", "cap": "Lily pads and sawgrass in the Everglades" }
+    { "src": "continued_trips/2025-12-everglades-big-cypress/2025-12-everglades-big-cypress-06.jpg", "cap": "Lily pads and sawgrass in the Everglades" },
+    { "src": "continued_trips/2025-12-everglades-big-cypress/2025-12-everglades-big-cypress-02.jpg", "cap": "The Everglades" }
    ]
   }
  ],

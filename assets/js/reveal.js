@@ -91,8 +91,19 @@
     if (G.left - T.right >= w + 30 && T.bottom > G.top) {
       return { w, x: (T.right + G.left) / 2 - w / 2 - G.left, y: T.top + T.height / 2 - w * aspect / 2 - G.top };
     }
-    w = Math.min(narrow * 1.15, G.width * .26);
-    return { w, x: G.width - w - 2, y: -w * aspect - 14 };
+    // Over the prints, on the right (a phone, where the prints are under the
+    // words): a little smaller, in a gap opened for it between the words and
+    // the prints, so it sits on neither. Once it has gone the prints glide
+    // up into the usual space (trip.css).
+    w = Math.min(narrow * .95, G.width * .22);
+    const h = w * aspect;
+    const above = $$('.page-head .lede, .page-head h1', document).reduce((m, el) => Math.max(m, el.getBoundingClientRect().bottom), -Infinity);
+    const free = G.top - above - 16;               // room already there
+    // a little more than it needs, so the prints' rise into place, once it
+    // has gone, reads as a move and not a nudge
+    const need = Math.max(0, Math.ceil(h + 24 - free));
+    if (need) { gal.style.setProperty('--rv-room', `${need}px`); gal.classList.add('rv-room'); }
+    return { w, x: G.width - w - 2, y: -h - 8, room: need };
   }
 
   /* Every print from a starting place (from) into a temporary slot, held
@@ -188,11 +199,16 @@
         <span class="rv-cam__pop"></span>`;
       gal.appendChild(cam);
 
-      const G = gal.getBoundingClientRect();
       const spot = stand(gal, 132, 84, 100 / 132);
+      // measured after: the room stand() may open moves the gallery down
+      const G = gal.getBoundingClientRect();
       const camW = spot.w, x = spot.x, y = spot.y;
       const camH = camW * 100 / 132;
       Object.assign(cam.style, { width: `${camW}px`, left: `${x}px`, top: `${y}px` });
+      // in the corner over the prints rather than beside the title: it goes
+      // off the right edge, as far as from where it stands to past the screen
+      const corner = Math.abs(x - (G.width - camW - 2)) < 1;
+      if (corner) { cam.classList.add('is-corner'); cam.style.setProperty('--cam-x', `${Math.round(G.left + x)}px`); }
 
       // the slot, in the grid's own coordinates
       const gr = grid.getBoundingClientRect();
@@ -216,6 +232,8 @@
       return () => {
         for (let k = 0; k < shots; k++) later(620 + k * 360 - 40, () => { cam.classList.remove('is-snap'); void cam.offsetWidth; cam.classList.add('is-snap'); });
         later(620 + shots * 360 + 650, () => cam.classList.add('is-gone'));
+        // and as it goes off the screen, the prints take back the room it had
+        later(620 + shots * 360 + 800, () => gal.classList.add('rv-room--done'));
         later(620 + shots * 360 + 1300, () => cam.remove());
       };
     },
@@ -351,5 +369,12 @@
       setTimeout(() => root.classList.add('intro-done'), 6000);
     }, 40);
   };
-  Promise.race([Promise.all([loaded, document.fonts ? document.fonts.ready : 0]), wait(1600)]).then(start);
+  /* The title does not wait for the photographs: its words start as soon
+     as the type has arrived, so the page never sits there without its
+     name. The odometer is all type, and its card arrives face down, so it
+     goes then too. */
+  const typed = Promise.race([document.fonts ? document.fonts.ready : 0, wait(350)]);
+  typed.then(() => root.classList.add('intro-words'));
+  if (want === 'odometer') typed.then(start);
+  else Promise.race([Promise.all([loaded, typed]), wait(1600)]).then(start);
 })();

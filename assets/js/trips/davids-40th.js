@@ -22,9 +22,9 @@ window.MW_TRIP = {
 
  "facts": [
   { "k": "Days on the road", "v": "13", "s": "Las Vegas on April 16, Las Vegas again on April 28." },
-  { "k": "National parks", "v": "7", "s": "Death Valley, the Grand Canyon, and all five of Utah's." },
-  { "k": "The birthday", "v": "40", "s": "David turned 40 at the Grand Canyon, which had snow on it." },
-  { "k": "States", "v": "4", "s": "California, Nevada, Arizona and Utah, in one loop." }
+  { "k": "National parks", "v": "7", "s": "Death Valley, Grand Canyon and Utah’s five." },
+  { "k": "The birthday", "v": "40", "s": "David turned 40 at a snowy Grand Canyon." },
+  { "k": "States", "v": "4", "s": "All in one loop." }
  ],
 
  "siblings": {
@@ -135,8 +135,8 @@ window.MW_TRIP = {
     { "src": "continued_trips/2025-04-grand-canyon/2025-04-grand-canyon-01.jpg", "cap": "On the rim in the snow" },
     { "src": "continued_trips/2025-04-grand-canyon/2025-04-grand-canyon-06.jpg", "cap": "Snow and cloud over the canyon" },
     { "src": "continued_trips/2025-04-grand-canyon/2025-04-grand-canyon-03.jpg", "cap": "Dinner at the El Tovar Steakhouse" },
-    { "src": "continued_trips/2025-04-grand-canyon/2025-04-grand-canyon-05.jpg", "cap": "Last light on the rim" },
-    { "src": "continued_trips/2025-04-grand-canyon/2025-04-grand-canyon-07.jpg", "cap": "The canyon at dusk" }
+    { "src": "continued_trips/2025-04-grand-canyon/2025-04-grand-canyon-07.jpg", "cap": "The canyon at dusk" },
+    { "src": "continued_trips/2025-04-grand-canyon/2025-04-grand-canyon-05.jpg", "cap": "Last light on the rim" }
    ]
   },
   {
@@ -169,9 +169,12 @@ window.MW_TRIP = {
     "We visited the visitor center and drove to the Elephant Hill Trailhead. We proceeded to hike for 13 miles. Many of the views were awesome! Needles are the spires into the sky and they were quite nice! We hiked through the Devil’s Kitchen and after a while along a 4x4 road we made it to the Notch Trail. Along that trail, we hiked through an extremely narrow slot canyon (presumably the Notch) before continuing back to our car."
    ],
    "photos": [
+    { "src": "continued_trips/2025-04-canyonlands/2025-04-canyonlands-08.jpg", "cap": "The Needles from the trailhead" },
     { "src": "continued_trips/2025-04-canyonlands/2025-04-canyonlands-05.jpg", "cap": "Up to a small arch" },
     { "src": "continued_trips/2025-04-canyonlands/2025-04-canyonlands-06.jpg", "cap": "Out on the slickrock" },
-    { "src": "continued_trips/2025-04-canyonlands/2025-04-canyonlands-07.jpg", "cap": "The spires the Needles is named for" }
+    { "src": "continued_trips/2025-04-canyonlands/2025-04-canyonlands-09.jpg", "cap": "Up close with the spires" },
+    { "src": "continued_trips/2025-04-canyonlands/2025-04-canyonlands-07.jpg", "cap": "The spires the Needles is named for" },
+    { "src": "continued_trips/2025-04-canyonlands/2025-04-canyonlands-10.jpg", "cap": "Through the slot of the Notch" }
    ]
   },
   {
@@ -186,9 +189,12 @@ window.MW_TRIP = {
     "Double Arch, Sand Dune Arch and Tapestry Arches did not disappoint. But it’s not just arches! There’s awesome views too! Panorama point was lovely, and the area around Courthouse Towers was a sight to see. We saw into the Fiery Furnace but sadly didn’t get a good permit to hike it. Next time, perhaps!"
    ],
    "photos": [
-    { "src": "continued_trips/2025-04-arches/2025-04-arches-02.jpg", "cap": "Out from under the span" },
-    { "src": "continued_trips/2025-04-arches/2025-04-arches-05.jpg", "cap": "Out of the car and onto the rock" },
-    { "src": "continued_trips/2025-04-arches/2025-04-arches-06.jpg", "cap": "Between the fins" }
+    { "src": "continued_trips/2025-04-arches/2025-04-arches-01.jpg", "cap": "The two of us at Delicate Arch" },
+    { "src": "continued_trips/2025-04-arches/2025-04-arches-08.jpg", "cap": "Courthouse Towers" },
+    { "src": "continued_trips/2025-04-arches/2025-04-arches-11.jpg", "cap": "Balanced Rock" },
+    { "src": "continued_trips/2025-04-arches/2025-04-arches-12.jpg", "cap": "Double Arch" },
+    { "src": "continued_trips/2025-04-arches/2025-04-arches-13.jpg", "cap": "One more window in the rock" },
+    { "src": "continued_trips/2025-04-arches/2025-04-arches-07.jpg", "cap": "Under one of the big ones" }
    ]
   },
   {
@@ -204,10 +210,12 @@ window.MW_TRIP = {
     "It is truly an amazing arch and absolutely worth the hike to get up close with the arch! We hiked to so many other arches such as the Window Arch as well and so many nice views. Everything was amazing and Arches truly is a gem. It’s absolutely worth a visit!"
    ],
    "photos": [
-    { "src": "continued_trips/2025-04-arches/2025-04-arches-01.jpg", "cap": "Delicate Arch" },
     { "src": "continued_trips/2025-04-arches/2025-04-arches-03.jpg", "cap": "The trail under Landscape Arch" },
     { "src": "continued_trips/2025-04-arches/2025-04-arches-04.jpg", "cap": "Out along the trail" },
-    { "src": "continued_trips/2025-04-arches/2025-04-arches-07.jpg", "cap": "Under one of the big ones" }
+    { "src": "continued_trips/2025-04-arches/2025-04-arches-05.jpg", "cap": "Down the slickrock, carefully" },
+    { "src": "continued_trips/2025-04-arches/2025-04-arches-06.jpg", "cap": "Between the fins" },
+    { "src": "continued_trips/2025-04-arches/2025-04-arches-09.jpg", "cap": "Double O Arch" },
+    { "src": "continued_trips/2025-04-arches/2025-04-arches-10.jpg", "cap": "Along the top of a fin" }
    ]
   },
   {
@@ -224,9 +232,9 @@ window.MW_TRIP = {
    ],
    "photos": [
     { "src": "continued_trips/2025-04-capitol-reef/2025-04-capitol-reef-01.jpg", "cap": "At the park sign" },
+    { "src": "continued_trips/2025-04-capitol-reef/2025-04-capitol-reef-05.jpg", "cap": "Banded white on red" },
     { "src": "continued_trips/2025-04-capitol-reef/2025-04-capitol-reef-03.jpg", "cap": "Out on the slickrock" },
     { "src": "continued_trips/2025-04-capitol-reef/2025-04-capitol-reef-06.jpg", "cap": "The cliffs above the road" },
-    { "src": "continued_trips/2025-04-capitol-reef/2025-04-capitol-reef-05.jpg", "cap": "Banded white on red" },
     { "src": "continued_trips/2025-04-capitol-reef/2025-04-capitol-reef-07.jpg", "cap": "A white cap on red rock" }
    ]
   },
@@ -241,7 +249,14 @@ window.MW_TRIP = {
     "So, while we were adventuring in Utah we noticed one of the tires was deflating slowly. We even added air in Moab! But it was the morning after Capitol Reef that we decided to visit a mechanic to check for and patch the leak. Thankfully they were able to patch it and we were on our way!",
     "Utah Route 12 is quite the drive, it rises into the mountains and meanders west through and down the Grand Staircase into Escalante! There were so many amazing views on this drive and had we had more time would have stopped at a trailhead to go hiking within Grand Staircase - Escalante National Monument. Descending the “staircase” was truly magical, and once in Escalante we stopped for some amazing burgers at Nemo’s before continuing to our next National Park, but as always that’s another post."
    ],
-   "photos": []
+   "photos": [
+    { "src": "continued_trips/2025-04-bryce-canyon/2025-04-bryce-canyon-08.jpg", "cap": "Up into the mountains on Route 12" },
+    { "src": "continued_trips/2025-04-bryce-canyon/2025-04-bryce-canyon-09.jpg", "cap": "Into Grand Staircase-Escalante" },
+    { "src": "continued_trips/2025-04-bryce-canyon/2025-04-bryce-canyon-10.jpg", "cap": "Down the staircase" },
+    { "src": "continued_trips/2025-04-bryce-canyon/2025-04-bryce-canyon-11.jpg", "cap": "Red rock on the way to Escalante" },
+    { "src": "continued_trips/2025-04-bryce-canyon/2025-04-bryce-canyon-12.jpg", "cap": "Through Red Canyon" },
+    { "src": "continued_trips/2025-04-bryce-canyon/2025-04-bryce-canyon-13.jpg", "cap": "Nearly there" }
+   ]
   },
   {
    "k": "Stop 11",
@@ -256,10 +271,10 @@ window.MW_TRIP = {
    ],
    "photos": [
     { "src": "continued_trips/2025-04-bryce-canyon/2025-04-bryce-canyon-01.jpg", "cap": "At the park sign" },
+    { "src": "continued_trips/2025-04-bryce-canyon/2025-04-bryce-canyon-06.jpg", "cap": "The amphitheatre from above" },
     { "src": "continued_trips/2025-04-bryce-canyon/2025-04-bryce-canyon-02.jpg", "cap": "On the rim" },
-    { "src": "continued_trips/2025-04-bryce-canyon/2025-04-bryce-canyon-05.jpg", "cap": "Through the tunnel on the trail" },
     { "src": "continued_trips/2025-04-bryce-canyon/2025-04-bryce-canyon-07.jpg", "cap": "Thor's Hammer" },
-    { "src": "continued_trips/2025-04-bryce-canyon/2025-04-bryce-canyon-06.jpg", "cap": "The amphitheatre from above" }
+    { "src": "continued_trips/2025-04-bryce-canyon/2025-04-bryce-canyon-05.jpg", "cap": "Through the tunnel on the trail" }
    ]
   },
   {
@@ -275,9 +290,12 @@ window.MW_TRIP = {
     "We also were lucky enough to get a parking spot at the Canyon Overlook Trail and we hiked the trail to an amazing view of Zion Canyon! So, you may be wondering which trail the front desk lady said we had to do. Well, let's just say we needed to rent some gear for this amazing hike that we will discuss in the next post!"
    ],
    "photos": [
+    { "src": "continued_trips/2025-04-zion/2025-04-zion-17.jpg", "cap": "The Virgin River down the canyon" },
+    { "src": "continued_trips/2025-04-zion/2025-04-zion-18.jpg", "cap": "The falls at the Emerald Pools" },
+    { "src": "continued_trips/2025-04-zion/2025-04-zion-01.jpg", "cap": "Dinner after a long day" },
     { "src": "continued_trips/2025-04-zion/2025-04-zion-15.jpg", "cap": "Above the canyon" },
-    { "src": "continued_trips/2025-04-zion/2025-04-zion-16.jpg", "cap": "On the red rock" },
-    { "src": "continued_trips/2025-04-zion/2025-04-zion-01.jpg", "cap": "Dinner after a long day" }
+    { "src": "continued_trips/2025-04-zion/2025-04-zion-19.jpg", "cap": "The view from the West Rim" },
+    { "src": "continued_trips/2025-04-zion/2025-04-zion-16.jpg", "cap": "On the red rock" }
    ]
   },
   {
@@ -295,10 +313,10 @@ window.MW_TRIP = {
    ],
    "photos": [
     { "src": "continued_trips/2025-04-zion/2025-04-zion-02.jpg", "cap": "Waders, boots and a stick" },
+    { "src": "continued_trips/2025-04-zion/2025-04-zion-04.jpg", "cap": "Deep in the Narrows" },
     { "src": "continued_trips/2025-04-zion/2025-04-zion-09.jpg", "cap": "Wading up the river" },
-    { "src": "continued_trips/2025-04-zion/2025-04-zion-14.jpg", "cap": "How tall the gorge gets" },
     { "src": "continued_trips/2025-04-zion/2025-04-zion-11.jpg", "cap": "Under the hanging garden" },
-    { "src": "continued_trips/2025-04-zion/2025-04-zion-04.jpg", "cap": "Deep in the Narrows" }
+    { "src": "continued_trips/2025-04-zion/2025-04-zion-14.jpg", "cap": "How tall the gorge gets" }
    ]
   },
   {
@@ -315,9 +333,9 @@ window.MW_TRIP = {
    "photos": [
     { "src": "continued_trips/2025-04-valley-of-fire-red-rock/2025-04-valley-of-fire-red-rock-01.jpg", "cap": "Red rock at Valley of Fire" },
     { "src": "continued_trips/2025-04-valley-of-fire-red-rock/2025-04-valley-of-fire-red-rock-02.jpg", "cap": "Late light on the sandstone" },
+    { "src": "continued_trips/2025-04-vegas/2025-04-vegas-05.jpg", "cap": "The Strip, the night before the flight home" },
     { "src": "continued_trips/2025-04-valley-of-fire-red-rock/2025-04-valley-of-fire-red-rock-04.jpg", "cap": "Red rock under a white cap" },
-    { "src": "continued_trips/2025-04-valley-of-fire-red-rock/2025-04-valley-of-fire-red-rock-07.jpg", "cap": "The Red Rock escarpment" },
-    { "src": "continued_trips/2025-04-vegas/2025-04-vegas-05.jpg", "cap": "The Strip, the night before the flight home" }
+    { "src": "continued_trips/2025-04-valley-of-fire-red-rock/2025-04-valley-of-fire-red-rock-07.jpg", "cap": "The Red Rock escarpment" }
    ]
   }
  ],

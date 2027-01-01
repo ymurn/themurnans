@@ -77,6 +77,51 @@
 
   /* ── Navigation ────────────────────────────────────────────────────── */
 
+  /* On a phone, upright or on its side, the bar gets out of the way: it
+     slides off on the way down a page and is back on the first move up.
+     Only someone's own scrolling moves it (a drag, a wheel, the keys); a
+     jump the page makes for them, to a month or a memory, leaves it where
+     it is. Near the top of the page, with the menu open, or with something
+     in the bar focused, it stays. It takes a deliberate 8px either way, so a
+     thumb resting on the glass does not set it flickering. Never on the
+     home page: that is where people find their way round, so the bar stays
+     to hand there. The sliding is in site.css, on --nav-out. */
+  const NAV_PHONE = matchMedia('(max-width: 699px), (orientation: landscape) and (max-height: 520px)');
+  function hideOnScroll(nav) {
+    if (document.body.dataset.page === 'home') return;
+    const root = document.documentElement;
+    const real = () => root.style.setProperty('--nav-real', `${nav.offsetHeight}px`);
+    real();
+    addEventListener('resize', perFrame(real));
+    let away = false, from = scrollY, steering = false, rest = 0;
+    const set = on => { if (on !== away) { away = on; root.classList.toggle('nav-away', on); } };
+    const hands = () => { steering = true; };
+    addEventListener('touchmove', hands, { passive: true });
+    addEventListener('wheel', hands, { passive: true });
+    addEventListener('keydown', e => { if (/^(Arrow(Up|Down)|Page(Up|Down)|Home|End| )$/.test(e.key)) hands(); });
+    const look = () => {
+      const y = scrollY;
+      const stay = !NAV_PHONE.matches || y < 96 || document.body.classList.contains('menu-open') || nav.contains(document.activeElement);
+      if (stay) { set(false); from = y; return; }
+      if (!steering) { from = y; return; }
+      if (y - from > 8) { set(true); from = y; }
+      else if (from - y > 8) { set(false); from = y; }
+    };
+    addEventListener('scroll', () => {
+      clearTimeout(rest);
+      // a fling goes on scrolling after the finger lifts; it is still theirs
+      rest = setTimeout(() => { steering = false; }, 220);
+    }, { passive: true });
+    addEventListener('scroll', perFrame(look), { passive: true });
+    NAV_PHONE.addEventListener('change', look);
+    // the menu opens with the bar in place
+    nav.addEventListener('click', () => set(false));
+  }
+  // How much of the bar's room is free while it is away, for the jumps the
+  // page makes to land where the bands hang now, not where they hang under it.
+  window.MW_NAV = { gone: () => document.documentElement.classList.contains('nav-away')
+    ? parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 56 : 0 };
+
   function initNav() {
     const nav = $('.nav');
     const burger = $('.nav__burger');
@@ -86,6 +131,7 @@
       const onScroll = () => nav.classList.toggle('is-stuck', window.scrollY > 24);
       onScroll();
       addEventListener('scroll', perFrame(onScroll), { passive: true });
+      hideOnScroll(nav);
     }
 
     if (burger && links) {
@@ -94,13 +140,26 @@
         document.body.classList.toggle('menu-open', open);
         burger.setAttribute('aria-expanded', String(open));
       });
+      const shut = () => {
+        links.classList.remove('is-open');
+        document.body.classList.remove('menu-open');
+        burger.setAttribute('aria-expanded', 'false');
+      };
+      /* A link to another page leaves the menu open until that page takes
+         over: shut first, the page being left showed through for a moment
+         and the move to the next page faded from it, which looked like a
+         glitch. The page transition now fades from the menu to the page.
+         A link within this page shuts it, and so does coming back to this
+         page with Back, which can bring it back from the cache still open. */
       links.addEventListener('click', e => {
-        if (e.target.closest('a')) {
-          links.classList.remove('is-open');
-          document.body.classList.remove('menu-open');
-          burger.setAttribute('aria-expanded', 'false');
-        }
+        const a = e.target.closest('a');
+        if (!a) return;
+        const to = new URL(a.href, location.href);
+        const away = to.origin === location.origin && to.pathname !== location.pathname
+          && !a.target && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
+        if (!away) shut();
       });
+      addEventListener('pageshow', e => { if (e.persisted) shut(); });
     }
   }
 
@@ -341,6 +400,8 @@
       if (word) word.textContent = p >= 100 ? 'Cheers' : p === 0 ? 'Pour' : 'More';
       range.setAttribute('aria-valuetext', `${p}% poured`);
       stage.classList.toggle('is-pouring', p > 1 && p < 99);
+      // Once both are in color, they say they can be poked, and that stays.
+      if (p >= 100) stage.classList.add('was-full');
     };
 
     set(0);
@@ -448,6 +509,94 @@
     ],
   };
 
+  /* The comic tail reaches from the card to the one speaking, whatever the
+     card's width or side. Behind him it reaches just behind his head, above
+     the ring; in front of him it points at his mouth, level with it and
+     stopping a clear gap short of his face, so the words come out of him
+     without the tip touching him. Where those are, as fractions of the
+     drawings: the back of David's head 41% across, at the tail's height, the
+     front of his face 88% and his mouth 22.5% down; Yinja faces the other
+     way, 63%, 12% and 21.5%. Measured in the drawing's own box, so its lean and drift
+     do not matter. The tail scales evenly, never stretched, within the
+     sizes it was drawn to look right at. */
+  const HEADS = {
+    bear: { back: .41, face: .88, mouth: .225 },
+    tiger: { back: .63, face: .12, mouth: .215 },
+  };
+  function reachTail(fig, card, nudge) {
+    const tail = $('.fig__tail', card), layer = $('.fig__layer', fig);
+    if (!tail || !layer) return;
+    const W = layer.offsetWidth, w = card.offsetWidth;
+    const flip = card.classList.contains('is-flip');
+    const head = HEADS[fig.dataset.who] || HEADS.bear;
+    const onRight = (fig.dataset.who === 'bear') !== flip;
+    const left = card.offsetLeft + (nudge || 0);
+    const edge = onRight ? left + w : left;
+    const x = (flip ? head.face : head.back) * W;
+    // a breath of space between its tip and his hair, or his face
+    const gap = flip ? 18 : 14;
+    const reach = onRight ? x - gap - edge : edge - (x + gap);
+    const len = Math.round(Math.max(40, Math.min(96, reach + 2)));
+    const th = Math.round(len * 30 / 64);
+    tail.style.width = `${len}px`;
+    tail.style.height = `${th}px`;
+    // the tip is 2/30 of the way down the tail: set it at his mouth, with the
+    // tail's root kept on the card's straight side, clear of its corners
+    if (flip) {
+      const tip = head.mouth * layer.offsetHeight - card.offsetTop;
+      const top = Math.max(8, Math.min(card.offsetHeight - th - 16, tip - th * 2 / 30));
+      tail.style.top = `${Math.round(top)}px`;
+    } else tail.style.removeProperty('top');
+  }
+
+  /* The balloon over his head: as wide as reads well, its foot just clear
+     of his hair, the tail dropping from near its inner corner to just short
+     of his mouth, and slid along to stay in the drawings' column and on the
+     screen. False where it would run up under the bar, so the caller can
+     put it somewhere else. */
+  function balloon(fig, card, lo) {
+    const layer = $('.fig__layer', fig), drop = $('.fig__drop', card);
+    if (!layer || !drop) return false;
+    const bear = fig.dataset.who === 'bear';
+    const head = HEADS[fig.dataset.who] || HEADS.bear;
+    const W = layer.offsetWidth, H = layer.offsetHeight, L = layer.getBoundingClientRect();
+    // where he stands in the layout, not where his hover lift or a hop has
+    // him this instant: read from the stage, which neither moves
+    const stage = fig.closest('.stage');
+    const top = stage ? stage.getBoundingClientRect().top + fig.offsetTop + layer.offsetTop : L.top;
+    const show = fig.closest('.hero__show').getBoundingClientRect();
+    card.classList.remove('is-flip');
+    card.classList.add('is-above');
+    const cw = Math.round(Math.min(340, show.width - 16));
+    card.style.width = `${cw}px`;
+    const ch = card.offsetHeight;
+    // the tip, in front of his face and level with his mouth, a clear gap off
+    const mx = head.face * W + (bear ? 16 : -16), my = head.mouth * H;
+    const foot = Math.round(.03 * H - 12);                  // the balloon's foot, over his hair
+    const len = Math.max(40, Math.min(110, my - foot));
+    const dw = Math.round(len * 30 / 64);
+    const tip = dw * 2 / 30;                                 // the tip's offset in the drawn tail
+    // the tail's left edge, so its tip lands at his mouth
+    const dl = bear ? mx - tip : mx - dw + tip;
+    let left = bear ? dl - 24 : dl + dw + 24 - cw;
+    const bar = $('.nav'), nav = bar ? bar.getBoundingClientRect().bottom : 56;
+    if (top + foot - ch < nav + 8) { card.classList.remove('is-above'); card.style.removeProperty('width'); return false; }
+    // keep the whole balloon in the column and on the screen
+    const pageLeft = L.left + left;
+    if (pageLeft < lo) left += lo - pageLeft;
+    if (L.left + left + cw > innerWidth - 24) left -= L.left + left + cw - (innerWidth - 24);
+    const inCard = Math.max(16, Math.min(cw - dw - 16, dl - left));
+    card.style.left = `${Math.round(left)}px`;
+    card.style.top = `${foot - ch}px`;
+    drop.style.left = `${Math.round(inCard)}px`;
+    drop.style.width = `${dw}px`;
+    drop.style.height = `${Math.round(len)}px`;
+    card.style.setProperty('--ox', `${Math.round(inCard + dw / 2)}px`);
+    return true;
+  }
+
+  // where what they say opens beside his head rather than over it (site.css)
+  const BESIDE = matchMedia('(min-width: 861px), (min-width: 640px) and (min-aspect-ratio: 4/3)');
   function initChatter() {
     $$('.fig').forEach(fig => {
       const say = $('.fig__say', fig);
@@ -456,11 +605,130 @@
       let i = Math.floor(Math.random() * lines.length);
       let hide = null;
 
+      // The card beside the drawing has to stay on the screen: where there is
+      // not room beside it, it slides in toward the drawing just enough.
+      const card = $('.fig__card', fig);
+      if (card) fig.addEventListener('pointerenter', () => {
+        // It goes behind him, by his back. Where the screen runs a little
+        // short there it narrows to fit; where it runs out (a narrow window,
+        // or the drawings drifting apart as the hero scrolls away) it goes in
+        // front of him instead, and only where neither side has room does it
+        // slide in over the drawing. Paused while it
+        // measures, so a card still easing back from the last hover is not
+        // read part way.
+        card.style.transition = 'none';
+        ['--nudge', 'width', 'left', 'top', '--ox'].forEach(k => card.style.removeProperty(k));
+        card.classList.remove('is-narrow', 'is-above');
+        // the margin covers its tilt and the drawing's lean toward the pointer,
+        // which is still settling as this measures
+        const pad = 24, w = card.offsetWidth;
+        // side by side with the title (a wide screen), the cards stay in the
+        // drawings' column rather than open over the words
+        const show = fig.closest('.hero__show');
+        const lo = show && getComputedStyle(show).display !== 'contents'
+          ? Math.max(pad, show.getBoundingClientRect().left) : pad;
+        const overhang = () => {
+          const b = card.getBoundingClientRect();
+          // read from the side it hangs off, the one its scale-in leaves put
+          const fromRight = (fig.dataset.who === 'bear') !== card.classList.contains('is-flip');
+          const left = fromRight ? b.right - w : b.left;
+          return left < lo ? lo - left : left + w > innerWidth - pad ? innerWidth - pad - (left + w) : 0;
+        };
+        // Side by side with the title, it is a balloon over his head, the
+        // tail down to his mouth; where the screen is too short for that, it
+        // opens toward the other one, in the room between the two of them,
+        // narrowed to fit it.
+        if (lo !== pad && balloon(fig, card, lo)) { void card.offsetWidth; card.style.removeProperty('transition'); return; }
+        if (lo !== pad) {
+          card.classList.add('is-flip');
+          const other = $(`.fig--${fig.dataset.who === 'bear' ? 'tiger' : 'bear'} .fig__layer`);
+          const o = other.getBoundingClientRect(), b = card.getBoundingClientRect();
+          const room = Math.floor(fig.dataset.who === 'bear' ? o.left - 8 - b.left : b.right - (o.right + 8));
+          if (room < w) {
+            card.style.width = `${Math.max(150, room)}px`;
+            card.classList.toggle('is-narrow', room < 196);
+          }
+          reachTail(fig, card, 0);
+          void card.offsetWidth;
+          card.style.removeProperty('transition');
+          return;
+        }
+        card.classList.remove('is-flip');
+        let shift = overhang();
+        // a little short of room behind him: it narrows to fit there first
+        if (shift && w - Math.abs(shift) >= 150) {
+          const fits = Math.floor(w - Math.abs(shift));
+          card.style.width = `${fits}px`;
+          // set a size smaller, so the lines stay a readable length
+          card.classList.toggle('is-narrow', fits < 196);
+          shift = 0;
+        }
+        if (shift) {
+          card.classList.add('is-flip');
+          const flipped = overhang();
+          if (Math.abs(flipped) < Math.abs(shift)) shift = flipped;
+          else card.classList.remove('is-flip');
+        }
+        if (shift) card.style.setProperty('--nudge', `${Math.round(shift)}px`);
+        reachTail(fig, card, shift);
+        void card.offsetWidth;
+        card.style.removeProperty('transition');
+      });
+
+      // A bubble has to be all on the screen: measured from its centre, which
+      // its scale-in leaves where it is, and slid back on by the overhang.
+      // The slide is paused while it measures, or a bubble already open would
+      // be read part way back from its last line's slide.
+      const fit = () => {
+        say.style.transition = 'none';
+        ['--sx', 'width', 'max-width', 'top', 'left', 'right'].forEach(k => say.style.removeProperty(k));
+        // Wider than a phone held upright it opens toward the other one: as
+        // wide as the room between them, and with its point at his mouth.
+        if (BESIDE.matches) {
+          const layer = $('.fig__layer', fig), bear = fig.dataset.who === 'bear';
+          const other = $(`.fig--${bear ? 'tiger' : 'bear'} .fig__layer`).getBoundingClientRect();
+          const head = HEADS[fig.dataset.who] || HEADS.bear;
+          // the tip of its tail a breath off his face, close enough that the
+          // words plainly come from his mouth: 8px, the tail reaching 15px out
+          // from the bubble's side
+          const L = layer.getBoundingClientRect(), W = layer.offsetWidth;
+          const off = Math.round((bear ? head.face : 1 - head.face) * W + 8 + 15);
+          say.style[bear ? 'left' : 'right'] = `${off}px`;
+          const from = bear ? L.left + off : L.right - off;
+          const room = bear ? other.left - 8 - from : from - (other.right + 8);
+          // as wide as its words, up to the room between them
+          say.style.maxWidth = `${Math.round(Math.max(104, Math.min(260, room)))}px`;
+          // a narrow room: the same words, a size smaller, so the lines stay a readable length
+          say.classList.toggle('is-tight', room < 180);
+          // the tail's tip is 28px down the bubble: set it level with his mouth
+          say.style.top = `${Math.round(head.mouth * layer.offsetHeight - 28)}px`;
+        }
+        const b = say.getBoundingClientRect(), w = say.offsetWidth, pad = 12;
+        const cx = b.left + b.width / 2, left = cx - w / 2, right = cx + w / 2;
+        const sx = left < pad ? pad - left : right > innerWidth - pad ? innerWidth - pad - right : 0;
+        if (sx) say.style.setProperty('--sx', `${Math.round(sx)}px`);
+        void say.offsetWidth;
+        say.style.removeProperty('transition');
+      };
+
+      // One of them talks at a time: poking one hushes the other.
+      const hush = () => {
+        clearTimeout(hide);
+        say.classList.remove('is-said');
+        fig.classList.remove('is-talking');
+      };
+      fig.addEventListener('fig:hush', hush);
+
       fig.addEventListener('click', () => {
+        $$('.fig').forEach(o => { if (o !== fig) o.dispatchEvent(new Event('fig:hush')); });
         say.textContent = lines[i % lines.length];
         i++;
+        fit();
         say.classList.add('is-said');
-        fig.classList.add('is-talking');
+        fig.classList.add('is-talking', 'was-poked');
+        // found it: the two stop hopping for attention
+        const stage = fig.closest('.stage');
+        if (stage) stage.classList.add('was-poked');
         if (!calm) {
           fig.classList.remove('is-bouncing');
           void fig.offsetWidth;              // restart the animation
@@ -468,12 +736,17 @@
           celebrateFrom(say, 10);
         }
         clearTimeout(hide);
-        hide = setTimeout(() => {
-          say.classList.remove('is-said');
-          fig.classList.remove('is-talking');
-        }, 4200);
+        // as long as the line takes to read and no longer: a beat to find it,
+        // and a glance a word, from 1.4s for "Go Reds." to 2.6s for the longest
+        const words = say.textContent.trim().split(/\s+/).length;
+        hide = setTimeout(hush, Math.min(2600, Math.max(1400, 800 + 150 * words)));
       });
     });
+
+    // A tap anywhere else, or Escape, closes what was said.
+    const hushAll = () => $$('.fig').forEach(f => f.dispatchEvent(new Event('fig:hush')));
+    document.addEventListener('pointerdown', e => { if (!e.target.closest('.fig')) hushAll(); }, { passive: true });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') hushAll(); });
   }
 
   /* ── The memory machine ────────────────────────────────────────────── */
@@ -707,7 +980,8 @@
         const pics = claims[k].length ? claims[k] : (left.length ? left : shots);
         if (!text) return;
         out.push({
-          date: /\d{4}/.test(t.dates) ? t.dates : `${t.dates}, ${Y.year}`,
+          date: !t.dates ? `${MONTH_NAMES[m.month - 1][0].toUpperCase()}${MONTH_NAMES[m.month - 1].slice(1)} ${Y.year}`
+            : /\d{4}/.test(t.dates) ? t.dates : `${t.dates}, ${Y.year}`,
           place: t.place,
           short: String(t.place).split(/[,:&]| to /)[0].trim(),
           text,
@@ -806,7 +1080,7 @@
       const pos = photo.pos ? ` style="object-position:${esc(photo.pos)}"` : '';
 
       card.innerHTML = `
-        <div class="memory__pic"><img src="${esc(photo.url)}" alt="${esc(c.place)}, ${esc(c.date)}"${pos} decoding="async"></div>
+        <div class="memory__pic"><img ${picAt(photo.url, '(max-width: 699px) 90vw, 420px')} alt="${esc(c.place)}, ${esc(c.date)}"${pos} decoding="async"></div>
         <div class="memory__body">
           <span class="memory__date">${esc(c.date)}</span>
           <h3 class="memory__place">${esc(c.place)}</h3>
@@ -815,6 +1089,7 @@
         </div>`;
       // the postmark on a dressed card names this memory, not the sticker
       card.dataset.stamp = `${stampName(c)} · ${c.year}`;
+      fitPics(card);
       if (look) card.dataset.look = look;
       else delete card.dataset.look;
       stickers.forEach(st => st.setAttribute('aria-pressed', String(st.dataset.look === look)));
@@ -911,7 +1186,7 @@
           ${c.photos.length ? `<div class="strip" data-n="${c.photos.length}" data-reveal="wipe" style="--d:150ms">${
             c.photos.map((p, k) => `
               <figure class="shot" data-shot data-src="assets/photos/${p}" data-cap="${esc(c.place)} · ${esc(c.date)}" tabindex="0" role="button" aria-label="Enlarge photograph ${k + 1} from ${esc(c.place)}">
-                <img src="assets/photos/${p}" alt="${esc(c.place)}, ${esc(c.date)}" loading="${i < 2 ? 'eager' : 'lazy'}" decoding="async">
+                <img ${picAt(`assets/photos/${p}`)} alt="${esc(c.place)}, ${esc(c.date)}" loading="${i < 2 ? 'eager' : 'lazy'}" decoding="async">
               </figure>`).join('')
           }</div>` : ''}
         </div>
@@ -925,8 +1200,8 @@
         </div>
         <div class="chap__body">
           <h2 class="chap__place" data-reveal="up">The honeymoon, and every year since.</h2>
-          <p class="chap__text" data-reveal="up" style="--d:90ms">Volume One stops the week before the wedding, because that is where the old
-          site stopped. Volume Two picks up two days after it, with the honeymoon from Sacramento to Seattle,
+          <p class="chap__text" data-reveal="up" style="--d:90ms">This page stops the week before the wedding, because that is where the old
+          site stopped. The year pages pick up two days after it, with the honeymoon from Sacramento to Seattle,
           then a page for every year since.</p>
           <div data-reveal="up" style="--d:150ms"><a class="btn btn--ghost" href="2022.html" data-magnet>Start with the honeymoon</a></div>
         </div>
@@ -970,7 +1245,7 @@
     yearBtns.forEach(btn => btn.addEventListener('click', () => {
       const first = chaps.find(c => c.dataset.year === btn.dataset.year);
       if (first) {
-        const top = first.getBoundingClientRect().top + scrollY - 120;
+        const top = first.getBoundingClientRect().top + scrollY - 120 + window.MW_NAV.gone();
         scrollTo({ top, behavior: calm ? 'auto' : 'smooth' });
       }
     }));
@@ -1005,10 +1280,10 @@
       groupOf: el => (el && el.dataset.chap != null ? Number(el.dataset.chap) : -1),
       caption: (i, said, n) => items[i]
         ? { k: when(i), title: said || items[i].short }
-        : { k: 'Volume One', title: `${n} places` },
+        : { k: '2020 to 2022', title: `${n} places` },
       aria: 'Map of the chapters before the wedding',
-      whole: 'Whole volume',
-      sheet: { k: 'Volume One', title: 'Everywhere, before the wedding' },
+      whole: 'Whole timeline',
+      sheet: { k: '2020 to 2022', title: 'Everywhere, before the wedding' },
       event: 'story:chapter'
     });
   }
@@ -1023,7 +1298,7 @@
       <article class="table-card" data-reveal="up" style="--d:${i * 70}ms" data-tilt>
         <div class="table-card__pic${r.photo ? '' : ' table-card__pic--empty'}">
           ${r.photo
-            ? `<img src="assets/photos/${r.photo}" alt="${esc(r.name)}" loading="lazy" decoding="async">`
+            ? `<img ${picAt(`assets/photos/${r.photo}`)} alt="${esc(r.name)}" loading="lazy" decoding="async">`
             : `<svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                  <path d="M38,38 H82 L77,96 H43 Z"/><path d="M35,38 H85"/><path d="M41,96 H79"/>
                  <path d="M82,48 h9a8,8 0 0 1 8,8v10a8,8 0 0 1 -8,8h-6"/>
@@ -1175,28 +1450,165 @@
 
     const img = $('.lightbox__img', box);
     const cap = $('.lightbox__cap', box);
-    let idx = 0, opener = null;
+    let idx = 0, opener = null, turn = 0;
 
-    const show = i => {
+    /* The zoom. With motion on, the photograph grows out of the print that
+       was tapped and goes back into it when it is put away: the print's own
+       crop opens out to the whole picture on the way up and closes in again
+       on the way down. A print that has scrolled away is brought back on
+       screen first, under the dark, so the photograph has somewhere to land.
+       assets/css/motion.css styles the window for it (lightbox--zoom). */
+    const zoom = !calm && document.documentElement.classList.contains('mo') && !!img.animate;
+    if (zoom) box.classList.add('lightbox--zoom');
+    const ZOOM_UP = 'cubic-bezier(.2, .9, .1, 1)', ZOOM_DOWN = 'cubic-bezier(.4, 0, .1, 1)';
+    const printOf = i => shots[i] && ($('img', shots[i]) || shots[i]);
+    const onScreen = el => {
+      const r = el.getBoundingClientRect();
+      return r.width > 0 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
+    };
+    // in the clear, not just on screen: a print half under the sticky map
+    // band would take the photograph and then cut it off as it lands
+    const inClear = el => {
+      if (!onScreen(el)) return false;
+      const r = el.getBoundingClientRect(), frame = el.closest('[data-shot]') || el;
+      box.style.pointerEvents = 'none';
+      const ok = [[.5, .5], [.1, .1], [.9, .1], [.1, .9], [.9, .9]].every(([a, b]) => {
+        const x = r.left + r.width * a, y = r.top + r.height * b;
+        const hit = x >= 0 && y >= 0 && x <= innerWidth && y <= innerHeight && document.elementFromPoint(x, y);
+        return hit && frame.contains(hit);
+      });
+      box.style.pointerEvents = '';
+      return ok;
+    };
+    // Bring a print into the clear: across, inside a row that scrolls, then
+    // down, to the middle of what the sticky bars and the map band leave.
+    const bringBack = el => {
+      const frame = el.closest('[data-shot]') || el;
+      frame.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'instant' });
+      box.style.pointerEvents = 'none';
+      let top = 0;
+      for (; top < innerHeight * .6; top += 8) {
+        let hit = document.elementFromPoint(innerWidth / 2, top), stuck = false;
+        for (; hit && hit !== document.body; hit = hit.parentElement) {
+          const p = getComputedStyle(hit).position;
+          if (p === 'fixed' || p === 'sticky') { stuck = true; break; }
+        }
+        if (!stuck) break;
+      }
+      box.style.pointerEvents = '';
+      const r = frame.getBoundingClientRect();
+      scrollTo({ top: scrollY + (r.top + r.height / 2) - (top + innerHeight) / 2, behavior: 'instant' });
+    };
+    // the print's box as a transform and a clip on the big photograph at rest
+    const asPrint = (th, F) => {
+      const T = th.getBoundingClientRect();
+      const s = Math.max(T.width / F.width, T.height / F.height);
+      const vw = T.width / s, vh = T.height / s;
+      const pos = getComputedStyle(th).objectPosition.split(' ').map(v => v.endsWith('%') ? parseFloat(v) / 100 : .5);
+      const ox = (F.width - vw) * (pos[0] ?? .5), oy = (F.height - vh) * (pos[1] ?? .5);
+      const cx = F.left + F.width / 2, cy = F.top + F.height / 2;
+      const tx = T.left - cx - s * (F.left + ox - cx), ty = T.top - cy - s * (F.top + oy - cy);
+      const r = (parseFloat(getComputedStyle(th.closest('[data-shot]') || th).borderTopLeftRadius) || 0) / s;
+      return {
+        transform: `translate(${tx}px, ${ty}px) scale(${s})`,
+        clipPath: `inset(${oy}px ${F.width - vw - ox}px ${F.height - vh - oy}px ${ox}px round ${r}px)`,
+      };
+    };
+    const FULL = { transform: 'translate(0px, 0px) scale(1)', clipPath: 'inset(-120px -120px -120px -120px round 2px)' };
+    let flight = null;
+
+    // Opening sets the photograph at once. Stepping through, the old one
+    // slips away from the direction of travel, and the new one comes in from
+    // it once it is decoded, so a photograph never paints half loaded.
+    const show = (i, dir = 0) => {
       idx = (i + shots.length) % shots.length;
       const s = shots[idx];
-      img.src = s.dataset.src;
-      img.alt = s.dataset.cap || '';
-      cap.textContent = `${s.dataset.cap || ''}  ·  ${idx + 1} / ${shots.length}`;
+      const set = () => {
+        img.src = s.dataset.src;
+        img.alt = s.dataset.cap || '';
+        cap.textContent = `${s.dataset.cap || ''}  ·  ${idx + 1} / ${shots.length}`;
+      };
+      if (!dir || calm || !box.classList.contains('is-open')) { set(); return; }
+      const mine = ++turn;
+      const next = new Image();
+      next.src = s.dataset.src;
+      const ready = Promise.race([next.decode().catch(() => {}), new Promise(r => setTimeout(r, 700))]);
+      const out = img.animate(
+        [{ opacity: 1, translate: img.style.translate || '0 0' }, { opacity: 0, translate: `${-dir * 18}px 0` }],
+        { duration: 150, easing: 'cubic-bezier(.4, 0, 1, 1)', fill: 'forwards' });
+      img.style.translate = '';
+      Promise.all([ready, out.finished.catch(() => {})]).then(() => {
+        if (mine !== turn) return;
+        set();
+        out.cancel();
+        img.animate([{ opacity: 0, translate: `${dir * 18}px 0` }, { opacity: 1, translate: '0 0' }],
+          { duration: 380, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+      });
     };
 
     const open = i => {
+      if (flight) { flight.cancel(); flight = null; }
       opener = document.activeElement;
       show(i);
+      const th = zoom && printOf(idx);
+      const fly = th && onScreen(th);
+      img.style.visibility = fly ? 'hidden' : '';
       box.classList.add('is-open');
       document.body.style.overflow = 'hidden';
-      $('.lightbox__x', box).focus();
+      $('.lightbox__x', box).focus({ preventScroll: true });
+      if (zoom && !fly) img.animate([{ opacity: 0, transform: 'scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: ZOOM_UP });
+      if (!fly) return;
+      // the same file the print shows, so it is usually ready at once
+      const ready = img.complete && img.naturalWidth ? Promise.resolve()
+        : Promise.race([img.decode().catch(() => {}), new Promise(r => setTimeout(r, 300))]);
+      ready.then(() => {
+        img.style.visibility = '';
+        if (!img.naturalWidth || !box.classList.contains('is-open')) return;
+        const from = asPrint(th, img.getBoundingClientRect());
+        th.style.visibility = 'hidden';
+        const up = flight = img.animate([from, FULL], { duration: 560, easing: ZOOM_UP });
+        up.finished.catch(() => {}).then(() => { th.style.visibility = ''; if (flight === up) flight = null; });
+      });
     };
 
-    const close = () => {
-      box.classList.remove('is-open');
+    const close = (drag = null) => {
+      if (!box.classList.contains('is-open')) return;
       document.body.style.overflow = '';
-      if (opener) opener.focus();
+      if (opener) opener.focus({ preventScroll: true });
+      // the photograph goes the moment it has landed, not when the window
+      // finishes hiding half a second later
+      const shut = () => {
+        if (zoom) img.style.visibility = 'hidden';
+        box.classList.remove('is-open', 'is-leaving', 'is-dragging');
+        box.style.removeProperty('--lb-a');
+        img.style.transform = '';
+      };
+      if (!zoom) { shut(); return; }
+      if (flight) flight.cancel();
+      box.classList.remove('is-dragging');
+      const th = printOf(idx);
+      // put the page back where this photograph lives, out of sight
+      if (th && !inClear(th)) bringBack(th);
+      const at = drag ? { transform: `translate(${drag.x}px, ${drag.y}px) scale(${drag.k})`, clipPath: FULL.clipPath } : FULL;
+      img.style.transform = '';
+      box.classList.add('is-leaving');
+      if (!th || !inClear(th)) {
+        // nowhere to land (a print folded away): it fades where it is
+        const fade = flight = img.animate([{ ...at, opacity: 1 }, { ...at, opacity: 0 }], { duration: 260, easing: 'ease-out', fill: 'forwards' });
+        fade.finished.then(() => { if (flight !== fade) return; shut(); fade.cancel(); flight = null; }, () => {});
+        return;
+      }
+      const F = img.getBoundingClientRect();
+      const to = asPrint(th, F);
+      th.style.visibility = 'hidden';
+      const down = flight = img.animate([at, to], { duration: drag ? 460 : 500, easing: ZOOM_DOWN, fill: 'forwards' });
+      down.finished.then(() => {
+        th.style.visibility = '';
+        if (flight !== down) return;
+        shut();
+        down.cancel();
+        flight = null;
+      }, () => { th.style.visibility = ''; });
     };
 
     shots.forEach((s, i) => {
@@ -1206,16 +1618,76 @@
       });
     });
 
-    $('.lightbox__x', box).addEventListener('click', close);
-    $('.lightbox__nav--prev', box).addEventListener('click', () => show(idx - 1));
-    $('.lightbox__nav--next', box).addEventListener('click', () => show(idx + 1));
+    $('.lightbox__x', box).addEventListener('click', () => close());
+    $('.lightbox__nav--prev', box).addEventListener('click', () => show(idx - 1, -1));
+    $('.lightbox__nav--next', box).addEventListener('click', () => show(idx + 1, 1));
     box.addEventListener('click', e => { if (e.target === box || e.target === img) close(); });
+    const vert = (dy) => zoom
+      ? { k: Math.max(.72, 1 - dy / 900) }
+      : null;
+
+    // On a phone the photograph follows the thumb: sideways to the next one,
+    // down to put it away. Short of the line, it settles back where it was.
+    let t0 = null;
+    box.addEventListener('touchstart', e => {
+      if (e.touches.length !== 1) { t0 = null; return; }
+      t0 = { x: e.touches[0].clientX, y: e.touches[0].clientY, axis: '' };
+      img.style.transition = 'none';
+    }, { passive: true });
+    box.addEventListener('touchmove', e => {
+      if (!t0) return;
+      const dx = e.touches[0].clientX - t0.x, dy = e.touches[0].clientY - t0.y;
+      if (!t0.axis && Math.hypot(dx, dy) > 8) t0.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+      if (t0.axis === 'x') img.style.translate = `${dx * .9}px 0`;
+      if (t0.axis === 'y' && dy > 0 && zoom) {
+        // the photograph comes away under the thumb, shrinking as it goes
+        box.classList.add('is-dragging');
+        img.style.transform = `translate(${dx * .9}px, ${dy * .9}px) scale(${vert(dy).k})`;
+        box.style.setProperty('--lb-a', String(Math.max(.25, 1 - dy / 420)));
+      } else if (t0.axis === 'y' && dy > 0) { img.style.translate = `0 ${dy * .8}px`; box.style.opacity = String(Math.max(.4, 1 - dy / 500)); }
+      t0.dx = dx; t0.dy = dy;
+    }, { passive: true });
+    const settle = () => {
+      img.style.transition = '';
+      box.style.opacity = '';
+      if (zoom && img.style.transform) {
+        const from = img.style.transform;
+        img.style.transform = '';
+        box.classList.remove('is-dragging');
+        box.style.removeProperty('--lb-a');
+        img.animate([{ transform: from }, { transform: 'none' }], { duration: 480, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+      }
+      if (!img.style.translate) return;
+      const from = img.style.translate;
+      img.style.translate = '';
+      img.animate([{ translate: from }, { translate: '0 0' }], { duration: 420, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+    };
+    box.addEventListener('touchend', () => {
+      const t = t0; t0 = null;
+      if (!t || !t.axis) { settle(); return; }
+      if (t.axis === 'x' && Math.abs(t.dx) > 56) { img.style.transition = ''; show(idx + (t.dx < 0 ? 1 : -1), t.dx < 0 ? 1 : -1); return; }
+      if (t.axis === 'y' && t.dy > 90 && zoom) {
+        // from where the thumb let go, straight back into its print
+        img.style.transition = '';
+        close({ x: t.dx * .9, y: t.dy * .9, k: vert(t.dy).k });
+        return;
+      }
+      if (t.axis === 'y' && t.dy > 90) {
+        // fade from where the thumb left it, then put the photograph back
+        box.style.opacity = '';
+        close();
+        setTimeout(() => { img.style.transition = ''; img.style.translate = ''; }, 520);
+        return;
+      }
+      settle();
+    });
+    box.addEventListener('touchcancel', () => { t0 = null; settle(); });
 
     addEventListener('keydown', e => {
       if (!box.classList.contains('is-open')) return;
       if (e.key === 'Escape') close();
-      if (e.key === 'ArrowLeft') show(idx - 1);
-      if (e.key === 'ArrowRight') show(idx + 1);
+      if (e.key === 'ArrowLeft') show(idx - 1, -1);
+      if (e.key === 'ArrowRight') show(idx + 1, 1);
     });
   }
 
@@ -1295,16 +1767,42 @@
       body.scrollTop = 0;
     };
 
-    const open = i => {
+    /* With motion on, the window grows out of the card that was tapped and
+       shrinks back into it: one uniform scale from the card's middle, so the
+       words never stretch on the way. The rail is held still while it is
+       open, so the card is still there to go back to. */
+    const card = $('.quote__card', box);
+    const zoom = !calm && document.documentElement.classList.contains('mo') && !!card.animate;
+    if (zoom) box.classList.add('quote--zoom');
+    let from = null, flight = null;
+    const toCard = el => {
+      const a = el.getBoundingClientRect(), b = card.getBoundingClientRect();
+      const s = Math.min(a.width / b.width, a.height / b.height);
+      return `translate(${a.left + a.width / 2 - (b.left + b.width / 2)}px, ${a.top + a.height / 2 - (b.top + b.height / 2)}px) scale(${s})`;
+    };
+
+    const open = (i, el = null) => {
       opener = document.activeElement;
       show(i);
       box.classList.add('is-open');
       document.body.style.overflow = 'hidden';
       if (rest) rest(1e9);                       // the rail waits where it is
-      $('.quote__x', box).focus();               // visible in this same frame
+      $('.quote__x', box).focus({ preventScroll: true });   // visible in this same frame
+      if (flight) { flight.cancel(); flight = null; }
+      from = zoom && el && el.getClientRects().length ? el : null;
+      if (from) {
+        flight = card.animate([{ transform: toCard(from), opacity: 0, offset: 0 }, { opacity: 1, offset: .35 }, { transform: 'none', opacity: 1 }],
+          { duration: 560, easing: 'cubic-bezier(.2, .9, .1, 1)' });
+      }
     };
 
     const close = () => {
+      if (zoom && from && from.getClientRects().length) {
+        if (flight) flight.cancel();
+        // held at the card until the window has faded, then let go
+        flight = card.animate([{ transform: 'none', opacity: 1 }, { transform: toCard(from), opacity: 0 }],
+          { duration: 360, easing: 'cubic-bezier(.4, 0, .2, 1)', fill: 'forwards' });
+      }
       box.classList.remove('is-open');
       document.body.style.overflow = '';
       if (rest) rest(600);
@@ -1323,7 +1821,7 @@
       const i = items.findIndex(it => $('.talk__full', it).id === id);
       if (i < 0) return;
       e.preventDefault();
-      open(i);
+      open(i, card);
     });
 
     $('.quote__x', box).addEventListener('click', close);
@@ -1451,7 +1949,7 @@
     host.classList.add('is-swapping');      // the first stack is laid down, not gathered
     host.innerHTML = pick().map(s => `
       <figure class="snap"${loose ? ' data-drag' : ''}>
-        <img src="${photo(s)}" alt="David and Yinja" loading="lazy" decoding="async" draggable="false">
+        <img ${picAt(photo(s), '(max-width: 699px) 40vw, 260px')} alt="David and Yinja" loading="lazy" decoding="async" draggable="false">
         <figcaption class="snap__cap">
           <span class="snap__where">${esc(where(s))}</span>
           <span class="snap__when">${esc(when(s))}</span>
@@ -1491,7 +1989,7 @@
         const s = next[i % next.length];
         const img = $('img', el);
         img.loading = 'eager';                 // on screen by now, so no reason to wait
-        img.src = photo(s);
+        picTo(img, photo(s));
         $('.snap__where', el).textContent = where(s);
         $('.snap__when', el).textContent = when(s);
       });
@@ -1503,7 +2001,8 @@
       const ready = Promise.race([
         Promise.all(next.map(s => {
           const im = new Image();
-          im.src = photo(s);
+          im.sizes = $('img', prints[0]).sizes;   // the copy the print will show
+          picTo(im, photo(s));
           return im.decode().catch(() => {});
         })),
         new Promise(r => setTimeout(r, 1200)),
@@ -1607,6 +2106,11 @@
       ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
 
+  // the small copy where the spot is small (assets/js/pics.js)
+  function picAt(u, guess) { return window.MW_PIC ? MW_PIC.src(u, guess) : `src="${esc(u)}"`; }
+  function picTo(img, u) { if (window.MW_PIC) MW_PIC.set(img, u); else img.src = u; }
+  function fitPics(root) { if (window.MW_PIC) MW_PIC.fit(root); }
+
   /* ── Anniversary: computed live so it never goes stale ────────────── */
 
   const WEDDING = new Date(2022, 7, 6);   // 6 August 2022
@@ -1690,16 +2194,16 @@
   const VISITED = [
     'NY', 'NJ', 'CT', 'RI', 'MA', 'VT', 'NH', 'ME', 'PA', 'DE', 'MD', 'DC', 'VA', 'WV',
     'NC', 'SC', 'GA', 'FL', 'TN', 'OH', 'IN', 'IL', 'TX', 'NM', 'CO', 'UT', 'AZ', 'NV',
-    'CA', 'OR', 'WA', 'ND', 'SD', 'WY', 'KY', 'NE', 'CA-QC'
+    'CA', 'OR', 'WA', 'ND', 'SD', 'WY', 'KY', 'NE', 'MT', 'AL', 'MS', 'LA', 'CA-QC'
   ];
 
-  /* Been there, not written up yet. The year pages stop at 2025, so a state
-     from a trip since then is carried here by hand until a page for its year
-     catches up: add its code the day you get home, and take it out again once
-     its trip is in assets/js/years/ and memories.js has been rebuilt. The map
-     says "just been" for these rather than the line it gives a state we only
-     ever drove through, because one of them is a promise and the other is not. */
-  const FRESH = { ND: 2026, SD: 2026, WY: 2026, NE: 2026 };
+  /* Been there, not written up yet. A state from a trip that is not on a year
+     page yet is carried here by hand until its year catches up: add its code
+     the day you get home, and take it out again once its trip is in
+     assets/js/years/ and memories.js has been rebuilt. The map says "just
+     been" for these rather than the line it gives a state we only ever drove
+     through, because one of them is a promise and the other is not. */
+  const FRESH = {};
   const HOME = 'NY';
   // the gold four-point star from the logo, centered on 0 0
   const STAR = 'M0-10.5C.8-3.3 2.8-1.1 8.4 0 2.8 1.1.8 3.3 0 10.5-.8 3.3-2.8 1.1-8.4 0-2.8-1.1-.8-3.3 0-10.5Z';
@@ -1788,12 +2292,14 @@
 
      UPRIGHT  a tablet stood up: the map across the top, the cards one row to
               swipe, so six is a row rather than a long one.
-     SIDEWAYS a phone on its side: two columns, the map sticky beside them.
+     SIDEWAYS a phone on its side, or anything under a desktop's width that
+              is wider than tall: two columns, the map beside one row of
+              cards, two to the column.
      wide     the desktop: two columns, four cards cut to the map's height.
 
      Where the map keeps its place the pill has nothing to stand in for. */
   const UPRIGHT  = '(min-width: 700px) and (orientation: portrait)';
-  const SIDEWAYS = '(min-width: 700px) and (max-height: 520px) and (orientation: landscape)';
+  const SIDEWAYS = '(min-width: 600px) and (max-width: 999px) and (orientation: landscape)';
   const wide = () => innerWidth >= 1000 && !matchMedia(UPRIGHT).matches;
   const beside = () => wide() || matchMedia(SIDEWAYS).matches;
   /* The pill stands in for a map that has scrolled away, which only ever
@@ -1801,9 +2307,9 @@
      upright on a tablet the map and one row of cards are a single screen,
      and on a desktop the map is in the other column: on all three there is
      nothing for it to stand in for, and a control that answers a question
-     nobody asked is a control that can only be in the way. Matches the rule
-     that hides it in site.css. */
-  const phone = () => innerWidth < 700;
+     nobody asked is a control that can only be in the way. Matches the rules
+     that hide it in site.css: a phone on its side under 700 is sideways. */
+  const phone = () => innerWidth < 700 && !matchMedia(SIDEWAYS).matches;
 
   function shuffled(list) {
     const a = list.slice();
@@ -1832,6 +2338,26 @@
     const extra = [...(been.has('DC') ? ['DC'] : []), ...ours.filter(r => r.id.startsWith('CA-')).map(r => r.name)];
     const summary = `${states.length} states${extra.length ? `, ${extra.slice(0, -1).join(', ')}${extra.length > 1 ? ' and ' : ''}${extra[extra.length - 1]}` : ''}`;
     $$('[data-atlas="summary"]').forEach(el => { el.textContent = summary; });
+    // the board under the map takes it in parts: the number, then the rest
+    $$('[data-atlas="states"]').forEach(el => { el.textContent = states.length; });
+    /* A wheel per digit, 0 to 9 on a strip, stopped on its digit. The
+       right-hand wheel has the strip twice and stops on the second pass, so
+       on the roll it goes round once more than the others. --k is how far
+       from the left a wheel is: the further right, the longer it turns. */
+    const digits = String(states.length).split('');
+    $$('[data-atlas="tiles"]').forEach(el => {
+      el.innerHTML = digits.map((d, k) => {
+        const last = k === digits.length - 1;
+        const strip = Array.from({ length: last ? 20 : 10 }, (_, i) => `<b>${i % 10}</b>`).join('');
+        return `<span class="mem__tile"><span class="mem__wheel" style="--n:${+d + (last ? 10 : 0)};--k:${k}">${strip}</span></span>`;
+      }).join('');
+    });
+    const board = $('.mem__board');
+    if (board && !calm) board.classList.add('is-waiting');
+    $$('[data-atlas="extra"]').forEach(el => {
+      el.textContent = extra.length > 1 ? `${extra.slice(0, -1).join(', ')} and ${extra[extra.length - 1]}` : extra.join('');
+      el.parentElement.hidden = !extra.length;
+    });
 
     const count = id => (M.by[id] || []).length;
     const label = id => {
@@ -1850,6 +2376,8 @@
     map.innerHTML = `
       <svg class="memmap" viewBox="0 0 ${A.w} ${A.h}" aria-label="Map of the United States and Canada. We have been to ${esc(summary)}. Choose a state for photographs from it.">
         <g aria-hidden="true">${A.regions.map(r => `<path class="memmap__st" d="${r.d}"/>`).join('')}</g>
+        <defs><filter id="memglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter></defs>
+        <path class="memmap__glow" d="" filter="url(#memglow)"/>
         <g role="group">${ours.filter(r => r.id !== 'DC')
           .map(r => `<path class="memmap__been" data-q="${r.q}" style="--t:${wait(r)}ms" ${pick(r)} d="${r.d}"/>`).join('')}</g>
         ${been.has('DC') ? `<circle class="memmap__dc" cx="${A.dc[0]}" cy="${A.dc[1]}" r="4.2" style="--t:${wait(ours.find(r => r.id === 'DC'))}ms" ${pick({ id: 'DC' })}/>` : ''}
@@ -1860,6 +2388,7 @@
 
     const svg = $('svg', map);
     const ring = $('.memmap__ring', svg);
+    const glow = $('.memmap__glow', svg);
     let on = null;      // the state showing, or null for the draw from everywhere
     let open = null;    // the memory opened inside the panel
 
@@ -2023,9 +2552,21 @@
 
     /* ── The panel ─────────────────────────────────────────────────────── */
 
+    /* A picked state is shuffled once, when it is picked, so "Show more"
+       turns up the rest of the same deal rather than a new one, and coming
+       back from an open memory finds the cards where they were. A swipe row
+       (a phone on its side, a tablet stood up) holds all of them; a grid
+       deals six, or four on a desktop, and "Show 6 others" swaps in the
+       next six, round to the first again after the last: never New York's
+       twenty-three at once, and the section never changes height. */
+    let deck = null;    // the picked state's memories, in the order dealt
+    let page = 0;       // which deal of them is showing
+    const limit = () => (wide() ? MEM_DEAL_WIDE : MEM_DEAL);
+    const inRow = () => matchMedia(UPRIGHT).matches || matchMedia(SIDEWAYS).matches;
     const cardsFor = id => {
-      const list = id ? (M.by[id] || []) : M.items.map((_, i) => i);
-      return shuffled(list).slice(0, wide() ? MEM_DEAL_WIDE : MEM_DEAL);
+      if (!id) return shuffled(M.items.map((_, i) => i)).slice(0, limit());
+      if (!deck) deck = shuffled(M.by[id] || []);
+      return inRow() ? deck : deck.slice(page * limit(), (page + 1) * limit());
     };
 
     /* ── One memory, the state someone picked ──────────────────────────
@@ -2034,14 +2575,16 @@
        Cincinnati half of the same week. memories.js carries the name for each
        state on "t" and the state each photograph was taken in on "s". A
        photograph with no "s" could not be placed, on a state line say, and
-       comes after the ones that could, ahead of the ones from elsewhere. */
+       comes after the ones that could. Photographs from the other states
+       stay out: they belong to those states' own memories. */
 
     const titleOf = (m, id) => (id && m.t && m.t[id]) || m.short;
     const inState = (m, id) => (id ? m.pics.filter(p => p.s === id) : []);
     const unplaced = m => m.pics.filter(p => !p.s);
-    const forState = (m, id) => (id
-      ? [...inState(m, id), ...unplaced(m), ...m.pics.filter(p => p.s && p.s !== id)]
-      : m.pics);
+    const forState = (m, id) => {
+      const here = id ? [...inState(m, id), ...unplaced(m)] : [];
+      return here.length ? here : m.pics;
+    };
 
     const dealt = m => {
       const mine = inState(m, on);
@@ -2059,7 +2602,7 @@
       const head = `
         <div class="mem__headrow">
           <h3 class="mem__title">${id ? esc(nameOf(id)) : 'Anywhere'}${id ? `<span class="mem__count">${tally}</span>` : ''}</h3>
-          <button class="mem__roll" type="button" data-roll><span class="mem__die" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 20 20" fill="none"><rect x="1.7" y="1.7" width="16.6" height="16.6" rx="4" stroke="currentColor" stroke-width="1.7"/><circle cx="6.6" cy="6.6" r="1.6" fill="currentColor"/><circle cx="13.4" cy="13.4" r="1.6" fill="currentColor"/><circle cx="10" cy="10" r="1.6" fill="currentColor"/></svg></span>Surprise me</button>
+          <button class="mem__roll" type="button" data-roll aria-label="Surprise me: memories from another state"><span class="mem__die" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 20 20" fill="none"><rect x="1.7" y="1.7" width="16.6" height="16.6" rx="4" stroke="currentColor" stroke-width="1.7"/><circle cx="6.6" cy="6.6" r="1.6" fill="currentColor"/><circle cx="13.4" cy="13.4" r="1.6" fill="currentColor"/><circle cx="10" cy="10" r="1.6" fill="currentColor"/></svg></span><span class="mem__roll-t">Surprise me</span></button>
         </div>`;
 
       if (!picks.length) {
@@ -2082,13 +2625,13 @@
 
       const cards = picks.map((i, k) => {
         const { m, shot } = dealt(M.items[i]);
-        const more = m.pics.length - 1;
+        const more = forState(m, id).length - 1;
         const name = titleOf(m, id);
         return `
           <button class="mem__card" type="button" data-open="${i}"
                   style="--tilt:${MEM_TILT[k % MEM_TILT.length]}deg;--off:var(${MEM_OFF[k % MEM_OFF.length]})">
             <span class="mem__shot">
-              <img src="${esc(shot.u)}" alt="${esc(name)}, ${esc(m.date)}"${shot.p ? ` style="object-position:${esc(shot.p)}"` : ''} loading="lazy" decoding="async">
+              <img ${picAt(shot.u, '(max-width: 699px) 45vw, 300px')} alt="${esc(name)}, ${esc(m.date)}"${shot.p ? ` style="object-position:${esc(shot.p)}"` : ''} loading="lazy" decoding="async">
               ${more > 0 ? `<span class="mem__n">+${more}</span>` : ''}
             </span>
             <span class="mem__label">
@@ -2098,7 +2641,19 @@
           </button>`;
       }).join('');
 
-      return `${head}<div class="mem__grid" data-n="${picks.length}">${cards}</div>`;
+      // more than the grid deals: the next deal is one tap away, and which
+      // of them is showing ("7–12 of 23")
+      let more = '';
+      if (id && !inRow() && deck && deck.length > limit()) {
+        const from = page * limit() + 1, to = from + picks.length - 1;
+        const last = (page + 1) * limit() >= deck.length;
+        const next = last ? Math.min(limit(), deck.length) : Math.min(limit(), deck.length - to);
+        more = `<div class="mem__morerow">
+          <span class="mem__range" aria-live="polite">${from}–${to} of ${deck.length}</span>
+          <button class="mem__more" type="button" data-more>${last ? `Back to the first ${next}` : `Show ${next} others`}<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="${last ? 'M13 8a5 5 0 1 1-1.5-3.6M13 2.5v2.9h-2.9' : 'M3 8h9.5M8.5 4l4 4-4 4'}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>`;
+      }
+      return `${head}<div class="mem__grid" data-n="${picks.length}">${cards}</div>${more}`;
     };
 
     /* The photographs the open memory is showing, in the order its thumbnails
@@ -2107,32 +2662,86 @@
        the third one here. */
     let roll = [];
 
+    // Under a picked state a memory that crossed a state line is headed with
+    // what its card is called there, and the state: "Mystic, CT" and
+    // "Louisville, KY", not the whole trip's line ("Mystic,
+    // Newport, Providence & Cape Cod", "Cincinnati, Ohio"). The state is left
+    // off a name that already has it ("Washington, DC"). A memory of one
+    // state keeps its full place line, which is the card's name in full.
+    // A place line that spells its state out ("Cincinnati, Ohio", from the
+    // chapters before the wedding) is shown with the code, as all the rest
+    // are ("Boston, MA"). Only the heading: the chapter itself is unchanged.
+    const SPELT = new RegExp(`, (${A.regions.filter(r => !r.id.includes('-') && r.id !== 'DC').map(r => r.name).join('|')})$`);
+    const coded = place => place.replace(SPELT, (_, n) => `, ${(A.regions.find(r => r.name === n) || {}).id || n}`);
+    const heading = m => {
+      if (!on || m.st.length < 2) return coded(m.place);
+      // the state's code, as the place lines have it ("Boston, MA")
+      const t = titleOf(m, on), code = on.replace(/^CA-/, '');
+      return new RegExp(`\\b${code}\\b`).test(t) || t.includes(nameOf(on)) ? t : `${t}, ${code}`;
+    };
+
+    /* An open memory's two ways on: another memory leads, since that is what
+       people come to the map for; leaving for the year page is the quieter
+       link. With only the one button, people who were shown the site
+       followed it and found themselves on a timeline they had not asked
+       for. */
     const opened = i => {
       const m = M.items[i];
       const pics = roll = forState(m, on).slice(0, 5);
       const back = on ? nameOf(on) : 'the pile';
       return `
-        <div class="mem__open is-new" style="--off:var(${MEM_OFF[i % MEM_OFF.length]})">
+        <div class="mem__open is-new" style="--off:var(${MEM_OFF[i % MEM_OFF.length]});--n:${Math.max(1, pics.length)}">
           <button class="mem__back" type="button" data-back>&larr; Back to ${esc(back)}</button>
           <span class="mem__lead">
-            <img src="${esc(pics[0].u)}" alt="${esc(m.place)}"${pics[0].p ? ` style="object-position:${esc(pics[0].p)}"` : ''} decoding="async">
+            <img ${picAt(pics[0].u)} alt="${esc(m.place)}"${pics[0].p ? ` style="object-position:${esc(pics[0].p)}"` : ''} decoding="async">
             <span class="mem__cap"${pics[0].c ? '' : ' hidden'}>${esc(pics[0].c || '')}</span>
           </span>
-          ${pics.length > 1 ? `<div class="mem__shots">${pics.map((p, k) => `
+          ${pics.length > 1 ? `<div class="mem__shots" style="--n:${pics.length}">${pics.map((p, k) => `
             <button class="mem__thumb${k ? '' : ' is-on'}" type="button" data-shot="${k}" aria-label="Photograph ${k + 1} of ${pics.length}">
-              <img src="${esc(p.u)}" alt=""${p.p ? ` style="object-position:${esc(p.p)}"` : ''} loading="lazy" decoding="async">
+              <img ${picAt(p.u, '(max-width: 699px) 20vw, 120px')} alt=""${p.p ? ` style="object-position:${esc(p.p)}"` : ''} loading="lazy" decoding="async">
             </button>`).join('')}</div>` : ''}
           <div class="mem__head">
-            <h3 class="mem__place">${esc(m.place)}</h3>
+            <h3 class="mem__place">${esc(heading(m))}</h3>
             <span class="mem__date">${esc(m.date)}</span>
           </div>
-          ${m.text ? `<p class="mem__text">${esc(m.text)}</p>` : ''}
-          ${m.href ? `<a class="mem__go" href="${esc(m.href)}">${esc(m.go || `Read more in ${m.year}`)} &rarr;</a>` : ''}
+          ${m.tr ? `<span class="mem__from">From the trip: ${esc(m.tr)}</span>` : ''}
+          <p class="mem__text">${esc((on && m.x && m.x[on]) || m.text)}</p>
+          <div class="mem__acts">
+            <button class="mem__next" type="button" data-next><svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="1.7" y="1.7" width="16.6" height="16.6" rx="4" stroke="currentColor" stroke-width="1.7"/><circle cx="6.6" cy="6.6" r="1.6" fill="currentColor"/><circle cx="13.4" cy="13.4" r="1.6" fill="currentColor"/><circle cx="10" cy="10" r="1.6" fill="currentColor"/></svg>Pull another memory</button>
+            ${m.href ? `<a class="mem__go" href="${esc(m.href)}">${esc(m.go || `Read more in ${m.year}`)} &rarr;</a>` : ''}
+          </div>
         </div>`;
     };
 
     const paint = () => {
       panel.innerHTML = open === null ? grid(on, cardsFor(on)) : opened(open);
+      fitPics(panel);
+    };
+
+    /* "Pull another memory": the next one in the same state, in the order
+       its cards were dealt, round to the first again after the last.
+       From the pile, any other. A state with only the one has nothing else
+       to give, so it pulls a memory from another state instead. */
+    const pullAnother = () => {
+      const pick = list => list[Math.floor(Math.random() * list.length)];
+      if (!on) {
+        const all = M.items.map((_, i) => i).filter(i => i !== open);
+        repaint(() => { open = pick(all); });
+        return;
+      }
+      const here = deck || M.by[on] || [];
+      if (here.length > 1) {
+        const k = here.indexOf(open);
+        repaint(() => { open = here[(k + 1) % here.length]; });
+        return;
+      }
+      const filed = Object.keys(M.by).filter(id => id !== on);
+      if (!filed.length) return;
+      pin();
+      show(pick(filed));
+      open = pick(M.by[on]);
+      paint();
+      release(nudge());
     };
 
     /* ── Choosing ──────────────────────────────────────────────────────── */
@@ -2140,11 +2749,21 @@
     const show = id => {
       on = id;
       open = null;
+      deck = null;
+      page = 0;
       host.classList.toggle('is-picked', !!id);
       svg.classList.toggle('is-picked', !!id);
       $$('.memmap__been, .memmap__dc', svg).forEach(p => p.classList.toggle('is-on', p.dataset.id === id));
       const r = id && A.regions.find(q => q.id === id);
       ring.setAttribute('d', r && id !== 'DC' ? r.d : '');
+      // the edge and the glow take the state's own color
+      ring.dataset.q = r ? r.q : '';
+      glow.setAttribute('d', r && id !== 'DC' ? r.d : '');
+      glow.dataset.q = r ? r.q : '';
+      // the glow blooms again for each state picked
+      glow.style.animation = 'none';
+      void glow.getBoundingClientRect();
+      glow.style.removeProperty('animation');
       if (bar) {
         const n = id ? count(id) : M.items.length;
         $('[data-mem="where"]', bar).textContent = id ? nameOf(id) : 'Anywhere';
@@ -2174,6 +2793,33 @@
     addEventListener('scroll', watch, { passive: true });
     addEventListener('resize', watch);
 
+    /* Turning the phone changes the layout the cards were dealt for: a grid
+       of six with a pager upright, one swipe row of all of them sideways,
+       four on a desktop. Deal again for the new one, from the first set,
+       rather than leave six cards and a pager squeezed into a row. */
+    // ?vp on the address shows what the phone reports, to check by eye
+    if (/[?&]vp\b/.test(location.search)) {
+      const tag = document.createElement('div');
+      tag.style.cssText = 'position:fixed;z-index:999;left:8px;bottom:8px;padding:6px 9px;border-radius:8px;background:#14110Dd9;color:#fff;font:11px/1.35 ui-monospace,monospace;pointer-events:none;white-space:pre';
+      document.body.appendChild(tag);
+      const probe = u => { const d = document.createElement('div'); d.style.cssText = `position:absolute;visibility:hidden;height:100${u}`; document.body.appendChild(d); const v = d.offsetHeight; d.remove(); return v; };
+      const show = () => {
+        const g = $('#mem-panel .mem__card'), m = $('.mem__map');
+        tag.textContent = `inner ${innerWidth}x${innerHeight}  vv ${visualViewport ? Math.round(visualViewport.height) : '-'}\nsvh ${probe('svh')} lvh ${probe('lvh')} dvh ${probe('dvh')}\nmap ${m ? Math.round(m.getBoundingClientRect().width) : '-'}  card ${g ? Math.round(g.getBoundingClientRect().width) : '-'}  dpr ${devicePixelRatio}`;
+      };
+      show(); addEventListener('resize', show); addEventListener('scroll', perFrame(show), { passive: true });
+    }
+
+    const layoutOf = () => `${wide()}|${inRow()}`;
+    let layout = layoutOf();
+    addEventListener('resize', perFrame(() => {
+      const now = layoutOf();
+      if (now === layout) return;
+      layout = now;
+      page = 0;
+      if (open === null) paint();
+    }));
+
     /* ── The print ─────────────────────────────────────────────────────────
        The first time the map comes into view the states print themselves in,
        nearest Astoria first, each one stamping down a shade too hard and
@@ -2185,15 +2831,22 @@
       if (printed) return;
       printed = true;
       // straight past it, or asked for it from the pop-up: just be there
-      if (calm || now) { svg.classList.add('is-printed', 'is-set'); return; }
+      if (calm || now) {
+        svg.classList.add('is-printed', 'is-set');
+        if (board) board.classList.remove('is-waiting');
+        return;
+      }
       svg.classList.add('is-printed');
+      // the board counts up with the states as they land
+      if (board) { board.classList.add('is-rolling'); board.classList.remove('is-waiting'); }
       setTimeout(() => {
         const star = $('.memmap__home', svg);
         if (star && star.isConnected) celebrateFrom(star, 16);
       }, 1450);
-      setTimeout(() => svg.classList.add('is-set'), 2500);
+      setTimeout(() => { svg.classList.add('is-set'); if (board) board.classList.remove('is-rolling'); }, 2500);
     };
-    onInView(map, print);
+    // onInView hands over the element, which print would take for "now"
+    onInView(map, () => print());
     watch();
 
     // Every choice deals a fresh set, so every choice goes back to the top of
@@ -2207,7 +2860,7 @@
       const sheetPick = toCards && !beside();
       const el = sheetPick ? panel : host;
       const off = sheetPick ? (bar ? bar.offsetHeight : 0) + 78 : (beside() ? 80 : 72);
-      const y = el.getBoundingClientRect().top + scrollY - off;
+      const y = el.getBoundingClientRect().top + scrollY - off + window.MW_NAV.gone();
       if (Math.abs(y - scrollY) <= 24) return false;
       // Someone who asked for less motion still wants to be in the right
       // place; they just do not want to watch the trip there.
@@ -2274,6 +2927,14 @@
       const card = e.target.closest('[data-open]');
       if (card) { repaint(() => { open = +card.dataset.open; }); return; }
       if (e.target.closest('[data-roll]')) { rollTo(); return; }
+      if (e.target.closest('[data-next]')) { pullAnother(); return; }
+      if (e.target.closest('[data-more]')) {
+        repaint(() => { page = (page + 1) * limit() >= deck.length ? 0 : page + 1; });
+        // the new set starts at the top of the grid: bring it into view
+        $('.mem__headrow', panel)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        $('.mem__more', panel)?.focus({ preventScroll: true });
+        return;
+      }
       if (e.target.closest('[data-back]')) { repaint(() => { open = null; }); return; }
       if (e.target.closest('[data-all]')) { pin(); show(null); release(nudge()); return; }
 
@@ -2286,8 +2947,8 @@
         lead.style.animation = 'none';
         void lead.offsetWidth;
         lead.style.animation = '';
-        lead.src = p.u;
         lead.style.objectPosition = p.p || '';
+        picTo(lead, p.u);                    // and its own crop over that, if it has one
         // the caption comes and goes with the photograph it belongs to
         cap.textContent = p.c || '';
         cap.hidden = !p.c;
@@ -2592,6 +3253,86 @@
     if (document.fonts) document.fonts.ready.then(fit);
   }
 
+  /* ── The footer credits: one row, two by two, or one to a line ────────
+     Laid out by the length of the words, measured, not by the screen: a
+     row where all four fit on one line; two by two where each fits whole
+     in its column (the columns as wide as their longest credit, sharing
+     what is left); one to a line where even that would break one. A credit
+     is never left wrapping onto a second line beside one that does not,
+     which put their lines out of step. */
+
+  function initCredits() {
+    const meta = $('.footer__meta');
+    if (!meta) return;
+    const ROW_GAP = 40, PAIR_GAP = 32;          // the gaps each layout keeps
+    const range = document.createRange();
+    const fit = () => {
+      meta.classList.remove('is-row', 'is-paired', 'is-stacked');
+      const kids = [...meta.children];
+      kids.forEach(k => { k.style.whiteSpace = 'nowrap'; });
+      // each credit's own width on one line, whatever box it sits in now
+      const w = kids.map(k => { range.selectNodeContents(k); return Math.ceil(range.getBoundingClientRect().width); });
+      kids.forEach(k => { k.style.whiteSpace = ''; });
+      const cs = getComputedStyle(meta);
+      const room = meta.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      const row = w.reduce((a, b) => a + b, 0) + ROW_GAP * (w.length - 1);
+      const pair = Math.max(...w.filter((_, i) => i % 2 === 0)) + Math.max(...w.filter((_, i) => i % 2 === 1)) + PAIR_GAP;
+      meta.classList.add(row <= room ? 'is-row' : pair <= room ? 'is-paired' : 'is-stacked');
+    };
+    fit();
+    addEventListener('resize', perFrame(fit));
+    if (document.fonts) document.fonts.ready.then(fit);
+  }
+
+  /* ── The facts: one size for a row, from its longest value ──────────── */
+
+  function initFacts() {
+    const rows = $$('.facts');
+    if (!rows.length) return;
+    const MAX = 48, MIN = 20, SHARE = .141, range = document.createRange();
+    const lines = el => Math.round(el.getBoundingClientRect().height / (parseFloat(getComputedStyle(el).lineHeight) || 20));
+    // the value as the card shows it in the end: the counters change the text
+    const width = v => {
+      const count = v.querySelector('[data-count]');
+      const was = count && count.textContent;
+      if (count) count.textContent = count.dataset.count + (count.dataset.suffix || '');
+      range.selectNodeContents(v);
+      const w = range.getBoundingClientRect().width;
+      if (count) count.textContent = was;
+      return w;
+    };
+    const inner = el => { const cs = getComputedStyle(el); return el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); };
+    // One size for the row's values, from its longest, up to the share of its
+    // card a value takes on a phone held sideways, the proportion that reads
+    // right. True when every value then sits on one line and every line under
+    // one is at most two lines.
+    const size = (row, vals, notes) => {
+      row.style.setProperty('--fact-v', `${MAX}px`);
+      row.classList.add('is-fit');
+      let k = 1;
+      vals.forEach(v => { const need = width(v), room = inner(v.parentElement); if (need > room) k = Math.min(k, room / need); });
+      const px = Math.floor(Math.min(MAX * k * .98, inner(vals[0].parentElement) * SHARE));
+      row.style.setProperty('--fact-v', `${Math.max(MIN, px)}px`);
+      return px >= MIN && notes.every(n => lines(n) <= 2);
+    };
+    /* The cards go as many to a row as their own stylesheet gives them, then
+       two by two, then one to a row: the first that fits. */
+    const fit = () => rows.forEach(row => {
+      const vals = $$('.fact__v', row), notes = $$('.fact__s', row);
+      if (!vals.length) return;
+      row.style.removeProperty('grid-template-columns');
+      const most = getComputedStyle(row).gridTemplateColumns.split(' ').filter(c => parseFloat(c) > 0).length;
+      const tries = [...new Set([Math.min(most, vals.length), 2, 1])].filter(c => c <= most);
+      for (const c of tries) {
+        if (c !== tries[0]) row.style.gridTemplateColumns = `repeat(${c}, minmax(0, 1fr))`;
+        if (size(row, vals, notes)) break;
+      }
+    });
+    fit();
+    addEventListener('resize', perFrame(fit));
+    if (document.fonts) document.fonts.ready.then(fit);
+  }
+
   /* ── Back to the top, once a long page has been scrolled a way ─────── */
 
   function initToTop() {
@@ -2626,6 +3367,7 @@
     initSnaps();
     initSince();
     initFolds();
+    fitPics(document);
     watchReveals();
     initAnniversary();
     initAtlas();
@@ -2643,6 +3385,8 @@
     initDrag();
     initRails();
     initButtonRows();
+    initCredits();
+    initFacts();
     initToTop();
   }
 

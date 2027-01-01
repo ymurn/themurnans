@@ -29,6 +29,9 @@
    rings are only drawn while the camera is close in, and each frame the
    script writes straight to the few things that move. */
 .hx { position: relative; height: 420vh; transition: background-color .3s; }
+/* Upright phones: a swipe covers less than a screen there, so the track is
+   shorter, about one swipe to the note (hitched.js adds .hx-short). */
+.hx.hx-short { height: 240vh; height: 240lvh; }
 /* Safari's bar floats over the page, and the page carries on under it: below
    the pinned stage that is this section. Once the light fills the screen the
    section takes its colour, so the strip under the bar is light too, not
@@ -91,9 +94,17 @@
 
 .hx-cue { position: absolute; z-index: 2; left: 0; right: 0; bottom: max(1rem, env(safe-area-inset-bottom)); display: grid; justify-items: center; gap: .55rem; margin: 0; padding: 0 var(--gutter); text-align: center; font: 500 .69rem/1.3 var(--sans); letter-spacing: .3em; line-height: 1.75; text-transform: uppercase; color: var(--ink-3); }
 .hx-cue span { white-space: nowrap; }   /* two lines exactly; Safari otherwise sizes the caption to its narrowest and breaks after the comma */
+/* the stage is the tall viewport, but the caption belongs to the short one:
+   at the stage's foot it sat under Safari's toolbar, half off the screen,
+   on an iPad most of all. Lifted by the toolbar's height, it is always all
+   there, just under the drawing. */
+.hx-cue { bottom: calc(100lvh - 100svh + max(1rem, env(safe-area-inset-bottom))); }
 .hx-cue svg { width: 12px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .hx-on .hx-cue svg { animation: hx-nudge 1.8s var(--ease-soft) infinite; }
 .hx-cue.hx-moving svg { animation: none; }
+/* a phone held sideways: the drawing fills the height, so the caption sits in
+   the corner beside it rather than over the figures (hitched.js adds .hx-squat) */
+.hx-squat .hx-cue { right: auto; justify-items: start; text-align: left; padding-left: max(var(--gutter), env(safe-area-inset-left)); }
 @keyframes hx-nudge { 50% { translate: 0 5px; } }
 
 /* ---- the record: the cake ---------------------------------------------- */
@@ -141,10 +152,24 @@
   .tier__arrow { display: block; position: absolute; top: 30%; width: 54px; height: 28px; fill: none; stroke: var(--ink-2); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .tier__note--l .tier__arrow { right: -60px; }
   .tier__note--r .tier__arrow { left: -60px; scale: -1 1; }
+  /* Once the cake has stacked, the notes are written in one at a time,
+     reading down it: each comes up out of a soft blur, like ink taking,
+     and then its arrow is drawn from the note to its tier, a pen stroke.
+     (On a phone the notes are inside the tiers and drop with them.) */
   .cake.hx-armed:not(.go) .tier__note { opacity: 0; }
-  .cake.go .tier__note { animation: hx-fadein .5s var(--ease) both; animation-delay: calc(1s + var(--i) * 90ms); }
+  .cake.hx-armed:not(.go) .tier__arrow path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .cake.go .tier__note {
+    --at: calc(1.15s + (3 - var(--i)) * 300ms);
+    animation: hx-write .8s cubic-bezier(.16, 1, .3, 1) var(--at) both;
+  }
+  /* the line first, then the head that finishes it: one path, the two were
+     drawn at once, and a half-drawn line already wore its arrowhead */
+  .cake.go .tier__arrow path { stroke-dasharray: 1; }
+  .cake.go .tier__line { animation: hx-ink .5s cubic-bezier(.65, 0, .35, 1) calc(var(--at) + .35s) both; }
+  .cake.go .tier__head { animation: hx-ink .22s cubic-bezier(.33, 1, .68, 1) calc(var(--at) + .82s) both; }
 }
-@keyframes hx-fadein { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hx-write { from { opacity: 0; filter: blur(4px); transform: translateY(6px); } to { opacity: 1; filter: blur(0); transform: none; } }
+@keyframes hx-ink { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 
 /* ---- the rest of the page, in the same hand -------------------------------
    Every section opens the same way: a small flat drawing in the cake's
@@ -166,13 +191,13 @@
 .tv__block { position: absolute; z-index: 0; inset: 50px 0 14px; background: #F0CE84; border-radius: 22px; rotate: 1.4deg; translate: 8px 10px; }
 .tv__body { position: relative; z-index: 1; display: grid; gap: 12px; padding: 12px; background: #8DBBCD; border: 2px solid #14110D; border-radius: 22px; }
 .tv .tube { border: 2px solid #14110D; border-radius: 12px; box-shadow: none; transform: none; }
-.tv .tube:hover { transform: none; box-shadow: none; }
+@media (hover: hover) { .tv .tube:hover { transform: none; box-shadow: none; } }
 .tv__panel { display: flex; align-items: center; gap: 10px; padding: 0 4px 2px; }
 .tv__knob { position: relative; width: 22px; height: 22px; border-radius: 50%; background: #F0CE84; border: 2px solid #14110D; rotate: -30deg; transition: rotate .6s var(--ease); }
 .tv__knob::after { content: ""; position: absolute; left: 50%; top: 2px; width: 2px; height: 7px; translate: -50% 0; border-radius: 1px; background: #14110D; }
 .tv__knob--b { background: #E4CBC8; rotate: 60deg; }
-.tv:hover .tv__knob { rotate: 40deg; }
-.tv:hover .tv__knob--b { rotate: -20deg; }
+@media (hover: hover) { .tv:hover .tv__knob { rotate: 40deg; } }
+@media (hover: hover) { .tv:hover .tv__knob--b { rotate: -20deg; } }
 .tv__grille { display: grid; gap: 4px; margin-left: auto; }
 .tv__grille i { display: block; width: 38px; height: 4px; border-radius: 2px; background: #14110D; }
 .tv__feet { position: relative; z-index: 1; display: flex; justify-content: space-between; width: 62%; margin: -2px auto 0; }

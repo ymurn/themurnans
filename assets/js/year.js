@@ -83,8 +83,10 @@
   function renderDeck() {
     const host = $('#deck');
     if (!host || !YEARS.length) return;
+    // on a phone the cards go two by two, so an odd one has to step out (year.css)
+    host.classList.toggle('is-odd', YEARS.length % 2 === 1);
     host.innerHTML = `
-      <p class="ydeck__label">Every year since the wedding</p>
+      <p class="ydeck__label"><span class="is-wide">Every year since the wedding</span><span class="is-narrow">The other years</span></p>
       <ol class="ydeck__list" style="--n:${YEARS.length}">${YEARS.map((y, i) => {
         const here = y.year === Y.year;
         const inner = `
@@ -95,7 +97,7 @@
         const card = here
           ? `<span class="ydeck__card is-here" aria-current="page">${inner}</span>`
           : `<a class="ydeck__card" href="${page(y)}" aria-label="${esc(y.year)}: ${esc(y.title)}">${inner}</a>`;
-        return `<li class="ydeck__item" style="--off:${off(y)};--tilt:${TILT[i % TILT.length]}deg">${card}</li>`;
+        return `<li class="ydeck__item${here ? ' is-here' : ''}" style="--off:${off(y)};--tilt:${TILT[i % TILT.length]}deg">${card}</li>`;
       }).join('')}</ol>`;
   }
 
@@ -165,7 +167,7 @@
         const url = 'assets/' + (p.src.includes('/') ? p.src : `photos/${Y.year}/${p.src}`);
         const cap = p.cap ? `${p.cap} · ${label}` : label;
         const pos = p.pos ? ` style="object-position:${esc(p.pos)}"` : '';
-        return `<figure class="shot" data-shot data-src="${esc(url)}" data-cap="${esc(cap)}" tabindex="0" role="button" aria-label="Enlarge: ${esc(p.cap || label)}"><img src="${esc(url)}" alt="${esc(p.cap || label)}"${pos} loading="${eager ? 'eager' : 'lazy'}" decoding="async"></figure>`;
+        return `<figure class="shot" data-shot data-src="${esc(url)}" data-cap="${esc(cap)}" tabindex="0" role="button" aria-label="Enlarge: ${esc(p.cap || label)}"><img ${window.MW_PIC ? MW_PIC.src(url) : `src="${esc(url)}"`} alt="${esc(p.cap || label)}"${pos} loading="${eager ? 'eager' : 'lazy'}" decoding="async"></figure>`;
       }
       return `<figure class="shot shot--empty" role="img" aria-label="Photo to come: ${esc(p.cap)}" style="--wash:var(${WASH[k % WASH.length]})">${DOODLE}<figcaption class="shot__hint">${esc(p.cap)}</figcaption></figure>`;
     }).join('')}</div>`;
@@ -194,7 +196,7 @@
         <div class="chap__body mrow">
           <div class="mrow__trips">${m.trips.map((t, k) => `
             <section class="trip" data-reveal="up" style="--d:${k * 90}ms">
-              <span class="trip__dates">${esc(t.dates)}</span>
+              ${t.dates ? `<span class="trip__dates">${esc(t.dates)}</span>` : ''}
               <h3 class="trip__place">${esc(t.place)}</h3>
               ${[].concat(t.text).map(p => `<p class="trip__text">${esc(p)}</p>`).join('')}
             </section>`).join('')}
@@ -321,9 +323,9 @@
   }
 
   /* ── The end of the page ───────────────────────────────────────────────
-     The same band every long page on the site ends on: the four cards, one
-     a year, and the two things we would rather someone did next. It is
-     assets/js/closing.js, shared with the trip pages. */
+     The same band every long page on the site ends on: the next year's card,
+     big, every year as a row of links, and the two things we would rather
+     someone did next. It is assets/js/closing.js, shared with the trip pages. */
 
   function renderClosing() {
     const host = $('#closing');
@@ -331,8 +333,7 @@
     window.MW_CLOSING(host, {
       here: Y.year,
       k: 'After the Wedding',
-      title: 'Every year since.',
-      text: "One page a year since the wedding, each of them David's posts as he wrote them. Or start with the days that got a page of their own."
+      title: 'Keep reading.'
     });
   }
 
@@ -391,7 +392,7 @@
       const m = Number(b.dataset.month);
       const target = Y.honeymoon && Y.honeymoon.month === m ? head : $(`.chap--month[data-month="${m}"]`);
       if (!target) return;
-      const top = target.getBoundingClientRect().top + scrollY - (bar ? bar.offsetHeight : 0) - 64;
+      const top = target.getBoundingClientRect().top + scrollY - (bar ? bar.offsetHeight : 0) - 64 + (window.MW_NAV ? MW_NAV.gone() : 0);
       scrollTo({ top, behavior: calm ? 'auto' : 'smooth' });
     }));
   }
@@ -804,6 +805,7 @@
   renderBar();
   renderBody();
   renderClosing();
+  if (window.MW_PIC) MW_PIC.fit();
   if (Y.honeymoon && Y.honeymoon.route) initRouteMap(Y.honeymoon);
   initYearMap();
   track();

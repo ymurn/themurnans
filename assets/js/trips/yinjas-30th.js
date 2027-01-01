@@ -22,9 +22,9 @@ window.MW_TRIP = {
 
  "facts": [
   { "k": "Days on the road", "v": "11", "s": "Fresno on June 4, Fresno again on June 14." },
-  { "k": "National parks", "v": "3", "s": "Kings Canyon, Sequoia and Yosemite, in the first five days." },
-  { "k": "The birthday", "v": "30", "s": "Yinja turned 30 on June 10, in the redwoods at Muir Woods." },
-  { "k": "States", "v": "2", "s": "California, with a run east into Nevada for cheap gas." }
+  { "k": "National parks", "v": "3", "s": "Kings Canyon, Sequoia, Yosemite." },
+  { "k": "The birthday", "v": "30", "s": "Yinja turned 30 on June 10, at Muir Woods." },
+  { "k": "States", "v": "2", "s": "California, and Nevada for cheap gas." }
  ],
 
  "siblings": {
@@ -74,9 +74,9 @@ window.MW_TRIP = {
    "photos": [
     { "src": "continued_trips/2026-06-kings-canyon/2026-06-kings-canyon-01.jpg", "cap": "Grizzly Falls, the first stop" },
     { "src": "continued_trips/2026-06-kings-canyon/2026-06-kings-canyon-02.jpg", "cap": "Mist Falls, the top of the hike", "us": true },
-    { "src": "continued_trips/2026-06-kings-canyon/2026-06-kings-canyon-03.jpg", "cap": "The canyon from the trail" },
     { "src": "continued_trips/2026-06-kings-canyon/2026-06-kings-canyon-04.jpg", "cap": "On the way back down", "us": true },
-    { "src": "continued_trips/2026-06-kings-canyon/2026-06-kings-canyon-06.jpg", "cap": "Roaring River Falls" },
+    { "src": "continued_trips/2026-06-kings-canyon/2026-06-kings-canyon-09.jpg", "cap": "Roaring River Falls" },
+    { "src": "continued_trips/2026-06-kings-canyon/2026-06-kings-canyon-06.jpg", "cap": "At the foot of the falls" },
     { "src": "continued_trips/2026-06-kings-canyon/2026-06-kings-canyon-07.jpg", "cap": "The first sequoias of the trip, at Grant Grove" }
    ]
   },
@@ -164,8 +164,8 @@ window.MW_TRIP = {
    ],
    "photos": [
     { "src": "continued_trips/2026-06-yosemite/2026-06-yosemite-10.jpg", "cap": "Half Dome from North Dome" },
+    { "src": "continued_trips/2026-06-yosemite/2026-06-yosemite-25.jpg", "cap": "A seat on North Dome, Half Dome behind" },
     { "src": "continued_trips/2026-06-yosemite/2026-06-yosemite-11.jpg", "cap": "On the dome" },
-    { "src": "continued_trips/2026-06-yosemite/2026-06-yosemite-12.jpg", "cap": "Sitting at the edge" },
     { "src": "continued_trips/2026-06-yosemite/2026-06-yosemite-13.jpg", "cap": "Over the creek on a log" },
     { "src": "continued_trips/2026-06-yosemite/2026-06-yosemite-14.jpg", "cap": "Tenaya Lake, on the way to Tuolumne", "us": true },
     { "src": "continued_trips/2026-06-yosemite/2026-06-yosemite-16.jpg", "cap": "A bear at Dog Lake" }
@@ -183,9 +183,11 @@ window.MW_TRIP = {
     "After hiking down, we decided to travel east into the desert, taking in some nice views of Mono Lake and various other desert features and getting cheap gas in Nevada before we drove four hours west to our next location that we will discuss in our next post."
    ],
    "photos": [
+    { "src": "continued_trips/2026-06-yosemite/2026-06-yosemite-26.jpg", "cap": "The trail up to the lakes" },
     { "src": "continued_trips/2026-06-yosemite/2026-06-yosemite-19.jpg", "cap": "Granite on the way up to the lakes" },
     { "src": "continued_trips/2026-06-yosemite/2026-06-yosemite-17.jpg", "cap": "Upper Cathedral Lake" },
     { "src": "continued_trips/2026-06-yosemite/2026-06-yosemite-20.jpg", "cap": "Snow still on the water at the top of Tioga Pass" },
+    { "src": "continued_trips/2026-06-yosemite/2026-06-yosemite-27.jpg", "cap": "Down the east side of Tioga Pass" },
     { "src": "continued_trips/2026-06-yosemite/2026-06-yosemite-18.jpg", "cap": "Mono Lake, out in the desert" }
    ]
   },
@@ -239,7 +241,10 @@ window.MW_TRIP = {
    ],
    "photos": [
     { "src": "continued_trips/2026-06-lake-tahoe/2026-06-lake-tahoe-01.jpg", "cap": "Donner Lake from the pass" },
-    { "src": "continued_trips/2026-06-lake-tahoe/2026-06-lake-tahoe-02.jpg", "cap": "At the lake that evening", "us": true }
+    { "src": "continued_trips/2026-06-lake-tahoe/2026-06-lake-tahoe-14.jpg", "cap": "Rainbow Bridge, over the old road up the pass" },
+    { "src": "continued_trips/2026-06-lake-tahoe/2026-06-lake-tahoe-02.jpg", "cap": "At the lake that evening", "us": true },
+    { "src": "continued_trips/2026-06-lake-tahoe/2026-06-lake-tahoe-15.jpg", "cap": "A pine over the north shore" },
+    { "src": "continued_trips/2026-06-lake-tahoe/2026-06-lake-tahoe-13.jpg", "cap": "Still water off the north shore" }
    ]
   },
   {

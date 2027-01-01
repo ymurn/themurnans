@@ -42,7 +42,6 @@ window.MW_YEARS = [
   "title": "Thirty in the redwoods",
   "card": "card-2026",
   "off": "blue",
-  "alt": "Our 2026 card: iced Christmas cookies on a floured board, the two of us on blue ovals among a soup dumpling, a flag, a buffalo, Snoopy, a tiger, a tree, two glasses of bubbly and a waterfall under a rainbow",
-  "hidden": true
+  "alt": "Our 2026 card: iced Christmas cookies on a floured board, the two of us on blue ovals among a soup dumpling, a flag, a buffalo, Snoopy, a tiger, a tree, two glasses of bubbly and a waterfall under a rainbow"
  }
 ];

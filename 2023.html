@@ -26,10 +26,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Caveat:wght@400..700&family=Space+Grotesk:wght@300..700&display=swap">
-<link rel="stylesheet" href="assets/css/site.css">
-<link rel="stylesheet" href="assets/css/year.css">
-<link rel="stylesheet" href="assets/css/map.css">
-<link rel="stylesheet" href="assets/css/reveal.css">
+<link rel="stylesheet" href="assets/css/site.css?v=116">
+<link rel="stylesheet" href="assets/css/year.css?v=15">
+<link rel="stylesheet" href="assets/css/map.css?v=2">
+<link rel="stylesheet" href="assets/css/reveal.css?v=5">
+<link rel="stylesheet" href="assets/css/motion.css?v=3">
 <!-- The saved theme, before the first paint, so a page opened in dusk never flashes cream -->
 <script>try { var t = localStorage.getItem('murnan-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <!-- Microsoft Clarity: visit recordings and heatmaps, on the live site only so local previews stay out of the numbers -->
@@ -42,6 +43,9 @@ if (/(^|\.)themurnans\.com$/.test(location.hostname)) {
   })(window, document, "clarity", "script", "yo5bawkopu");
 }
 </script>
+<!-- Hold the first paint until the scripts at the foot have built the
+     page, so it arrives whole instead of in pieces -->
+<link rel="expect" href="#built" blocking="render">
 </head>
 <body data-page="year">
 
@@ -81,7 +85,7 @@ if (/(^|\.)themurnans\.com$/.test(location.hostname)) {
   <div class="shell">
     <div class="yhead__grid">
       <div class="stack gap-m yhead__text">
-        <span class="eyebrow" data-reveal="fade">Volume Two &nbsp;·&nbsp; After the Wedding</span>
+        <span class="eyebrow" data-reveal="fade">Our continued adventures</span>
         <h1 class="yhead__title">
           <span class="yhead__year" data-split>2023</span>
           <span class="yhead__name" data-split>Somewhere new every month</span>
@@ -125,15 +129,15 @@ if (/(^|\.)themurnans\.com$/.test(location.hostname)) {
         <a href="highlights.html">Highlights</a>
       </nav>
       <div class="footer__cols">
-        <span class="tag">Timelines</span>
-        <a href="story.html">The Long Way Round</a>
+        <span class="tag">Over the years</span>
+        <a class="footer__pill" href="story.html">Before &ldquo;I Do&rdquo;</a>
         <span class="footer__years">
-          <a href="2022.html">2022</a><a href="2023.html">2023</a><a href="2024.html">2024</a><a href="2025.html">2025</a>
+          <a href="2022.html">2022</a><a href="2023.html">2023</a><a href="2024.html">2024</a><a href="2025.html">2025</a><a href="2026.html">2026</a>
         </span>
       </div>
       <div class="footer__cols">
         <span class="tag">Elsewhere</span>
-        <a href="https://www.instagram.com/themurnans/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.instagram.com/themurnans/" target="_blank" rel="noopener">@themurnans</a>
         <a href="https://goo.gl/maps/j3G5ptPHMbs7jN2e7" target="_blank" rel="noopener">The Murnans Food List</a>
         <a href="https://www.google.com/maps/d/edit?mid=1HSucKv1eCio5WcVS_8OMuM6Ie0URNyc&amp;usp=sharing" target="_blank" rel="noopener">The Murnans Sightseeing</a>
       </div>
@@ -144,23 +148,27 @@ if (/(^|\.)themurnans\.com$/.test(location.hostname)) {
     <hr class="rule">
     <div class="footer__meta" style="margin-top:1.5rem">
       <span>Astoria · NY</span>
-      <span>Words by David Murnan</span>
+      <span>Words by <a class="link" href="https://www.instagram.com/somedavidmurnan/" target="_blank" rel="noopener">David Murnan</a></span>
       <span>Illustrations by <a class="link" href="https://www.instagram.com/bymarquisfortune" target="_blank" rel="noopener">@bymarquisfortune</a></span>
-      <span>Photography by <a class="link" href="https://www.instagram.com/jingyao_huang/" target="_blank" rel="noopener">@jingyao_huang</a></span>
+      <span>Wedding photos by <a class="link" href="https://www.instagram.com/jingyao_huang/" target="_blank" rel="noopener">@jingyao_huang</a></span>
     </div>
   </div>
 </footer>
 
-<script src="assets/js/years/index.js"></script>
-<script src="assets/js/years/2023.js"></script>
+<script src="assets/js/crops.js?v=2"></script>
+<script src="assets/js/pics.js?v=2"></script>
+<script src="assets/js/years/index.js?v=2"></script>
+<script src="assets/js/years/2023.js?v=5"></script>
 <script src="assets/js/atlas.js"></script>
 <script src="assets/js/mapfold.js"></script>
 <script src="assets/js/years/places.js"></script>
 <script src="assets/js/trailmap.js"></script>
-<script src="assets/js/closing.js"></script>
-<script src="assets/js/year.js"></script>
+<script src="assets/js/closing.js?v=6"></script>
+<script src="assets/js/year.js?v=6"></script>
 <script src="assets/js/safari-bar.js"></script>
-<script src="assets/js/reveal.js"></script>
-<script src="assets/js/site.js"></script>
+<script src="assets/js/reveal.js?v=10"></script>
+<script src="assets/js/motion.js?v=2"></script>
+<script src="assets/js/site.js?v=84"></script>
+<i id="built" hidden></i>
 </body>
 </html>

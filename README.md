@@ -31,8 +31,7 @@ once the home page has made you curious, not the first thing you are asked to re
 | `highlights.html` | Highlights | **David's 40th**: the April 2025 desert loop. The first of the highlights, and the one the nav opens. A trip page |
 | `highlights-yinjas-30th.html`<br>`highlights-citizenship.html` | From the Highlights bar | The other two highlights, still to come. Each says so and links across to the others |
 | `story.html`  | Footer, Timelines | **The Long Way Round**: the chapter timeline, built from `assets/js/data.js`, with a map beside it |
-| `2022.html` to `2025.html` | Footer, Timelines | One page per year since the wedding, built from `assets/js/years/` |
-| `2026.html` | Not linked | The year still being written, January to July so far. See **A year in progress** below |
+| `2022.html` to `2026.html` | Footer, Timelines | One page per year since the wedding, built from `assets/js/years/` |
 | `table.html`  | Footer, Pages | **At Our Table**: the two drinks, the nine restaurants, the wedding feast |
 | `404.html` | Not linked | **Wrong turn**: what GitHub Pages shows for any address with nothing at it. A road sign that drops onto its post with the two of them under it, the address that went nowhere, the four ways back in, and one trip from `memories.js` with a die to deal another. It sets `<base href="/">`, because it is served at the broken address itself, so every link in it is written from the root. Styled by `assets/css/lost.css`, run by `assets/js/lost.js` |
 | `home-archive.html` | Not linked | The home page as it was: six bands, the four doors, the memory machine, the years since the wedding. Kept whole as the place to pull a device from when building a new page. **Do not edit it.** |
@@ -164,17 +163,23 @@ The `29` figure on the home page is hard-coded in `index.html`, search for
 `data-count="29"` and bump it when the count changes. Its label on the next line reads
 **Adventures before the wedding**, which stays true as long as later trips go on the
 year pages. The three figures beside it are hard-coded the same way: road trips, national
-parks (40: 32 through 2025, plus 8 in 2026 not posted yet, the last two being Badlands
-and Wind Cave on September 19th; only the 63 designated national parks count). The 32 is
-31 named across the year pages, 2022 to 2025, plus Mammoth Cave in Volume One, and it
-already counts all five Utah parks. States (35,
-plus DC: 30 on the year pages through 2025, plus Kentucky, and North Dakota, South Dakota,
-Wyoming and Nebraska in 2026, not posted yet).
+parks and states.
 
-Those four 2026 states are listed again as `FRESH` in `initMemoryMap`, which is what has
-the map say **Just been** and *Coming soon* for them rather than the line it gives a state
-we only ever drove through. Add a code there the day you get home from somewhere new, and
-take it out once that trip is in `assets/js/years/` and `memories.js` has been rebuilt.
+National parks says 40. Only designated national parks count, once each: 7 in 2022, 8 more in 2023, 9 in 2024 (Chiricahua, a national park
+since 2026, is one), 9 in 2025, Mammoth Cave in Volume One, and 6 in 2026 (Kings Canyon,
+Sequoia, Yosemite, Theodore Roosevelt, Badlands and Wind Cave). It said 41 until
+December 31, 2026, most likely because a second visit had been counted as new. Checked
+then against where the photographs were taken.
+
+States says 39, plus DC: 30 on the year pages through 2025, Kentucky, and eight in 2026
+(North Dakota, South Dakota, Wyoming, Nebraska, Alabama, Mississippi, Louisiana, and
+Montana, where we drove 20 miles in to say we had been).
+
+A state from a trip that is not written up yet can be listed as `FRESH` in
+`initMemoryMap`, as `{ MT: 2027 }`, which has the map say **Just been** and *Coming soon*
+for it rather than the line it gives a state we only ever drove through. Add a code there
+the day you get home from somewhere new, and take it out once that trip is in
+`assets/js/years/` and `memories.js` has been rebuilt. It is empty now.
 
 **The map beside the figures** colors in every state and province we've been to. The list
 is `VISITED` at the top of the map section in `assets/js/site.js`: add a state's two letters
@@ -206,11 +211,30 @@ band 30% of the screen tall, zoomed in on the day you're reading, that tucks awa
 after the last day. Its **Whole route** button opens the full trip in a window. October to December follow
 month by month, the same as 2023 onward. A month with no trip shows greyed out in the bar.
 
-**The end of every year page** is the same band, built by **`assets/js/closing.js`**: the
-four Christmas cards, one a year, each opening that year's timeline, and the two things we
-would rather someone did next, **View highlights** and **Follow @themurnans**. The trip
-pages end on it too (a trip file asks for it with `"closing": { "years": true }`), so
-adding a year to `years/index.js` puts its card on the foot of every one of them.
+**The New Year's letter** is the `"letter"` at the end of a year's file: a date, a place, a
+title and David's paragraphs, word for word. Add `"envelope": true` and it arrives sealed: the
+first time someone scrolls to it the flap lifts, the sheet slides out and it unfolds into the
+letter, built by **`assets/js/envelope.js`** (the page has to load it, as `2026.html` does).
+Each browser sees it once. To see it again, open `2026.html?envelope`. Anyone who has asked
+their device for less motion just gets the letter.
+
+**The end of every year page** is the same band, built by **`assets/js/closing.js`**: **Keep
+reading.**, with every year's Christmas card in one row that plays by itself, five seconds a
+card, and goes round. The front card is the big one and opens its year; the rest wait beside it.
+Under the row are a line for each year, which fills up as its card's time passes, and a button
+to stop it. Last come the two things we would rather someone did next, as text links: **View
+highlights** and **Follow @themurnans**.
+
+- It starts on the year after the page you are on. The newest page starts again from 2022.
+- It waits under a mouse, off screen and in a background tab. Swiping, or picking a card or a
+  year, stops it until the button is pressed, so it never takes away a card someone chose. For
+  anyone who has asked their device for less motion it doesn't play at all.
+- The whole band fits on one screen, so the cards are sized from the height that is left. If you
+  make anything in it taller, raise `--rest` in `year.css` by as much.
+- To change how long a card stays, set `--dwell` on `.ycar` in `year.css` (it is `5s`).
+
+The honeymoon page ends on it too (a trip file asks for it with `"closing": { "years": true }`),
+starting from the first year. A year added to `years/index.js` joins the row on every page.
 
 **The maps.** Every year page draws a map of where that year's photographs were taken, and
 The Long Way Round draws the same map beside its chapters. On a
@@ -280,7 +304,7 @@ and get cropped (`left`, `right`, or a percentage across and down, like `65% 50%
 The 2023 to 2025 pages point straight into that folder, so don't rename or move the
 photos in it.
 
-**Adding a year** (2026, once it's over):
+**Adding a year** (2027 next; the names below are 2026's):
 
 1. Crop the Christmas card to 7 × 5 and save it twice in `assets/art/cards/`:
    `card-2026.jpg` at 1400 × 1000 and `card-2026-sm.jpg` at 560 × 400. On a Mac,
@@ -299,29 +323,23 @@ sips -m "/System/Library/ColorSync/Profiles/sRGB Profile.icc" -s format jpeg -s 
 4. Copy `2025.html` to `2026.html` and change the title, the description, the heading,
    the intro under it, and the `years/2025.js` script near the bottom.
 
-**A year in progress.** 2026 already has its page, its data file and its entry in
-`index.js`, but the entry carries `"hidden": true`, which keeps it off every list of years:
-the deck and the bar on the other year pages, the cards at the foot of every long page,
-and the home page. Nothing links to `2026.html`, its footer does not list it, and it asks
-search engines not to index it. Its trips are on the home page's map all the same, without
-a link into the page; a trip with a highlight page of its own (`"highlight"` on the trip)
-links there instead. To put the year on show:
+5. Add the year to the footer's row of years on every page. The bar, the deck of cards and
+   the closing band pick it up from `index.js` by themselves.
+6. Run `node tools/build-memories.mjs`, so the home page's map links into the page.
 
-1. Take `"hidden": true` out of `assets/js/years/index.js` and give it its card.
-2. Take `<meta name="robots" content="noindex">` out of `2026.html`, and `"to"` out of
-   `assets/js/years/2026.js` once December is written.
-3. Add 2026 to the footer's row of years on every page, and change each
-   `href="2025.html"` as described below.
-4. Run `node tools/build-memories.mjs`, so the map links into the page.
+**A year in progress.** To build a year's page before it is ready to show, add
+`"hidden": true` to its entry in `index.js`. That keeps it off every list of years, while
+`2027.html` still works for anyone given the address and its trips are on the home page's map
+without a link. Leave it out of the footers, and put
+`<meta name="robots" content="noindex">` in its head so search engines skip it. Undo all three
+to put the year on show, and run `build-memories.mjs` again.
+
+2026 went on show on December 31, 2026. In `assets/js/years/2026.js`, a trip marked
+`"draft": true` still has short placeholder copy instead of David's words. Swap his in, take
+the mark out, and take out the `"note"` once none are left.
 
 The home page's **Since 2022** section is built from the same `index.js`, so the new
 year's card turns up there by itself, with the "Latest" sticker moved onto it.
-
-The newest year's page ends with the earlier years' cards instead of a next one, and
-every **After the Wedding** link opens on the newest year: the nav and footer on every
-page, the fourth door on the home page, The Long Way Round and Our Big Day. So once
-2026 is added, search the HTML files for `href="2025.html"` and change each to
-`href="2026.html"`.
 
 ---
 
@@ -495,9 +513,7 @@ names it, `Fallingwater` does not) needs a line adding there. Leave off any town
 namesake: Newport is in Rhode Island and on the Oregon coast, and we have been to both.
 
 A state we have been to with nothing filed under it shows on the map and says so when
-tapped. Nevada has no photograph in any memory; Delaware and Connecticut are
-written up (Rehoboth Beach, Mystic) with no photograph from the state itself; and North
-Dakota, South Dakota, Wyoming and Nebraska are the 2026 trips still to come.
+tapped. Montana is the only one now.
 
 ---
 
