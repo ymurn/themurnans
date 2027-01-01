@@ -592,7 +592,9 @@ function byPlace(t, m, year, picks, hidden) {
       const p = own.get(src) || {};
       return { src, cap: p.cap, pos: p.pos, home: st };
     });
-    const about = words ? said.filter(s => words.test(s)) : [];
+    // a road trip told in one short piece keeps a line for each stop in "map"
+    const line = t.map && t.map[g.name];
+    const about = line ? sentences(line) : words ? said.filter(s => words.test(s)) : [];
     push({
       place,
       short: g.name,

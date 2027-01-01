@@ -1,12 +1,15 @@
 /* 2026, month by month, in David's words: whole sentences from his posts,
-   cut down but never reworded. Three trips are the exception, as there were no
-   posts of his to hand: September 18 to 21, October 17 to 18 and October 31
-   were written from the photographs, and Yinja chose to keep them.
+   cut down but never reworded. Two trips are the exception, as there were no
+   posts of his to hand: October 17 to 18 and October 31 were written from the
+   photographs, and Yinja chose to keep them. So were three lines in
+   September's "map": Wind Cave, Scotts Bluff and Fort Laramie.
 
    A month's "label" replaces the "One trip" count beside its name, for a
    month whose entry is not a trip. A trip's "highlight" is the page that tells
    it at length; the home page's map would send people there if this year were
-   ever hidden again (see years/index.js).
+   ever hidden again (see years/index.js). A trip's "map" is what the home
+   page's map says at each of its stops, for a road trip told here as one
+   short piece: it never shows on this page.
 
    Photos: each slot is { "src": "...", "cap": "..." }. "src" is a picture in
    assets/photos/2026/, or a path from assets/ like
@@ -217,24 +220,10 @@ window.MW_YEAR = {
    "month": 8,
    "trips": [
     {
-     "dates": "July 31 to August 1",
-     "place": "The Thousand Islands, Singer Castle & Boldt Castle, NY",
+     "dates": "July 31 to August 3",
+     "place": "The Thousand Islands, the Finger Lakes & Niagara Falls, NY",
      "text": [
-      "Yinja’s parents came to visit, and after some time seeing NYC we took them Upstate! The first stop upstate was the Thousand Islands and from Alexandria Bay we did a boat tour! It was a lovely ride up the St Lawrence to  Singer Castle where we were treated to a very interesting and informative tour! The castle was extremely cool with some awesome rooms, secret passages, and epic views! From Singer Castle, the boat tour took us to Boldt Castle where we did a self guided tour of the grounds, which were definitely quite packed with people! Boldt Castle was definitely nice and the history about it being built for his wife who died before it was finished was neat to learn. It was this reason that the castle is unfinished on the upper floors."
-     ]
-    },
-    {
-     "dates": "August 2 to 4",
-     "place": "Finger Lakes Waterfalls, Corning, NY & Ricketts Glen, PA",
-     "text": [
-      "We took Yinja’s parents to see waterfalls! Taughannock, Buttermilk, Lucifer, Triphammer, and Itchaca! Letchworth’s High and Middle Falls, and all the falls in Rickett’s Glen State Park! Truly so many waterfalls! Before Letchworth we also took them to the Corning Museum of Glass. In addition to seeing all the glass artwork, we also watch many glass making shows and also toured the gift shop!"
-     ]
-    },
-    {
-     "dates": "August 3",
-     "place": "Niagara Falls, NY",
-     "text": [
-      "Surprise! We took Yinja’s parents on an unplanned (to them) trip to Niagara Falls! They were blown away by all the sights at the Falls, but we took them on the Cave of the Winds Tour. It starts obnoxiously slow, but it once you go down the elevator the slow start is absolutely paid off with ultra intimate, close, and drenching views of the American Falls! It was TRULY awesome! After Niagara we stopped at Brick Oven Pizza on Grand Island for some pizza that Yinja’s parents loved, and that wraps up the major stops of the Upstate trip!"
+      "Yinja’s parents came to visit, and after some time seeing NYC we took them Upstate! The first stop upstate was the Thousand Islands and from Alexandria Bay we did a boat tour! It was a lovely ride up the St Lawrence to  Singer Castle where we were treated to a very interesting and informative tour! We took Yinja’s parents to see waterfalls! Taughannock, Buttermilk, Lucifer, Triphammer, and Itchaca! Surprise! We took Yinja’s parents on an unplanned (to them) trip to Niagara Falls! It was TRULY awesome!"
      ]
     },
     {
@@ -249,7 +238,7 @@ window.MW_YEAR = {
    "photos": [
     { "src": "continued_trips/2026-08-thousand-islands/2026-08-thousand-islands-01.jpg", "cap": "On the boat tour, with Boldt Castle behind" },
     { "src": "continued_trips/2026-08-thousand-islands/2026-08-thousand-islands-05.jpg", "cap": "With Yinja's parents at Singer Castle" },
-    { "src": "continued_trips/2026-08-niagara-falls/2026-08-niagara-falls-02.jpg", "cap": "Rain ponchos and a rainbow at the Cave of the Winds" },
+    { "src": "continued_trips/2026-08-niagara-falls/2026-08-niagara-falls-02.jpg", "cap": "Rain ponchos and a rainbow at the Cave of the Winds, Niagara Falls" },
     { "src": "continued_trips/2026-08-finger-lakes/2026-08-finger-lakes-06.jpg", "cap": "At the foot of Taughannock Falls" },
     { "src": "continued_trips/2026-08-luray-caverns/2026-08-luray-caverns-05.jpg", "cap": "Inside Luray Caverns" },
     { "src": "continued_trips/2026-08-dc/2026-08-dc-03.jpg", "cap": "At the Washington Monument, Washington, DC" }
@@ -261,39 +250,25 @@ window.MW_YEAR = {
    "label": "One road trip",
    "trips": [
     {
-     "dates": "September 12 to 13",
-     "place": "Theodore Roosevelt National Park & Medora, ND",
+     "dates": "September 12 to 21",
+     "place": "The Dakotas, Wyoming & Nebraska",
      "text": [
-      "David has always said he wanted to visit the Badlands. So, four years after planning a potential trip to the Black Hills, we finally did it! We first were treated to Prairie Dog Metropolis before crossing over I-94 into a wonderland of colorful hills and amazing views. We even got to see buffalo! The Caprock Coulee trail starts off so very boring. This boring trail eventually gets to some of, if not the most epic views in Teddy Roosevelt National Park!"
-     ]
-    },
-    {
-     "dates": "September 14 to 15",
-     "place": "Bear Butte & Spearfish Canyon, SD & Devils Tower, WY",
-     "text": [
-      "The next morning we headed south and did a hike at Bear Butte in South Dakota where the wind was howling and it got to a narrow section where the wind was so strong we elected not to continue. Devil’s Tower was a very cool place to visit. The tower is truly an impressive monolith, and even though we never saw a UFO arrive, we did see some amazing views of not only the tower but also the valley around the tower."
-     ]
-    },
-    {
-     "dates": "September 16",
-     "place": "Mount Rushmore, Crazy Horse & the Needles Highway, SD",
-     "text": [
-      "After Mount Rushmore, we visited the Crazy Horse Memorial. From Prairie Dog taproom, we drove down the Iron Mountain Highway and David was infatuated with the loops along the road! After Iron Mountain, we traveled to the Needles Highway and that drive was quite impressive."
-     ]
-    },
-    {
-     "dates": "September 17 to 18",
-     "place": "Jewel Cave, Sylvan Lake & Black Elk Peak, SD",
-     "text": [
-      "Jewels! Well, gypsum crystals really. Jewel Cave had a lot of them, and we saw a lot of interesting formations in the Cave! The next morning, we had a quick breakfast at the lodge and then began our hike into the Black Elk Wilderness. As we ascended, we saw many amazing sights and views, but the highlight was absolutely at the top of the trail which happens to be the summit of Black Elk Peak, the tallest mountain in South Dakota."
-     ]
-    },
-    {
-     "dates": "September 18 to 21",
-     "place": "Wind Cave & the Badlands, SD, Scotts Bluff, NE & Fort Laramie, WY",
-     "text": [
-      "From Black Elk Peak we went underground again at Wind Cave, then spent a full day in the Badlands. The next day took us to Agate Fossil Beds and Scotts Bluff in Nebraska and Fort Laramie in Wyoming, with a rainbow on the drive north. We finished where we started, back among the buffalo at Theodore Roosevelt."
-     ]
+      "David has always said he wanted to visit the Badlands. So, four years after planning a potential trip to the Black Hills, we finally did it! We first were treated to Prairie Dog Metropolis before crossing over I-94 into a wonderland of colorful hills and amazing views. Devil’s Tower was a very cool place to visit. After Mount Rushmore, we visited the Crazy Horse Memorial.",
+      "The Badlands have quite a few trails and we honestly were able to essentially do them all, save for the Notch Trail which was closed. Our favorite trail was the Saddle Pass trail as it looked awesome and had a more challenging climb! After Badlands, we decided to stop at Wall Drug because why not, and then went to an awesome brewery outside Rapid City called Hairy Cow brewing!"
+     ],
+     "map": {
+      "Theodore Roosevelt": "We first were treated to Prairie Dog Metropolis before crossing over I-94 into a wonderland of colorful hills and amazing views. We even got to see buffalo!",
+      "Spearfish Canyon": "The next morning we headed south and did a hike at Bear Butte in South Dakota where the wind was howling and it got to a narrow section where the wind was so strong we elected not to continue.",
+      "Devils Tower": "Devil’s Tower was a very cool place to visit. The tower is truly an impressive monolith, and even though we never saw a UFO arrive, we did see some amazing views of not only the tower but also the valley around the tower.",
+      "Mount Rushmore": "After Mount Rushmore, we visited the Crazy Horse Memorial.",
+      "The Needles": "From Prairie Dog taproom, we drove down the Iron Mountain Highway and David was infatuated with the loops along the road! After Iron Mountain, we traveled to the Needles Highway and that drive was quite impressive.",
+      "Jewel Cave": "Jewels! Well, gypsum crystals really. Jewel Cave had a lot of them, and we saw a lot of interesting formations in the Cave!",
+      "Black Elk Peak": "The next morning, we had a quick breakfast at the lodge and then began our hike into the Black Elk Wilderness. As we ascended, we saw many amazing sights and views, but the highlight was absolutely at the top of the trail which happens to be the summit of Black Elk Peak, the tallest mountain in South Dakota.",
+      "Wind Cave": "From Black Elk Peak we went underground again at Wind Cave.",
+      "Badlands": "The Badlands have quite a few trails and we honestly were able to essentially do them all, save for the Notch Trail which was closed. Our favorite trail was the Saddle Pass trail as it looked awesome and had a more challenging climb! After Badlands, we decided to stop at Wall Drug because why not, and then went to an awesome brewery outside Rapid City called Hairy Cow brewing!",
+      "Scotts Bluff": "The next day took us to Agate Fossil Beds and Scotts Bluff in Nebraska and Fort Laramie in Wyoming, with a rainbow on the drive north.",
+      "Fort Laramie": "The next day took us to Agate Fossil Beds and Scotts Bluff in Nebraska and Fort Laramie in Wyoming, with a rainbow on the drive north."
+     }
     }
    ],
    "photos": [
