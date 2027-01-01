@@ -4345,13 +4345,13 @@ body.menu-open .totop { opacity: 0; visibility: hidden; }
 .nav__tools { display: flex; align-items: center; gap: .75rem; }
 
 /* the years in the footer, a row of pills rather than five more lines */
-/* Two by two rather than a wrapping row: four across only just fits the
-   column, and the width it wants depends on the gutter, so a row would
-   leave the last year on its own somewhere. */
+/* Three across rather than a wrapping row, which would leave the last year on
+   its own somewhere: five years go three and two, six go three and three. A
+   seventh would sit alone, so it wants four across. */
 /* Before "I Do" is a pill too, on its own line over the years: it is the
    timeline before the year pages, and as a pill it reads as one of them */
 .footer__pill { justify-self: start; margin-top: .3rem; }
-.footer__years { display: grid; grid-template-columns: repeat(2, max-content); gap: .4rem; margin-top: .3rem; }
+.footer__years { display: grid; grid-template-columns: repeat(3, max-content); gap: .4rem; margin-top: .3rem; }
 .footer__pill, .footer__years a {
   padding: .2rem .6rem;
   border: 1px solid var(--footer-line);

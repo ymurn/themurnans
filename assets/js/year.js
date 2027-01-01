@@ -10,8 +10,9 @@
   'use strict';
 
   const Y = window.MW_YEAR;
-  const YEARS = window.MW_YEARS || [];
   if (!Y) return;
+  // a year marked "hidden" in years/index.js is on no list but its own page's
+  const YEARS = (window.MW_YEARS || []).filter(y => !y.hidden || y.year === Y.year);
 
   const $  = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -82,8 +83,10 @@
   function renderDeck() {
     const host = $('#deck');
     if (!host || !YEARS.length) return;
+    // on a phone the cards go two by two, so an odd one has to step out (year.css)
+    host.classList.toggle('is-odd', YEARS.length % 2 === 1);
     host.innerHTML = `
-      <p class="ydeck__label">Every year since the wedding</p>
+      <p class="ydeck__label"><span class="is-wide">Every year since the wedding</span><span class="is-narrow">The other years</span></p>
       <ol class="ydeck__list" style="--n:${YEARS.length}">${YEARS.map((y, i) => {
         const here = y.year === Y.year;
         const inner = `
@@ -94,7 +97,7 @@
         const card = here
           ? `<span class="ydeck__card is-here" aria-current="page">${inner}</span>`
           : `<a class="ydeck__card" href="${page(y)}" aria-label="${esc(y.year)}: ${esc(y.title)}">${inner}</a>`;
-        return `<li class="ydeck__item" style="--off:${off(y)};--tilt:${TILT[i % TILT.length]}deg">${card}</li>`;
+        return `<li class="ydeck__item${here ? ' is-here' : ''}" style="--off:${off(y)};--tilt:${TILT[i % TILT.length]}deg">${card}</li>`;
       }).join('')}</ol>`;
   }
 
@@ -107,7 +110,8 @@
     if (Y.honeymoon) has.add(Y.honeymoon.month);
 
     const months = [];
-    for (let m = Y.from || 1; m <= 12; m++) months.push(m);
+    // "to" stops the bar short while the year is still being written
+    for (let m = Y.from || 1; m <= (Y.to || 12); m++) months.push(m);
 
     host.innerHTML = `
       <span class="yearbar__label">Jump to</span>
@@ -186,13 +190,13 @@
           <span class="chap__dot" aria-hidden="true"></span>
           <div class="chap__sticky">
             <h2 class="chap__month">${name}</h2>
-            <span class="chap__count">${COUNT[n] || n} ${n === 1 ? 'trip' : 'trips'}</span>
+            <span class="chap__count">${m.label ? esc(m.label) : `${COUNT[n] || n} ${n === 1 ? 'trip' : 'trips'}`}</span>
           </div>
         </div>
         <div class="chap__body mrow">
           <div class="mrow__trips">${m.trips.map((t, k) => `
             <section class="trip" data-reveal="up" style="--d:${k * 90}ms">
-              <span class="trip__dates">${esc(t.dates)}</span>
+              ${t.dates ? `<span class="trip__dates">${esc(t.dates)}</span>` : ''}
               <h3 class="trip__place">${esc(t.place)}</h3>
               ${[].concat(t.text).map(p => `<p class="trip__text">${esc(p)}</p>`).join('')}
             </section>`).join('')}

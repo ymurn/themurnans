@@ -980,7 +980,8 @@
         const pics = claims[k].length ? claims[k] : (left.length ? left : shots);
         if (!text) return;
         out.push({
-          date: /\d{4}/.test(t.dates) ? t.dates : `${t.dates}, ${Y.year}`,
+          date: !t.dates ? `${MONTH_NAMES[m.month - 1][0].toUpperCase()}${MONTH_NAMES[m.month - 1].slice(1)} ${Y.year}`
+            : /\d{4}/.test(t.dates) ? t.dates : `${t.dates}, ${Y.year}`,
           place: t.place,
           short: String(t.place).split(/[,:&]| to /)[0].trim(),
           text,
@@ -995,7 +996,7 @@
   }
 
   function loadYearTrips(add) {
-    const years = (window.MW_YEARS || []).map(y => y.year);
+    const years = (window.MW_YEARS || []).filter(y => !y.hidden).map(y => y.year);
     const next = () => {
       const year = years.shift();
       if (!year) return;
@@ -2193,16 +2194,16 @@
   const VISITED = [
     'NY', 'NJ', 'CT', 'RI', 'MA', 'VT', 'NH', 'ME', 'PA', 'DE', 'MD', 'DC', 'VA', 'WV',
     'NC', 'SC', 'GA', 'FL', 'TN', 'OH', 'IN', 'IL', 'TX', 'NM', 'CO', 'UT', 'AZ', 'NV',
-    'CA', 'OR', 'WA', 'ND', 'SD', 'WY', 'KY', 'NE', 'CA-QC'
+    'CA', 'OR', 'WA', 'ND', 'SD', 'WY', 'KY', 'NE', 'MT', 'AL', 'MS', 'LA', 'CA-QC'
   ];
 
-  /* Been there, not written up yet. The year pages stop at 2025, so a state
-     from a trip since then is carried here by hand until a page for its year
-     catches up: add its code the day you get home, and take it out again once
-     its trip is in assets/js/years/ and memories.js has been rebuilt. The map
-     says "just been" for these rather than the line it gives a state we only
-     ever drove through, because one of them is a promise and the other is not. */
-  const FRESH = { ND: 2026, SD: 2026, WY: 2026, NE: 2026 };
+  /* Been there, not written up yet. A state from a trip that is not on a year
+     page yet is carried here by hand until its year catches up: add its code
+     the day you get home, and take it out again once its trip is in
+     assets/js/years/ and memories.js has been rebuilt. The map says "just
+     been" for these rather than the line it gives a state we only ever drove
+     through, because one of them is a promise and the other is not. */
+  const FRESH = {};
   const HOME = 'NY';
   // the gold four-point star from the logo, centered on 0 0
   const STAR = 'M0-10.5C.8-3.3 2.8-1.1 8.4 0 2.8 1.1.8 3.3 0 10.5-.8 3.3-2.8 1.1-8.4 0-2.8-1.1-.8-3.3 0-10.5Z';
@@ -2707,7 +2708,7 @@
           <p class="mem__text">${esc((on && m.x && m.x[on]) || m.text)}</p>
           <div class="mem__acts">
             <button class="mem__next" type="button" data-next><svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="1.7" y="1.7" width="16.6" height="16.6" rx="4" stroke="currentColor" stroke-width="1.7"/><circle cx="6.6" cy="6.6" r="1.6" fill="currentColor"/><circle cx="13.4" cy="13.4" r="1.6" fill="currentColor"/><circle cx="10" cy="10" r="1.6" fill="currentColor"/></svg>Pull another memory</button>
-            <a class="mem__go" href="${esc(m.href)}">Read more in ${esc(m.year)} &rarr;</a>
+            ${m.href ? `<a class="mem__go" href="${esc(m.href)}">${esc(m.go || `Read more in ${m.year}`)} &rarr;</a>` : ''}
           </div>
         </div>`;
     };
@@ -3105,8 +3106,9 @@
 
   function initSince() {
     const host = $('#since');
-    const years = window.MW_YEARS;
-    if (!host || !years || !years.length) return;
+    // a year marked "hidden" in years/index.js has no card until it is on show
+    const years = (window.MW_YEARS || []).filter(y => !y.hidden);
+    if (!host || !years.length) return;
     // how many cards there are, so the CSS can lay out a row that divides evenly
     host.dataset.n = years.length;
     host.style.setProperty('--n', years.length);

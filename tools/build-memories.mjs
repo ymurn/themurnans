@@ -89,6 +89,13 @@ const KNOWN = {
   'stow': 'OH', 'kings island': 'OH', 'cuyahoga': 'OH', 'ferdinand': 'IN',
   'luray': 'VA', 'old town alexandria': 'VA', 'provincetown': 'MA', 'tybee island': 'GA', 'cloudland canyon': 'GA',
   'fall creek falls': 'TN', 'watkins glen': 'NY', 'letchworth': 'NY',
+  // 2026
+  'key west': 'FL', 'the florida keys': 'FL', 'shark valley': 'FL',
+  'humpback rocks': 'VA', 'hocking hills': 'OH', 'mammoth cave': 'KY',
+  'ricketts glen': 'PA', 'worlds end': 'PA', 'coronado': 'CA', 'encinitas': 'CA',
+  'kings canyon': 'CA', 'sequoia': 'CA', 'yosemite': 'CA', 'muir woods': 'CA',
+  'sonoma': 'CA', 'lake tahoe': 'CA', 'napa': 'CA',
+  "camel's hump": 'VT', 'mount hunger': 'VT',
 };
 
 /* Newport is Newport, Rhode Island: the two of them live in New York and
@@ -356,7 +363,8 @@ function splitPhotos(month) {
         .find(o => slugOf(o.src) === dir && claims.some(c => c.includes(o)));
       if (near) claims.find(c => c.includes(near)).push(s);
     });
-    unclaimed.push(...free());
+    // one listed in photo-places.json goes by place, whatever is said here
+    unclaimed.push(...free().filter(s => !PHOTO_PLACE[s.src.replace('continued_trips/', '')]));
   }
   const left = free();
   // in the order the month shows them
@@ -527,6 +535,28 @@ const PLACE = {
   'Tampa & Clearwater': ['Tampa & Clearwater, FL', 'FL', /de soto|skyline|lakewood|clearwater/i],
   'St. Augustine': ['St. Augustine, FL', 'FL', /st\. augustine|flagler/i],
   'Big Cypress': ['Big Cypress National Preserve, FL', 'FL', /big cypress/i],
+  // 2026
+  'Theodore Roosevelt': ['Theodore Roosevelt National Park, ND', 'ND', /prairie dog metropolis|buffalo/i],
+  'Spearfish Canyon': ['Bear Butte & Spearfish Canyon, SD', 'SD', /bear butte|spearfish/i],
+  'Devils Tower': ['Devils Tower National Monument, WY', 'WY', /tower/i],
+  'Mount Rushmore': ['Mount Rushmore & Crazy Horse, SD', 'SD', /rushmore|crazy horse/i],
+  'The Needles': ['The Needles Highway, Custer State Park, SD', 'SD', /iron mountain|needles|cathedral/i],
+  'Jewel Cave': ['Jewel Cave National Monument, SD', 'SD', /jewel|gypsum/i],
+  'Black Elk Peak': ['Black Elk Peak & Sylvan Lake, SD', 'SD', /black elk wilderness/i],
+  'Wind Cave': ['Wind Cave National Park, SD', 'SD', /wind cave/i],
+  'Badlands': ['Badlands National Park, SD', 'SD', /badlands/i],
+  'Scotts Bluff': ['Scotts Bluff & Agate Fossil Beds, NE', 'NE', /scotts bluff/i],
+  'Fort Laramie': ['Fort Laramie, WY', 'WY', /fort laramie/i],
+  'Atlanta': ['Atlanta, GA', 'GA', /day in atlanta/i],
+  'The Blue Ridge': ['The Blue Ridge, VA', 'VA', /blue ridge/i],
+  'Cincinnati': ['Columbus & Cincinnati, OH', 'OH', /cincinnati/i],
+  'Pensacola Beach': ['Pensacola Beach & Destin, FL', 'FL', /gulf coast/i],
+  'Little River Canyon': ['Little River Canyon, AL', 'AL', /little river/i],
+  'Cathedral Caverns': ['Cathedral Caverns, AL', 'AL', /cathedral caverns/i],
+  'Tupelo': ['Tupelo, MS', 'MS', /headed south/i],
+  'Honey Island Swamp': ['Honey Island Swamp, LA', 'LA', /swamp/i],
+  'New Orleans': ['New Orleans, LA', 'LA', /new orleans/i],
+  'Lake Martin': ['Lake Martin & Avery Island, LA', 'LA', /swamp|avery/i],
 };
 const sentences = text => [].concat(text).join(' ').split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(Boolean);
 // "March 8, 2024", "March 8 to 9, 2024", "December 31, 2024 to January 1, 2025"
@@ -539,7 +569,7 @@ function daysSpan(days) {
   if (a[1] !== b[1]) return `${on(a)} to ${on(b)}, ${a[0]}`;
   return `${on(a)} to ${b[2]}, ${a[0]}`;
 }
-function byPlace(t, m, year, picks) {
+function byPlace(t, m, year, picks, hidden) {
   const key = `${year}-${String(m.month).padStart(2, '0')}|${t.place}`;
   const mine = Object.entries(PHOTO_PLACE).filter(([, v]) => v[2] === key);
   if (!mine.length) return false;
@@ -570,7 +600,8 @@ function byPlace(t, m, year, picks) {
       year,
       text: about.length ? blurb(about.join(' ')) : blurb(t.text),
       tr: about.length ? undefined : t.place,
-      href: `${year}.html#${MONTHS[m.month - 1].toLowerCase()}`,
+      href: hidden ? (t.highlight || '') : `${year}.html#${MONTHS[m.month - 1].toLowerCase()}`,
+      go: hidden && t.highlight ? 'Read the highlight' : '',
       pics,
     });
   });
@@ -578,8 +609,13 @@ function byPlace(t, m, year, picks) {
 }
 
 /* Volume two: the year pages. The honeymoon runs a day at a time, the rest of
-   the year a trip at a time. */
-YEARS.forEach(({ year }) => {
+   the year a trip at a time.
+
+   A year marked "hidden" in years/index.js is still being written: its trips
+   go on the map, but nothing links to its page. A trip of that year that has
+   a highlight page of its own (the trip's "highlight") links there instead,
+   and the rest have no link until the year is on show. */
+YEARS.forEach(({ year, hidden }) => {
   const Y = read(`assets/js/years/${year}.js`, 'MW_YEAR');
 
   const H = Y.honeymoon;
@@ -604,14 +640,15 @@ YEARS.forEach(({ year }) => {
     const split = splitPhotos(m);
     (m.trips || []).forEach((t, k) => {
       const pics = split[k] || [];
-      if (byPlace(t, m, year, pics)) return;
+      if (byPlace(t, m, year, pics, hidden)) return;
       push({
         place: t.place,
         short: String(t.place).split(/[,:&]| to /)[0].trim(),
-        date: dated(t.dates, year),
+        date: t.dates ? dated(t.dates, year) : `${MONTHS[m.month - 1]} ${year}`,
         year,
         text: blurb(t.text),
-        href: `${year}.html#${MONTHS[m.month - 1].toLowerCase()}`,
+        href: hidden ? (t.highlight || '') : `${year}.html#${MONTHS[m.month - 1].toLowerCase()}`,
+        go: hidden && t.highlight ? 'Read the highlight' : '',
         full: t.text,
         pics: pics.map(p => ({ src: p.src, cap: p.cap, pos: p.pos })),
       });
@@ -629,7 +666,8 @@ items.forEach((m, i) => m.st.forEach(s => (by[s] ||= []).push(i)));
 /* A state with nothing filed under it, but a trip that names it: the panel
    says which trip and links to it, instead of calling it a drive through. */
 const bare = {};
-unfiled.filter(u => !by[u.c]).forEach(u => (bare[u.c] ||= []).push({ n: u.n, y: u.m.year, h: u.m.href }));
+// a trip with no page to link to yet cannot be the answer, so it is left out
+unfiled.filter(u => !by[u.c] && u.m.href).forEach(u => (bare[u.c] ||= []).push({ n: u.n, y: u.m.year, h: u.m.href }));
 const key = i => `${items[i].year}${items[i].date}`;
 Object.values(by).forEach(list => list.sort((a, b) => (key(a) < key(b) ? 1 : -1)));
 
@@ -641,8 +679,9 @@ const body = items.map(m => {
   // there is nothing to say.
   const pics = m.pics.map(p => `{"u":${j(url(p.src))}${p.cap ? `,"c":${j(p.cap)}` : ''}${p.pos ? `,"p":${j(p.pos)}` : ''}${p.st ? `,"s":${j(p.st)}` : ''}}`);
   const t = Object.keys(m.t).length ? `"t":${j(m.t)},` : '';
+  const go = m.go ? `"go":${j(m.go)},` : '';
   const tr = (m.tr ? `"tr":${j(m.tr)},` : '') + (m.x && Object.keys(m.x).length ? `"x":${j(m.x)},` : '');
-  return `  {"st":${j(m.st)},"place":${j(m.place)},"short":${j(m.short)},"date":${j(m.date)},"year":${j(m.year)},"href":${j(m.href)},${t}\n   ${tr}"text":${j(m.text)},\n   "pics":[${pics.join(',')}]}`;
+  return `  {"st":${j(m.st)},"place":${j(m.place)},"short":${j(m.short)},"date":${j(m.date)},"year":${j(m.year)},"href":${j(m.href)},${go}${t}\n   ${tr}"text":${j(m.text)},\n   "pics":[${pics.join(',')}]}`;
 }).join(',\n');
 
 const out = `/* Every trip on the site, filed under the state it happened in, so the map on
@@ -653,7 +692,9 @@ const out = `/* Every trip on the site, filed under the state it happened in, so
    "t" is what to call it when a given state is picked, and a photograph's
    "s" is the state it was taken in, so a trip that crossed a line shows the
    right half of itself under either one. "bare" is a state with nothing
-   filed under it, and the trips that name it all the same. */
+   filed under it, and the trips that name it all the same. A memory from a
+   year that is not on show yet has an empty "href", or a highlight page and
+   the "go" to print on the link to it. */
 window.MW_MEMORIES = {
  "items": [
 ${body}

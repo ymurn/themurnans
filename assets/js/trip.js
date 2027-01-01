@@ -218,7 +218,7 @@
     const host = $('#closing');
     const c = T.closing;
     if (!host || !c) return;
-    // "years": the band the year pages end on, four cards and the two things
+    // "years": the band the year pages end on, every card and the two things
     // we would rather someone did next.
     if (c.years && window.MW_CLOSING) {
       return window.MW_CLOSING(host, { k: c.k, title: c.title, text: c.text });
