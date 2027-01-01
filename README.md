@@ -196,9 +196,10 @@ Sequoia, Yosemite, Theodore Roosevelt, Badlands and Wind Cave). It said 41 until
 December 31, 2026, most likely because a second visit had been counted as new. Checked
 then against where the photographs were taken.
 
-States says 39, plus DC: 30 on the year pages through 2025, Kentucky, and eight in 2026
-(North Dakota, South Dakota, Wyoming, Nebraska, Alabama, Mississippi, Louisiana, and
-Montana, where we drove 20 miles in to say we had been).
+States says 38, plus DC: 30 on the year pages through 2025, Kentucky, and seven in 2026
+(North Dakota, South Dakota, Wyoming, Nebraska, Alabama, Mississippi and Louisiana), the
+same as the 2026 film. Montana does not count: we drove 20 miles in to say we had been.
+It was on the map, which said 39, until January 1, 2027.
 
 A state from a trip that is not written up yet can be listed as `FRESH` in
 `initMemoryMap`, as `{ MT: 2027 }`, which has the map say **Just been** and *Coming soon*
@@ -537,7 +538,7 @@ names it, `Fallingwater` does not) needs a line adding there. Leave off any town
 namesake: Newport is in Rhode Island and on the Oregon coast, and we have been to both.
 
 A state we have been to with nothing filed under it shows on the map and says so when
-tapped. Montana is the only one now.
+tapped. There are none now.
 
 ---
 

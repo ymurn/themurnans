@@ -2194,7 +2194,7 @@
   const VISITED = [
     'NY', 'NJ', 'CT', 'RI', 'MA', 'VT', 'NH', 'ME', 'PA', 'DE', 'MD', 'DC', 'VA', 'WV',
     'NC', 'SC', 'GA', 'FL', 'TN', 'OH', 'IN', 'IL', 'TX', 'NM', 'CO', 'UT', 'AZ', 'NV',
-    'CA', 'OR', 'WA', 'ND', 'SD', 'WY', 'KY', 'NE', 'MT', 'AL', 'MS', 'LA', 'CA-QC'
+    'CA', 'OR', 'WA', 'ND', 'SD', 'WY', 'KY', 'NE', 'AL', 'MS', 'LA', 'CA-QC'
   ];
 
   /* Been there, not written up yet. A state from a trip that is not on a year
