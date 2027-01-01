@@ -1,0 +1,189 @@
+/* ==========================================================================
+   THE MURNANS · Goodbye 2026. Hello 2027! (index.html only, and temporary)
+   The New Year's hero. It stands in for The Bear & the Tiger until
+   February 1, 2027, when the small script beside it in index.html stops
+   putting it there. To take it out for good, see "The New Year's hero" in
+   README.md.
+
+   It opens the way the film opens: cream paper, and the 2026 Christmas card
+   baked on it a cookie at a time, with the headline baked to match. It says
+   "Hello 2026!" until somebody eats the 6 in three bites and a 7 lands in its
+   place. Then the card's frame runs the film's twelve photos, a month each and
+   each with its own move out of the film, and comes back to the cookies. Behind
+   it all it snows sugar, and snowflake cookies. Any letter hops when it is pressed, and the 7
+   gets the 6 eaten all over again.
+
+   The cookies are the art. Everything round them is the house style and
+   nothing else: the site's .tube frame and its .btn.
+
+   ?motion=off and a reduced motion setting both leave the finished card.
+   Cookie art by @bymarquisfortune.
+   ========================================================================== */
+
+.ny {
+  --long: 7.9;                                 /* the longer line, in letter heights */
+  --shape: 1;                                  /* width over height of the frame */
+  --type: min((100vw - 1.5rem) / var(--long), 8.5svh, 6rem);
+  --film-w: min(100vw - 2 * var(--gutter) - .5rem, 50svh * var(--shape));
+  padding-top: 4.25rem; padding-bottom: 1.25rem;
+  overflow: clip;
+}
+.ny__inner { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; }
+.ny img { -webkit-user-select: none; user-select: none; }
+
+/* ── The headline ─────────────────────────────────────────────────────── */
+
+/* Every letter is a picture, placed in ems off the font's own spacing, so the
+   whole thing scales with font-size. The words are in the h1's label. */
+.ny__title { margin: 0; font-size: var(--type); line-height: 1; }
+.ny__line { position: relative; display: block; width: var(--wide); height: 1.1em; margin-inline: auto; }
+.ny__line > * { position: absolute; left: var(--x); top: var(--y); width: var(--w); max-width: none; height: auto; }
+.ny__ltr { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ny__six { height: var(--h) !important; overflow: hidden; opacity: 0; pointer-events: none; }
+.ny__six img { display: block; width: 400%; max-width: none; height: 100%; }
+.ny__crumbs { height: var(--h) !important; opacity: 0; pointer-events: none; }
+.ny__crumbs::before { content: ""; position: absolute; left: 50%; top: 50%; width: 1.5em; height: 1.5em; margin: -.75em; background: url("../art/newyear/crumbs.webp") 50% / contain no-repeat; }
+
+/* only if the pictures fail */
+.ny__title--type { max-width: 7em; font-family: var(--display); font-weight: 400; line-height: 1.1; text-align: center; }
+
+/* ── The snow ─────────────────────────────────────────────────────────── */
+
+/* A winter sky that melts into the site's paper, so that white snow shows. The
+   flakes are drawn by newyear.js, behind everything. */
+.ny { background: linear-gradient(#B4D3DF, #CFE0E2 34%, #E6E9DF 64%, var(--paper) 92%); }
+[data-theme="dusk"] .ny { background: linear-gradient(#123542, var(--paper) 78%); }
+.ny__snow { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; -webkit-mask: linear-gradient(#000 78%, transparent); mask: linear-gradient(#000 78%, transparent); }
+.ny .btn--ghost { background: var(--paper); }
+
+/* ── The card ─────────────────────────────────────────────────────────── */
+
+.ny__card { margin: 1.25rem 0 0; width: var(--film-w); }
+.ny .ny__film { --off: var(--coral); aspect-ratio: var(--shape); rotate: -1.5deg; }
+.ny .ny__film .tube__poster { width: 100%; overflow: hidden; }
+.ny .ny__film .tube__poster img { filter: none; transform: none; }
+.ny__film .tube__poster::after { content: none; }
+.ny__film .tube__poster:focus-visible { outline: 3px solid #fff; outline-offset: -8px; }
+.ny__board { position: absolute; inset: 0; object-fit: cover; }
+
+.ny__tray { position: absolute; inset: 0; display: block; }
+.ny__cookie { position: absolute; left: var(--sx); top: var(--sy); width: calc(var(--w) * 1.14); translate: -50% -50%; }
+.ny .ny__film .ny__cookie img { position: relative; display: block; width: 100%; height: auto; object-fit: contain; }
+.ny__cookie::before { content: ""; position: absolute; left: 50%; top: 50%; width: 128%; aspect-ratio: 1; margin: -64% 0 0 -64%; background: url("../art/newyear/puff.webp") 50% / contain no-repeat; opacity: 0; }
+
+/* The photos. newyear.js moves them; these are the pieces it moves. In here from
+   the back: the page a move happens on, the photo leaving, the photo arriving,
+   and whatever rolls, falls or blows across the front. */
+.ny__reel { position: absolute; inset: -1px; display: block; visibility: hidden; }
+.ny__reel.is-up { visibility: visible; }
+.ny__reel picture, .ny__page, .ny__fx { position: absolute; inset: 0; display: block; }
+.ny__reel picture { visibility: hidden; overflow: hidden; }
+.ny__page { visibility: hidden; z-index: 1; }
+.ny__reel .is-off { visibility: inherit; z-index: 2; }
+.ny__reel .is-on { visibility: inherit; z-index: 3; }
+.ny__fx { z-index: 4; overflow: hidden; pointer-events: none; }
+.ny__fx > * { position: absolute; display: block; }
+.ny .ny__film .ny__fx img { position: absolute; width: auto; height: auto; max-width: none; object-fit: contain; }
+.ny__thirty { position: absolute; left: 68%; bottom: 5%; width: 28%; aspect-ratio: 579 / 428; rotate: none; transform: rotate(6deg); background: url("../art/newyear/c-30.webp") 50% / contain no-repeat; }
+.ny__eyes { width: 9%; aspect-ratio: 2.1; background: radial-gradient(circle at 27% 50%, #14100d 0 14%, #fff 15% 42%, transparent 44%) 0 0 / 50% 100% no-repeat, radial-gradient(circle at 27% 50%, #14100d 0 14%, #fff 15% 42%, transparent 44%) 100% 0 / 50% 100% no-repeat; }
+
+/* the film's own label: the month, and where */
+.ny__tag { position: absolute; left: 1rem; bottom: 1rem; z-index: 6; padding: .375rem .625rem; border: 1px solid #14100d; border-radius: 99px; background: #FBF5E6; box-shadow: 2px 2px 0 #14100d; color: #14100d; font: 600 .625rem/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.ny__tag b { font-weight: 700; color: #B8402F; } .ny__tag i { font-style: normal; }
+@media (min-width: 1001px) { .ny__tag { left: 1.25rem; bottom: 1.25rem; font-size: .75rem; padding: .5rem .75rem; } }
+
+.ny__cap { display: flex; align-items: center; justify-content: space-between; margin: .75rem .25rem 0; height: 2rem; font-family: var(--hand); font-weight: 600; font-size: 1.375rem; line-height: 1; color: var(--ink-2); }
+.ny__pause { position: relative; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-right: -.875rem; padding: 0; color: var(--ink-2); cursor: pointer; }
+.ny .ny__pause:focus-visible { outline-offset: -6px; }
+.ny__go { display: none; }
+.ny__film.is-held + .ny__cap .ny__go { display: block; } .ny__film.is-held + .ny__cap .ny__ii { display: none; }
+[data-motion="off"] .ny__pause, .ny__pause[hidden] { visibility: hidden; }
+
+/* ── The two ways on ──────────────────────────────────────────────────── */
+
+/* always the same size as each other: two equal columns, or one over the other */
+.ny__foot { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .75rem; width: 100%; max-width: 30rem; margin-top: .75rem; }
+.ny__foot .btn { justify-content: center; gap: .625rem; height: 3.25rem; padding: 0 1rem; white-space: nowrap; }
+@media (max-width: 639px) {
+  .ny__foot { grid-template-columns: 1fr 1fr; width: calc(100% - 2 * var(--gutter)); max-width: 26rem; }
+  .ny__foot .btn { min-width: 0; height: 3rem; padding: 0 .5rem; font-size: .6875rem; letter-spacing: .08em; }
+  .ny__foot .btn__arrow { display: none; }
+}
+
+/* On a phone the photos are square too, in their own cuts. April is four people
+   across a table and will not fit, so it drifts from one end to the other. */
+@media (max-width: 639px), (max-aspect-ratio: 5/4) {
+  .ny .ny__film .ny__reel [data-pan] img { width: 133.34%; max-width: none; }
+  .ny__reel [data-pan]:is(.is-on, .is-off) img { animation: ny-pan 1.2s cubic-bezier(.45, 0, .55, 1) .6s both; }
+}
+@keyframes ny-pan { from { translate: 0 0; } to { translate: -25% 0; } }
+
+/* Side by side: the words on the left, the card as big as it will go on the
+   right, in the card's own shape and with the cookies where they are on it. */
+@media (min-width: 640px) and (min-aspect-ratio: 5/4) {
+  .ny { --shape: 1.38; --gap: clamp(1.5rem, 3.5vw, 4rem); --film-w: min(48vw, (100svh - 9rem) * var(--shape)); --type: min((100vw - 2 * var(--gutter) - var(--film-w) - var(--gap)) / var(--long), 8rem); padding-top: 4.5rem; }
+  .ny__inner { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--gap); padding-inline: var(--gutter); }
+  .ny__title { grid-area: 1 / 1; align-self: end; justify-self: start; }
+  .ny__line { margin-inline: 0; }
+  .ny__card { grid-area: 1 / 2 / 3 / 3; margin-top: 0; }
+  .ny__foot { grid-area: 2 / 1; align-self: start; justify-self: start; margin-top: clamp(1rem, 4svh, 2.5rem); }
+  .ny__cookie { left: var(--x); top: var(--y); width: var(--w); }
+}
+@media (min-width: 1001px) and (min-aspect-ratio: 5/4) { .ny__cap { font-size: 1.625rem; margin-top: 1.25rem; } }
+
+/* ── The film, over the page ──────────────────────────────────────────── */
+
+html.is-at-cinema { overflow: hidden; }
+.ny-cinema { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(9, 20, 24, .94); overflow: hidden; }
+.ny-cinema::backdrop { background: transparent; }
+.ny-cinema[open] { display: grid; place-items: center; }
+/* the biggest 16:9 that leaves the close button its own corner */
+.ny-cinema__screen { position: relative; width: min(100vw, (100dvh - 8rem) * 16 / 9); aspect-ratio: 16 / 9; background: #000; }
+.ny-cinema__screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.ny-cinema__x { position: absolute; top: max(.5rem, env(safe-area-inset-top)); right: max(.75rem, env(safe-area-inset-right)); display: grid; place-items: center; width: 3rem; height: 3rem; border: 2px solid #14100d; border-radius: 50%; background: #F0CE84; color: #14100d; cursor: pointer; }
+.ny-cinema__x:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@media (hover: hover) { .ny-cinema__x:hover { background: #F7DFA6; } }
+/* a phone on its side: every pixel of height goes to the film, and the X sits beside it */
+@media (max-height: 500px) and (orientation: landscape) { .ny-cinema__screen { width: min(100vw - 8rem, 100dvh * 16 / 9); } }
+
+/* ── Motion ───────────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Held while the curtain is down, then it all starts as the cloth clears */
+  html.is-curtained:not([data-motion="off"]) .ny__inner { opacity: 0; }
+  html:not([data-motion="off"], .is-curtained) {
+    /* one letter after another, as the cookies do */
+    .ny__ltr { animation: ny-land .6s calc(.15s + var(--n) * .055s) both; }
+    .ny__card { animation: ny-up 1s var(--ease) .15s both; }
+    .ny__foot { animation: ny-up 1s var(--ease) .3s both; }
+    /* each drops from just over the board, gives a little, and puffs the flour */
+    .ny__cookie { --at: calc(1s + var(--i) * .15s); }
+    .ny__cookie img { animation: ny-land .62s var(--at) both; }
+    .ny__cookie::before { animation: ny-puff .8s calc(var(--at) + .26s) var(--ease) both; }
+    /* three bites, and the 7. --eat is when it starts: newyear.js has it too */
+    .ny__title { --eat: 3.3s; }
+    .ny__title .ny__six { animation: ny-there 1.05s var(--eat) step-end both, ny-jolt .35s var(--eat) 3 both, ny-land .6s calc(.15s + var(--n) * .055s) backwards; }
+    .ny__title .ny__six img { animation: ny-bites 1.05s var(--eat) step-end both; }
+    .ny__title .ny__crumbs { animation: ny-crumbs .35s var(--eat) 3 both; }
+    .ny__title .ny__seven { animation: ny-land .7s calc(var(--eat) + 1.15s) both; }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ny-cinema[open] { animation: ny-fade .3s both; }
+  .ny-cinema[open] .ny-cinema__screen { animation: ny-curtain .5s var(--ease) both; }
+}
+@keyframes ny-fade { from { opacity: 0; } }
+@keyframes ny-curtain { from { opacity: 0; scale: .9; translate: 0 2rem; } }
+@keyframes ny-up { from { opacity: 0; translate: 0 1.5rem; } }
+@keyframes ny-land {
+  0%   { opacity: 0; translate: 0 -26%; scale: 1.55; animation-timing-function: cubic-bezier(.55, 0, .9, .55); }
+  18%  { opacity: 1; }
+  44%  { translate: 0 0; scale: 1; animation-timing-function: var(--ease); }
+  60%  { scale: 1.035 .965; }
+  100% { translate: 0 0; scale: 1; }
+}
+@keyframes ny-puff { 0% { opacity: 0; scale: .55; } 18% { opacity: .95; } 100% { opacity: 0; scale: 1.14; } }
+@keyframes ny-there { 0%, 99% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes ny-bites { 0% { transform: translateX(-25%); } 33.3% { transform: translateX(-50%); } 66.6%, 100% { transform: translateX(-75%); } }
+@keyframes ny-jolt { 0% { translate: 0 0; rotate: 0deg; } 20% { translate: -.05em .02em; rotate: -7deg; } 55% { translate: .015em 0; rotate: 2deg; } }
+@keyframes ny-crumbs { 0% { opacity: 0; scale: .4; } 15% { opacity: 1; } 100% { opacity: 0; scale: 1.15; translate: .1em .25em; } }

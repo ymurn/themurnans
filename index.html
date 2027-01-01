@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="assets/css/site.css?v=116">
 <link rel="stylesheet" href="assets/css/home-motion.css?v=3">
 <link rel="stylesheet" href="assets/css/motion.css?v=3">
+<link rel="stylesheet" href="assets/css/newyear.css?v=34">
 <!-- Seen the curtain already this visit (add ?intro to see it again), or no script to lift it: skip it before the first paint -->
 <script>try { if (sessionStorage.getItem('murnan-seen') === '1' && !/[?&]intro\b/.test(location.search)) document.documentElement.classList.add('curtain-seen'); } catch (e) {}</script>
 <noscript><style>.curtain { display: none; }</style></noscript>
@@ -202,6 +203,106 @@ if (/(^|\.)themurnans\.com$/.test(location.hostname)) {
   </div>
 
 </section>
+
+<!-- The New Year's hero ==================================================
+     Temporary. Until February 1, 2027 the script under this block puts it in
+     the place of the hero above, which is otherwise untouched and comes back
+     by itself on that day. To keep it longer or end it sooner, change the
+     date. To see either one now: index.html?hero=newyear or ?hero=classic.
+     Styles and script: assets/css/newyear.css, assets/js/newyear.js. Taking it
+     out for good: README.md. -->
+<template id="newyear">
+<section class="hero ny" aria-labelledby="ny-title">
+  <div class="ny__inner">
+
+    <!-- Iced letter cookies. Somebody eats the 6, and a 7 takes its place -->
+    <h1 class="ny__title" id="ny-title" aria-label="Goodbye 2026. Hello 2027!">
+      <span class="ny__line" style="--wide:7.81em" aria-hidden="true">
+        <img class="ny__ltr" style="--x:-0.025em;--y:-0.095em;--w:1.130em;--n:0" src="assets/art/newyear/l-b-cap-g.webp" alt="" width="226" height="224">
+        <img class="ny__ltr" style="--x:0.855em;--y:0.145em;--w:0.890em;--n:1" src="assets/art/newyear/l-b-o.webp" alt="" width="178" height="176">
+        <img class="ny__ltr" style="--x:1.518em;--y:0.145em;--w:0.890em;--n:2" src="assets/art/newyear/l-b-o.webp" alt="" width="178" height="176">
+        <img class="ny__ltr" style="--x:2.180em;--y:-0.120em;--w:0.930em;--n:3" src="assets/art/newyear/l-b-d.webp" alt="" width="186" height="234">
+        <img class="ny__ltr" style="--x:2.760em;--y:-0.120em;--w:0.925em;--n:4" src="assets/art/newyear/l-b-b.webp" alt="" width="185" height="229">
+        <img class="ny__ltr" style="--x:3.388em;--y:0.160em;--w:0.895em;--n:5" src="assets/art/newyear/l-b-y.webp" alt="" width="179" height="215">
+        <img class="ny__ltr" style="--x:3.994em;--y:0.145em;--w:0.825em;--n:6" src="assets/art/newyear/l-b-e.webp" alt="" width="165" height="176">
+        <img class="ny__ltr" style="--x:4.791em;--y:-0.095em;--w:0.825em;--n:7" src="assets/art/newyear/l-b-2.webp" alt="" width="165" height="221">
+        <img class="ny__ltr" style="--x:5.400em;--y:-0.095em;--w:0.930em;--n:8" src="assets/art/newyear/l-b-0.webp" alt="" width="186" height="224">
+        <img class="ny__ltr" style="--x:6.072em;--y:-0.095em;--w:0.825em;--n:9" src="assets/art/newyear/l-b-2.webp" alt="" width="165" height="221">
+        <img class="ny__ltr" style="--x:6.663em;--y:-0.095em;--w:0.895em;--n:10" src="assets/art/newyear/l-b-6.webp" alt="" width="179" height="224">
+        <img class="ny__ltr" style="--x:7.340em;--y:0.510em;--w:0.510em;--n:11" src="assets/art/newyear/l-b-stop.webp" alt="" width="102" height="103">
+      </span>
+      <span class="ny__line" style="--wide:5.88em" aria-hidden="true">
+        <img class="ny__ltr" style="--x:-0.060em;--y:-0.080em;--w:1.145em;--n:12" src="assets/art/newyear/l-r-cap-h.webp" alt="" width="229" height="218">
+        <img class="ny__ltr" style="--x:0.835em;--y:0.145em;--w:0.825em;--n:13" src="assets/art/newyear/l-r-e.webp" alt="" width="165" height="176">
+        <img class="ny__ltr" style="--x:1.366em;--y:-0.120em;--w:0.650em;--n:14" src="assets/art/newyear/l-r-l.webp" alt="" width="130" height="226">
+        <img class="ny__ltr" style="--x:1.680em;--y:-0.120em;--w:0.650em;--n:15" src="assets/art/newyear/l-r-l.webp" alt="" width="130" height="226">
+        <img class="ny__ltr" style="--x:2.064em;--y:0.145em;--w:0.890em;--n:16" src="assets/art/newyear/l-r-o.webp" alt="" width="178" height="176">
+        <img class="ny__ltr" style="--x:2.956em;--y:-0.095em;--w:0.825em;--n:17" src="assets/art/newyear/l-r-2.webp" alt="" width="165" height="221">
+        <img class="ny__ltr" style="--x:3.565em;--y:-0.095em;--w:0.930em;--n:18" src="assets/art/newyear/l-r-0.webp" alt="" width="186" height="224">
+        <img class="ny__ltr" style="--x:4.237em;--y:-0.095em;--w:0.825em;--n:19" src="assets/art/newyear/l-r-2.webp" alt="" width="165" height="221">
+        <span class="ny__six" style="--x:4.828em;--y:-0.095em;--w:0.895em;--n:20;--h:1.120em"><img src="assets/art/newyear/l-r-6.webp" alt="" width="716" height="224"></span>
+        <img class="ny__ltr ny__seven" style="--x:4.813em;--y:-0.080em;--w:0.840em;--n:20" src="assets/art/newyear/l-r-7.webp" alt="" width="168" height="218">
+        <span class="ny__crumbs" style="--x:4.828em;--y:-0.095em;--w:0.895em;--n:20;--h:1.120em"></span>
+        <img class="ny__ltr" style="--x:5.388em;--y:-0.095em;--w:0.515em;--n:21" src="assets/art/newyear/l-r-bang.webp" alt="" width="103" height="224">
+      </span>
+    </h1>
+
+    <figure class="ny__card">
+      <div class="tube ny__film" data-video="5XuG97wiGKc" data-title="Happy 2027 from the Murnan family">
+        <button class="tube__poster" type="button">
+          <img class="ny__board" src="assets/art/newyear/board.jpg" alt="" width="1600" height="1160" fetchpriority="high">
+          <!-- The Christmas card, a cookie at a time, as the film opens on it -->
+          <span class="ny__tray" aria-hidden="true">
+            <span class="ny__cookie" style="--i:0;--w:27.25%;--x:13.2%;--y:18.2%;--sx:13%;--sy:12%"><img src="assets/art/newyear/c-dumpling.webp" alt="" width="436" height="389"></span>
+            <span class="ny__cookie" style="--i:1;--w:33.88%;--x:85.2%;--y:13.0%;--sx:86%;--sy:13%"><img src="assets/art/newyear/c-bison.webp" alt="" width="542" height="467"></span>
+            <span class="ny__cookie" style="--i:2;--w:33.06%;--x:13.5%;--y:81.6%;--sx:13%;--sy:84%"><img src="assets/art/newyear/c-tigger.webp" alt="" width="529" height="429"></span>
+            <span class="ny__cookie" style="--i:3;--w:26.69%;--x:62.3%;--y:87.0%;--sx:64%;--sy:90%"><img src="assets/art/newyear/c-glass-gold.webp" alt="" width="427" height="487"></span>
+            <span class="ny__cookie" style="--i:4;--w:28.88%;--x:55.9%;--y:10.4%;--sx:56%;--sy:7%"><img src="assets/art/newyear/c-flag.webp" alt="" width="462" height="392"></span>
+            <span class="ny__cookie" style="--i:5;--w:23.69%;--x:10.3%;--y:50.0%;--sx:9%;--sy:45%"><img src="assets/art/newyear/c-glass-pink.webp" alt="" width="379" height="499"></span>
+            <span class="ny__cookie" style="--i:6;--w:29.81%;--x:89.1%;--y:44.6%;--sx:94%;--sy:43%"><img src="assets/art/newyear/c-snoopy.webp" alt="" width="477" height="443"></span>
+            <span class="ny__cookie" style="--i:7;--w:28.25%;--x:40.0%;--y:78.9%;--sx:40%;--sy:84%"><img src="assets/art/newyear/c-tree.webp" alt="" width="452" height="579"></span>
+            <span class="ny__cookie" style="--i:8;--w:39.00%;--x:86.3%;--y:82.1%;--sx:88%;--sy:80%"><img src="assets/art/newyear/c-niagara.webp" alt="" width="624" height="576"></span>
+            <span class="ny__cookie" style="--i:9;--w:32.25%;--x:34.8%;--y:38.8%;--sx:34%;--sy:40%"><img src="assets/art/newyear/c-david.webp" alt="" width="516" height="678"></span>
+            <span class="ny__cookie" style="--i:10;--w:32.75%;--x:63.1%;--y:45.9%;--sx:66%;--sy:46%"><img src="assets/art/newyear/c-yinja.webp" alt="" width="524" height="695"></span>
+          </span>
+          <!-- The twelve photos the film ends on, a month each: newyear.js runs them -->
+          <span class="ny__reel" aria-hidden="true">
+            <picture data-place="Key West"><source media="(max-width: 639px), (max-aspect-ratio: 5/4)" data-srcset="assets/art/newyear/01-sq.jpg"><img data-src="assets/art/newyear/01.jpg" data-srcset="assets/art/newyear/01-sm.jpg 860w, assets/art/newyear/01.jpg 1500w" sizes="(min-width: 1001px) 55vw, 90vw" alt="" width="1500" height="1087" decoding="async"></picture>
+            <picture data-place="BK Courthouse"><source media="(max-width: 639px), (max-aspect-ratio: 5/4)" data-srcset="assets/art/newyear/02-sq.jpg"><img data-src="assets/art/newyear/02.jpg" data-srcset="assets/art/newyear/02-sm.jpg 860w, assets/art/newyear/02.jpg 1500w" sizes="(min-width: 1001px) 55vw, 90vw" alt="" width="1500" height="1087" decoding="async"></picture>
+            <picture data-place="Ohio"><source media="(max-width: 639px), (max-aspect-ratio: 5/4)" data-srcset="assets/art/newyear/03-sq.jpg"><img data-src="assets/art/newyear/03.jpg" data-srcset="assets/art/newyear/03-sm.jpg 860w, assets/art/newyear/03.jpg 1500w" sizes="(min-width: 1001px) 55vw, 90vw" alt="" width="1500" height="1087" decoding="async"></picture>
+            <picture data-place="Cincinnati" data-pan><source media="(max-width: 639px), (max-aspect-ratio: 5/4)" data-srcset="assets/art/newyear/04-sq.jpg"><img data-src="assets/art/newyear/04.jpg" data-srcset="assets/art/newyear/04-sm.jpg 860w, assets/art/newyear/04.jpg 1500w" sizes="(min-width: 1001px) 55vw, 90vw" alt="" width="1500" height="1087" decoding="async"></picture>
+            <picture data-place="San Diego"><source media="(max-width: 639px), (max-aspect-ratio: 5/4)" data-srcset="assets/art/newyear/05-sq.jpg"><img data-src="assets/art/newyear/05.jpg" data-srcset="assets/art/newyear/05-sm.jpg 860w, assets/art/newyear/05.jpg 1500w" sizes="(min-width: 1001px) 55vw, 90vw" alt="" width="1500" height="1087" decoding="async"></picture>
+            <picture data-place="California"><source media="(max-width: 639px), (max-aspect-ratio: 5/4)" data-srcset="assets/art/newyear/06-sq.jpg"><img data-src="assets/art/newyear/06.jpg" data-srcset="assets/art/newyear/06-sm.jpg 860w, assets/art/newyear/06.jpg 1500w" sizes="(min-width: 1001px) 55vw, 90vw" alt="" width="1500" height="1087" decoding="async"><span class="ny__thirty"></span></picture>
+            <picture data-place="Vermont"><source media="(max-width: 639px), (max-aspect-ratio: 5/4)" data-srcset="assets/art/newyear/07-sq.jpg"><img data-src="assets/art/newyear/07.jpg" data-srcset="assets/art/newyear/07-sm.jpg 860w, assets/art/newyear/07.jpg 1500w" sizes="(min-width: 1001px) 55vw, 90vw" alt="" width="1500" height="1087" decoding="async"></picture>
+            <picture data-place="Niagara Falls"><source media="(max-width: 639px), (max-aspect-ratio: 5/4)" data-srcset="assets/art/newyear/08-sq.jpg"><img data-src="assets/art/newyear/08.jpg" data-srcset="assets/art/newyear/08-sm.jpg 860w, assets/art/newyear/08.jpg 1500w" sizes="(min-width: 1001px) 55vw, 90vw" alt="" width="1500" height="1087" decoding="async"></picture>
+            <picture data-place="Dakotas"><source media="(max-width: 639px), (max-aspect-ratio: 5/4)" data-srcset="assets/art/newyear/09-sq.jpg"><img data-src="assets/art/newyear/09.jpg" data-srcset="assets/art/newyear/09-sm.jpg 860w, assets/art/newyear/09.jpg 1500w" sizes="(min-width: 1001px) 55vw, 90vw" alt="" width="1500" height="1087" decoding="async"></picture>
+            <picture data-place="Shenandoah"><source media="(max-width: 639px), (max-aspect-ratio: 5/4)" data-srcset="assets/art/newyear/10-sq.jpg"><img data-src="assets/art/newyear/10.jpg" data-srcset="assets/art/newyear/10-sm.jpg 860w, assets/art/newyear/10.jpg 1500w" sizes="(min-width: 1001px) 55vw, 90vw" alt="" width="1500" height="1087" decoding="async"></picture>
+            <picture data-place="Georgia"><source media="(max-width: 639px), (max-aspect-ratio: 5/4)" data-srcset="assets/art/newyear/11-sq.jpg"><img data-src="assets/art/newyear/11.jpg" data-srcset="assets/art/newyear/11-sm.jpg 860w, assets/art/newyear/11.jpg 1500w" sizes="(min-width: 1001px) 55vw, 90vw" alt="" width="1500" height="1087" decoding="async"></picture>
+            <picture data-place="Cincinnati"><source media="(max-width: 639px), (max-aspect-ratio: 5/4)" data-srcset="assets/art/newyear/12-sq.jpg"><img data-src="assets/art/newyear/12.jpg" data-srcset="assets/art/newyear/12-sm.jpg 860w, assets/art/newyear/12.jpg 1500w" sizes="(min-width: 1001px) 55vw, 90vw" alt="" width="1500" height="1087" decoding="async"></picture>
+            <span class="ny__tag"><b></b> <i></i></span>
+          </span>
+        </button>
+      </div>
+      <figcaption class="ny__cap"><span>our year, freshly baked</span><button class="ny__pause" type="button" aria-label="Pause the photos and the snow"><svg viewBox="0 0 12 12" width="10" height="10" fill="currentColor" aria-hidden="true"><path class="ny__ii" d="M2 1h3v10H2zM7 1h3v10H7z"/><path class="ny__go" d="M2.5 1v10l8-5z"/></svg></button></figcaption>
+    </figure>
+
+    <div class="ny__foot">
+      <button class="btn ny__play" type="button"><svg viewBox="0 0 12 12" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M2 .5v11L11.5 6z"/></svg>Watch the film</button>
+      <a class="btn btn--ghost" href="2026.html">Explore our 2026 <svg class="btn__arrow" width="15" height="9" viewBox="0 0 15 9" fill="none" aria-hidden="true"><path d="M0 4.5h13M10 1l3.5 3.5L10 8" stroke="currentColor" stroke-width="1.2"/></svg></a>
+    </div>
+
+  </div>
+</section>
+</template>
+<script>
+(function () {
+  var ends = new Date(2027, 1, 1);   // February 1, 2027. Months count from 0, so 1 is February
+  var ask = (/[?&]hero=(\w+)/.exec(location.search) || [])[1];
+  var on = ask ? ask === 'newyear' : new Date() < ends;
+  if (on) document.querySelector('.hero').replaceWith(document.getElementById('newyear').content);
+})();
+</script>
+<!-- End of the New Year's hero =========================================== -->
 
 <!-- Ticker -------------------------------------------------------------- -->
 <div class="ticker" aria-hidden="true">
@@ -566,7 +667,8 @@ if (/(^|\.)themurnans\.com$/.test(location.hostname)) {
 <script src="assets/js/safari-bar.js"></script>
 <script src="assets/js/home-motion.js?v=2"></script>
 <script src="assets/js/motion.js?v=2"></script>
-<script src="assets/js/site.js?v=84"></script>
+<script src="assets/js/newyear.js?v=21"></script>
+<script src="assets/js/site.js?v=86"></script>
 <i id="built" hidden></i>
 </body>
 </html>
