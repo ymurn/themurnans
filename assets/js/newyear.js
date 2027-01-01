@@ -154,7 +154,7 @@
   if (calm) { pause.hidden = true; title.removeAttribute('data-bite'); return; }
 
   /* ── The letters ─────────────────────────────────────────────────────── */
-  const letters = $$('.ny__ltr'), six = $('.ny__six'), seven = $('.ny__seven'), crumbs = $('.ny__crumbs');
+  const letters = $$('.ny__ltr'), six = $('.ny__six'), seven = $('.ny__seven'), bang = $('.ny__bang'), crumbs = $('.ny__crumbs'), dot = $('.ny__crumbs--stop');
   const hop = (l, delay = 0, up = .16) => l.animate([
     { translate: '0 0', scale: '1 1', rotate: '0deg', easing: 'cubic-bezier(.2, .7, .4, 1)' },
     { offset: .4, translate: `0 ${-up}em`, scale: '.97 1.04', rotate: `${(letters.indexOf(l) % 2 ? 1 : -1) * up * 30}deg`, easing: 'cubic-bezier(.6, 0, .9, .5)' },
@@ -162,10 +162,11 @@
     { translate: '0 0', scale: '1 1', rotate: '0deg' }], { duration: 560, delay });
   const wave = () => letters.forEach((l, i) => hop(l, i * 38, .1));
 
-  /* Three bites, and the last piece goes in a puff of crumbs as the 7 starts to
-     drop, so the two are never there together. What shows is switched here; the
+  /* From the right: the full stop in one, the 6 in three, and the last piece goes
+     in a puff of crumbs as the 7 starts to drop, so the two are never there
+     together. The ! lands on its heels. What shows is switched here; the
      animations only shake it. */
-  const BITE = 350, DROPS = 3 * BITE;
+  const BITE = 330, DROPS = 4 * BITE, HEELS = 150;
   const JOLT = [{ translate: '0 0', rotate: '0deg' }, { offset: .2, translate: '-.05em .02em', rotate: '-7deg' }, { offset: .55, translate: '.015em 0', rotate: '2deg' }, { translate: '0 0', rotate: '0deg' }];
   const BURST = [{ opacity: 0, scale: .4, translate: '0 0' }, { offset: .15, opacity: 1, scale: .55, translate: '0 0' }, { opacity: 0, scale: 1.15, translate: '.1em .25em' }];
   const FALL = [
@@ -180,9 +181,11 @@
     eating = true;
     const at = (ms, what) => setTimeout(what, after + ms);
     title.dataset.bite = 0;
-    [1, 2, 3].forEach((k, i) => at(i * BITE, () => { title.dataset.bite = k; six.animate(JOLT, BITE); crumbs.animate(BURST, BITE); }));
-    at(DROPS, () => { title.removeAttribute('data-bite'); seven.animate(FALL, 700); crumbs.animate(BURST, BITE); });
-    at(DROPS + 700, () => { eating = false; begin(); });
+    at(0, () => { title.dataset.bite = 1; dot.animate(BURST, BITE); });
+    [2, 3, 4].forEach(k => at((k - 1) * BITE, () => { title.dataset.bite = k; six.animate(JOLT, BITE); crumbs.animate(BURST, BITE); }));
+    at(DROPS, () => { title.removeAttribute('data-bite'); bang.style.visibility = 'hidden'; seven.animate(FALL, 700); crumbs.animate(BURST, BITE); });
+    at(DROPS + HEELS, () => { bang.style.visibility = ''; bang.animate(FALL, 700); });
+    at(DROPS + HEELS + 700, () => { eating = false; begin(); });
   };
   letters.forEach(l => {
     l.addEventListener('click', () => { if (l === seven && begun) eat(260); else hop(l); });

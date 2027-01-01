@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="assets/css/site.css?v=116">
 <link rel="stylesheet" href="assets/css/home-motion.css?v=3">
 <link rel="stylesheet" href="assets/css/motion.css?v=3">
-<link rel="stylesheet" href="assets/css/newyear.css?v=36">
+<link rel="stylesheet" href="assets/css/newyear.css?v=37">
 <!-- Seen the curtain already this visit (add ?intro to see it again), or no script to lift it: skip it before the first paint -->
 <script>try { if (sessionStorage.getItem('murnan-seen') === '1' && !/[?&]intro\b/.test(location.search)) document.documentElement.classList.add('curtain-seen'); } catch (e) {}</script>
 <noscript><style>.curtain { display: none; }</style></noscript>
@@ -215,7 +215,7 @@ if (/(^|\.)themurnans\.com$/.test(location.hostname)) {
 <section class="hero ny" aria-labelledby="ny-title">
   <div class="ny__inner">
 
-    <!-- Iced letter cookies. Somebody eats the 6, and a 7 takes its place -->
+    <!-- Iced letter cookies. It opens on "Hello 2026." Somebody eats the full stop and the 6, and "7!" takes their place -->
     <h1 class="ny__title" data-bite="0" id="ny-title" aria-label="Goodbye 2026. Hello 2027!">
       <span class="ny__line" style="--wide:7.81em" aria-hidden="true">
         <img class="ny__ltr" style="--x:-0.025em;--y:-0.095em;--w:1.130em;--n:0" src="assets/art/newyear/l-b-cap-g.webp" alt="" width="226" height="224">
@@ -241,9 +241,11 @@ if (/(^|\.)themurnans\.com$/.test(location.hostname)) {
         <img class="ny__ltr" style="--x:3.565em;--y:-0.095em;--w:0.930em;--n:18" src="assets/art/newyear/l-r-0.webp" alt="" width="186" height="224">
         <img class="ny__ltr" style="--x:4.237em;--y:-0.095em;--w:0.825em;--n:19" src="assets/art/newyear/l-r-2.webp" alt="" width="165" height="221">
         <span class="ny__six" style="--x:4.828em;--y:-0.095em;--w:0.895em;--n:20;--h:1.120em"><img src="assets/art/newyear/l-r-6.webp" alt="" width="716" height="224"></span>
+        <img class="ny__stop" style="--x:5.505em;--y:0.510em;--w:0.510em;--n:21" src="assets/art/newyear/l-r-stop.webp" alt="" width="102" height="103">
         <img class="ny__ltr ny__seven" style="--x:4.813em;--y:-0.080em;--w:0.840em;--n:20" src="assets/art/newyear/l-r-7.webp" alt="" width="168" height="218">
         <span class="ny__crumbs" style="--x:4.828em;--y:-0.095em;--w:0.895em;--n:20;--h:1.120em"></span>
-        <img class="ny__ltr" style="--x:5.388em;--y:-0.095em;--w:0.515em;--n:21" src="assets/art/newyear/l-r-bang.webp" alt="" width="103" height="224">
+        <span class="ny__crumbs ny__crumbs--stop" style="--x:5.505em;--y:0.510em;--w:0.510em;--h:0.515em"></span>
+        <img class="ny__ltr ny__bang" style="--x:5.388em;--y:-0.095em;--w:0.515em;--n:21" src="assets/art/newyear/l-r-bang.webp" alt="" width="103" height="224">
       </span>
     </h1>
 
@@ -667,7 +669,7 @@ if (/(^|\.)themurnans\.com$/.test(location.hostname)) {
 <script src="assets/js/safari-bar.js"></script>
 <script src="assets/js/home-motion.js?v=2"></script>
 <script src="assets/js/motion.js?v=2"></script>
-<script src="assets/js/newyear.js?v=22" onerror="var t=document.querySelector('.ny__title');if(t)t.removeAttribute('data-bite')"></script>
+<script src="assets/js/newyear.js?v=23" onerror="var t=document.querySelector('.ny__title');if(t)t.removeAttribute('data-bite')"></script>
 <script src="assets/js/site.js?v=86"></script>
 <i id="built" hidden></i>
 </body>

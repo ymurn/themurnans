@@ -7,8 +7,8 @@
 
    It opens the way the film opens: cream paper, and the 2026 Christmas card
    baked on it a cookie at a time, with the headline baked to match. It says
-   "Hello 2026!" until somebody eats the 6 in three bites and a 7 lands in its
-   place. Then the card's frame runs the film's twelve photos, a month each and
+   "Hello 2026." until somebody eats the full stop and the 6, and "7!" lands in
+   their place. Then the card's frame runs the film's twelve photos, a month each and
    each with its own move out of the film, and comes back to the cookies. Behind
    it all it snows sugar, and snowflake cookies. Any letter hops when it is pressed, and the 7
    gets the 6 eaten all over again.
@@ -40,9 +40,12 @@
 .ny__line > * { position: absolute; left: var(--x); top: var(--y); width: var(--w); max-width: none; height: auto; }
 .ny__ltr { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .ny__six { height: var(--h) !important; overflow: hidden; visibility: hidden; pointer-events: none; }
+.ny__stop { visibility: hidden; pointer-events: none; }
 .ny__six img { display: block; width: 400%; max-width: none; height: 100%; }
 .ny__crumbs { height: var(--h) !important; opacity: 0; pointer-events: none; }
 .ny__crumbs::before { content: ""; position: absolute; left: 50%; top: 50%; width: 1.5em; height: 1.5em; margin: -.75em; background: url("../art/newyear/crumbs.webp") 50% / contain no-repeat; }
+
+.ny__crumbs--stop::before { width: .9em; height: .9em; margin: -.45em; }
 
 /* only if the pictures fail */
 .ny__title--type { max-width: 7em; font-family: var(--display); font-weight: 400; line-height: 1.1; text-align: center; }
@@ -160,16 +163,16 @@ html.is-at-cinema { overflow: hidden; }
     .ny__cookie { --at: calc(1s + var(--i) * .15s); }
     .ny__cookie img { animation: ny-land .62s var(--at) both; }
     .ny__cookie::before { animation: ny-puff .8s calc(var(--at) + .26s) var(--ease) both; }
-    /* The 6, then the 7. Which one is there, and how much of the 6, is only ever
-       switched by newyear.js (data-bite), never faded: an iPhone lets
-       go of an opacity that two animations share, and the 6 vanished uneaten. */
-    .ny__six { animation: ny-land .6s calc(.15s + var(--n) * .055s) backwards; }
-    .ny__title .ny__seven { animation: none; }
-    [data-bite] .ny__six { visibility: visible; }
-    [data-bite] .ny__seven { visibility: hidden; }
-    [data-bite="1"] .ny__six img { transform: translateX(-25%); }
-    [data-bite="2"] .ny__six img { transform: translateX(-50%); }
-    [data-bite="3"] .ny__six img { transform: translateX(-75%); }
+    /* "6." and then "7!". Which is there, and how much of the 6, is only ever
+       switched by newyear.js (data-bite), never faded: an iPhone lets go of an
+       opacity that two animations share, and the 6 vanished uneaten. */
+    .ny__six, .ny__stop { animation: ny-land .6s calc(.15s + var(--n) * .055s) backwards; }
+    .ny__title :is(.ny__seven, .ny__bang) { animation: none; }
+    [data-bite] .ny__six, [data-bite="0"] .ny__stop { visibility: visible; }
+    [data-bite] :is(.ny__seven, .ny__bang) { visibility: hidden; }
+    [data-bite="2"] .ny__six img { transform: translateX(-25%); }
+    [data-bite="3"] .ny__six img { transform: translateX(-50%); }
+    [data-bite="4"] .ny__six img { transform: translateX(-75%); }
   }
 }
 @media (prefers-reduced-motion: no-preference) {

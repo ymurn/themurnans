@@ -43,7 +43,7 @@ film and a button to `2026.html`, in place of The Bear & the Tiger. The usual he
 in `index.html`, unchanged, and comes back by itself on that day.
 
 It opens the way the film does: the 2026 Christmas card, a cookie at a time. The headline is baked
-to match, a picture per letter, and says "Hello 2026!" until the 6 is eaten and a 7 lands. Then the
+to match, a picture per letter, and says "Hello 2026." until the 6 and the full stop are eaten and "7!" lands. Then the
 card's frame runs the twelve photos the film ends on, in about 17 seconds, and returns to the cookies.
 Each month comes in with its own move from the film (`moves` in `newyear.js`, January first): David,
 Yinja and the bison cross as cookies, April opens from eyes in the dark, June has the iced 30, August
