@@ -5296,8 +5296,10 @@ body[data-page="home"] { overflow-x: hidden; overflow-x: clip; }
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     overscroll-behavior-x: contain;
-    margin-inline: -.5rem calc(-1 * var(--gutter));
-    padding: .5rem var(--gutter) 1rem .5rem;
+    /* 1rem, the margin this section has here: --gutter is wider, and made the
+       whole page scroll sideways */
+    margin-inline: -.5rem -1rem;
+    padding: .5rem 1rem 1rem .5rem;
     scroll-padding-inline-start: .5rem;
     scrollbar-width: none;
   }

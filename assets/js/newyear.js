@@ -96,7 +96,7 @@
     const DEPTH = [[.66, [.9, 1.7], [16, 24], .8], [.29, [2, 3.2], [30, 42], .95], [.05, [6, 11], [56, 74], .5]];
 
     // the cookies keep to lanes that miss the words
-    const LANES = { wide: [.035, .2, .375, .47, .972], tall: [.05, .7, .96] };
+    const LANES = { wide: [.035, .2, .375, .47, .972], tall: [.05, .7, .96], short: [.02, .5, .98] };
 
     let W = 0, H = 0, flakes = [], last = 0, raf = 0, wind = 0, px = null;
     const size = () => {
@@ -107,7 +107,7 @@
       x.imageSmoothingQuality = 'high';
       W = w; H = h;
       if (fresh) {
-        const sugar = Math.min(260, Math.round(w * h / 3600)), lanes = w / h > 1.25 ? LANES.wide : LANES.tall;
+        const sugar = Math.min(260, Math.round(w * h / 3600)), lanes = w / h <= 1.25 ? LANES.tall : h < 520 ? LANES.short : LANES.wide;
         flakes = [];
         DEPTH.forEach(([share, r, v, a], k) => { for (let i = 0; i < sugar * share; i++) flakes.push({ k, x: R(0, w), y: R(-.05, 1) * h, r: R(...r), v: R(...v), a, sway: R(4, 14) * (k + 1) * .6, t: R(0, 7), w: R(.4, .9), push: 0 }); });
         lanes.forEach((at, i) => flakes.push({ k: 3, art: i % 3, x: at * w, y: ((i * .618 + .2) % 1) * h, r: w < 640 ? 15 + i % 2 * 4 : 22 + i * 7 % 3 * 5, v: 22 + i * 7 % 3 * 4, a: 1, sway: w < 640 ? 6 : 14, t: R(0, 7), w: R(.45, .7), push: 0, turn: R(0, 1) }));

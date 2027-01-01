@@ -104,11 +104,11 @@
 
 /* ── The two ways on ──────────────────────────────────────────────────── */
 
-/* always the same size as each other: two equal columns, or one over the other */
-.ny__foot { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .75rem; width: 100%; max-width: 30rem; margin-top: .75rem; }
+/* always side by side, and the same size as each other */
+.ny__foot { container: ny-foot / inline-size; display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; width: 100%; max-width: 30rem; margin-top: .75rem; }
 .ny__foot .btn { justify-content: center; gap: .625rem; height: 3.25rem; padding: 0 1rem; white-space: nowrap; }
-@media (max-width: 639px) {
-  .ny__foot { grid-template-columns: 1fr 1fr; width: calc(100% - 2 * var(--gutter)); max-width: 26rem; }
+@media (max-width: 639px) { .ny__foot { width: calc(100% - 2 * var(--gutter)); max-width: 26rem; } }
+@container ny-foot (max-width: 28rem) {
   .ny__foot .btn { min-width: 0; height: 3rem; padding: 0 .5rem; font-size: .6875rem; letter-spacing: .08em; }
   .ny__foot .btn__arrow { display: none; }
 }
@@ -124,7 +124,7 @@
 /* Side by side: the words on the left, the card as big as it will go on the
    right, in the card's own shape and with the cookies where they are on it. */
 @media (min-width: 640px) and (min-aspect-ratio: 5/4) {
-  .ny { --shape: 1.38; --gap: clamp(1.5rem, 3.5vw, 4rem); --film-w: min(48vw, (100svh - 9rem) * var(--shape)); --type: min((100vw - 2 * var(--gutter) - var(--film-w) - var(--gap)) / var(--long), 8rem); padding-top: 4.5rem; }
+  .ny { --shape: 1.38; --gap: clamp(1.5rem, 3.5vw, 4rem); --words: 20.5rem; --film-w: min(48vw, (100svh - var(--round)) * var(--shape), 100vw - 2 * var(--gutter) - var(--gap) - var(--words)); --round: 9rem; --type: min((100vw - 2 * var(--gutter) - var(--film-w) - var(--gap)) / var(--long), 8rem); padding-top: 4.5rem; }
   .ny__inner { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--gap); padding-inline: var(--gutter); }
   .ny__title { grid-area: 1 / 1; align-self: end; justify-self: start; }
   .ny__line { margin-inline: 0; }
@@ -133,6 +133,19 @@
   .ny__cookie { left: var(--x); top: var(--y); width: var(--w); }
 }
 @media (min-width: 1001px) and (min-aspect-ratio: 5/4) { .ny__cap { font-size: 1.625rem; margin-top: 1.25rem; } }
+
+/* A phone on its side is as short as 290px with Safari's bars showing. The card
+   gets the height: the line under it goes, and pause moves onto its corner. */
+@media (min-width: 640px) and (max-height: 520px) and (orientation: landscape) {
+  .ny { --round: 5.5rem; padding-top: 4rem; padding-bottom: 1.5rem; }
+  .ny__card { position: relative; }
+  .ny__foot { margin-top: 1rem; }
+  .ny__cap { position: absolute; top: 0; right: 0; z-index: 3; margin: 0; height: auto; }
+  .ny__cap > span { display: none; }
+  .ny__pause { margin: 0; color: #14100d; }
+  .ny__pause::before { content: ""; position: absolute; inset: .5rem; border: 1px solid #14100d; border-radius: 50%; background: #FBF5E6; }
+  .ny__pause > * { position: relative; }
+}
 
 /* ── The film, over the page ──────────────────────────────────────────── */
 
