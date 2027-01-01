@@ -183,7 +183,8 @@ html.is-at-cinema { overflow: hidden; }
   100% { translate: 0 0; scale: 1; }
 }
 @keyframes ny-puff { 0% { opacity: 0; scale: .55; } 18% { opacity: .95; } 100% { opacity: 0; scale: 1.14; } }
-@keyframes ny-there { 0%, 99% { opacity: 1; } 100% { opacity: 0; } }
+/* gone a beat before the end: Safari never applies a step that lands on 100% */
+@keyframes ny-there { 0%, 95% { opacity: 1; visibility: visible; } 96%, 100% { opacity: 0; visibility: hidden; } }
 @keyframes ny-bites { 0% { transform: translateX(-25%); } 33.3% { transform: translateX(-50%); } 66.6%, 100% { transform: translateX(-75%); } }
 @keyframes ny-jolt { 0% { translate: 0 0; rotate: 0deg; } 20% { translate: -.05em .02em; rotate: -7deg; } 55% { translate: .015em 0; rotate: 2deg; } }
 @keyframes ny-crumbs { 0% { opacity: 0; scale: .4; } 15% { opacity: 1; } 100% { opacity: 0; scale: 1.15; translate: .1em .25em; } }
