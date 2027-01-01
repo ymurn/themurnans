@@ -370,7 +370,7 @@
     // ends, and would paint in strips as the cloth went up. The loading line
     // keeps going while they finish, up to ART_WAIT_MS.
     const until = ms => new Promise(r => setTimeout(r, Math.max(0, ms - performance.now())));
-    const art = Promise.all($$('.fig__out, .fig__fill').map(img => img.decode().catch(() => {})));
+    const art = Promise.all($$('.fig__out, .fig__fill, .ny img').map(img => img.decode().catch(() => {})));
     const ready = new Promise(r => {
       if (curtain.dataset.readyAt) r(+curtain.dataset.readyAt);
       else curtain.addEventListener('curtain:ready', () => r(+curtain.dataset.readyAt), { once: true });

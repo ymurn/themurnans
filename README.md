@@ -36,6 +36,31 @@ once the home page has made you curious, not the first thing you are asked to re
 | `404.html` | Not linked | **Wrong turn**: what GitHub Pages shows for any address with nothing at it. A road sign that drops onto its post with the two of them under it, the address that went nowhere, the four ways back in, and one trip from `memories.js` with a die to deal another. It sets `<base href="/">`, because it is served at the broken address itself, so every link in it is written from the root. Styled by `assets/css/lost.css`, run by `assets/js/lost.js` |
 | `home-archive.html` | Not linked | The home page as it was: six bands, the four doors, the memory machine, the years since the wedding. Kept whole as the place to pull a device from when building a new page. **Do not edit it.** |
 
+### The New Year's hero (temporary)
+
+Until **February 1, 2027** the home page opens on "Goodbye 2026. Hello 2027!", the year's
+film and a button to `2026.html`, in place of The Bear & the Tiger. The usual hero is still
+in `index.html`, unchanged, and comes back by itself on that day.
+
+It opens the way the film does: the 2026 Christmas card, a cookie at a time. The headline is baked
+to match, a picture per letter, and says "Hello 2026!" until the 6 is eaten and a 7 lands. Then the
+card's frame runs the twelve photos the film ends on, in about 17 seconds, and returns to the cookies.
+Each month comes in with its own move from the film (`moves` in `newyear.js`, January first): David,
+Yinja and the bison cross as cookies, April opens from eyes in the dark, June has the iced 30, August
+clears out of mist, October blows in on leaves. Behind it all it snows, on a winter sky that fades into
+the site's paper. The pause button stops the photos and the snow.
+
+The film opens in a full-screen pop-up over the page; the X, Escape or a press outside closes it.
+Phones and upright tablets get a square card, with its own places for the cookies and `-sq.jpg` cuts
+of the photos. Changing the headline's words means baking new letters.
+
+- **See either one now:** `index.html?hero=newyear` or `index.html?hero=classic`.
+- **Change the day:** the `ends` date in the script under `<template id="newyear">` in
+  `index.html`.
+- **Take it out for good:** in `index.html`, delete everything between the two "The New
+  Year's hero" comments, the `newyear.css` link and the `newyear.js` script. Then delete
+  `assets/css/newyear.css`, `assets/js/newyear.js` and `assets/art/newyear/`.
+
 ### The home page
 
 It used to be six bands long and most people left before the bottom, so it is now three
