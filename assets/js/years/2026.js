@@ -1,7 +1,7 @@
 /* 2026, month by month, in David's words: whole sentences from his posts,
-   cut down but never reworded. The one exception: a trip marked "draft": true
-   is short placeholder copy, not his, written from the photographs to hold the
-   place until his post is in. Swap in his words and take "draft" out.
+   cut down but never reworded. Three trips are the exception, as there were no
+   posts of his to hand: September 18 to 21, October 17 to 18 and October 31
+   were written from the photographs, and Yinja chose to keep them.
 
    A month's "label" replaces the "One trip" count beside its name, for a
    month whose entry is not a trip. A trip's "highlight" is the page that tells
@@ -24,8 +24,6 @@ window.MW_YEAR = {
   { "k": "National parks", "v": "10", "s": "From the Everglades in January to the Badlands in September." },
   { "k": "Evergrain stops", "v": "3", "s": "The brewery on the drive home, in January, March and May." }
  ],
-
- "note": "The words for Wind Cave, the Badlands and October are placeholders until David's posts are in.",
 
  "months": [
   {
@@ -293,7 +291,6 @@ window.MW_YEAR = {
     {
      "dates": "September 18 to 21",
      "place": "Wind Cave & the Badlands, SD, Scotts Bluff, NE & Fort Laramie, WY",
-     "draft": true,
      "text": [
       "From Black Elk Peak we went underground again at Wind Cave, then spent a full day in the Badlands. The next day took us to Agate Fossil Beds and Scotts Bluff in Nebraska and Fort Laramie in Wyoming, with a rainbow on the drive north. We finished where we started, back among the buffalo at Theodore Roosevelt."
      ]
@@ -315,7 +312,6 @@ window.MW_YEAR = {
     {
      "dates": "October 17 to 18",
      "place": "Shenandoah National Park, VA",
-     "draft": true,
      "text": [
       "We went back to Shenandoah for the fall color! We drove Skyline Drive with the leaves turning, hiked to the top of Hawksbill, the highest peak in the park, and stopped at Dark Hollow Falls."
      ]
@@ -323,7 +319,6 @@ window.MW_YEAR = {
     {
      "dates": "October 31",
      "place": "The Finger Lakes, NY",
-     "draft": true,
      "text": [
       "We spent Halloween in the Finger Lakes, with the hills all red and orange. We took in the view at Treman State Park and ended the day beside Cayuga Lake at Taughannock."
      ]

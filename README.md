@@ -334,9 +334,8 @@ without a link. Leave it out of the footers, and put
 `<meta name="robots" content="noindex">` in its head so search engines skip it. Undo all three
 to put the year on show, and run `build-memories.mjs` again.
 
-2026 went on show on December 31, 2026. In `assets/js/years/2026.js`, a trip marked
-`"draft": true` still has short placeholder copy instead of David's words. Swap his in, take
-the mark out, and take out the `"note"` once none are left.
+2026 went on show on December 31, 2026. Three of its trips are not in David's words; the top of
+`assets/js/years/2026.js` says which.
 
 The home page's **Since 2022** section is built from the same `index.js`, so the new
 year's card turns up there by itself, with the "Latest" sticker moved onto it.
