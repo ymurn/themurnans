@@ -32,14 +32,25 @@
   });
 
   /* ── The film ────────────────────────────────────────────────────────── */
-  /* It opens over the page, as big as the screen allows, and the card behind
-     keeps its place. Opened off the disk, where YouTube will not embed, the
+  /* It opens over the page, in the same sky and the same frame as the card, with
+     David and Yinja looking over the top of it, and the year to read after. Opened off the disk, where YouTube will not embed, the
      press goes through to site.js, which opens the film in a new tab. */
   const cinema = document.createElement('dialog');
   cinema.className = 'ny-cinema';
   cinema.setAttribute('aria-label', film.dataset.title);
-  cinema.innerHTML = '<div class="ny-cinema__screen"></div><button class="ny-cinema__x" type="button" autofocus aria-label="Close the film"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 2l12 12M14 2 2 14"/></svg></button>';
-  document.body.append(cinema);
+  cinema.innerHTML = `
+    <div class="ny-cinema__show">
+      <img class="ny-cinema__who" src="assets/art/newyear/c-david.webp" alt="" width="516" height="678">
+      <img class="ny-cinema__who ny-cinema__who--y" src="assets/art/newyear/c-yinja.webp" alt="" width="524" height="695">
+      <div class="ny-cinema__screen"></div>
+      <div class="ny-cinema__foot"><p class="ny-cinema__name"></p></div>
+    </div>
+    <button class="ny-cinema__x" type="button" autofocus aria-label="Close the film">Close<svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><path d="M2 2l12 12M14 2 2 14"/></svg></button>`;
+  $('.ny-cinema__name', cinema).textContent = film.dataset.title;
+  const onward = $('.ny__foot .btn--ghost').cloneNode(true);
+  onward.classList.remove('btn--ghost');
+  $('.ny-cinema__foot', cinema).append(onward);
+  ny.append(cinema);                         // in the section, for its buttons and its sky
   let watching = () => {};                   // the reel and the snow wait while it is open
   const watch = () => {
     const frame = document.createElement('iframe');
@@ -48,7 +59,12 @@
     frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
     frame.referrerPolicy = 'strict-origin-when-cross-origin';
     frame.allowFullscreen = true;
-    $('.ny-cinema__screen', cinema).replaceChildren(frame);
+    // the board stays up until the player has something to show, not its black
+    const screen = $('.ny-cinema__screen', cinema), ready = () => { if (frame.isConnected) screen.classList.add('is-in'); };
+    screen.classList.remove('is-in');
+    frame.addEventListener('load', () => setTimeout(ready, 600));
+    setTimeout(ready, 3500);
+    screen.replaceChildren(frame);
     cinema.showModal();
     document.documentElement.classList.add('is-at-cinema');
     watching(true);
@@ -58,8 +74,8 @@
     document.documentElement.classList.remove('is-at-cinema');
     watching(false);
   });
-  // the X, or anywhere that is not the film
-  cinema.addEventListener('click', () => cinema.close());
+  // the X, or anywhere that is not the film or the way on to the year
+  cinema.addEventListener('click', e => { if (!e.target.closest('a')) cinema.close(); });
   film.addEventListener('click', e => {
     if (location.protocol === 'file:' || !e.target.closest('.tube__poster')) return;
     e.stopPropagation();

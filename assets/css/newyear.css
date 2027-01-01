@@ -150,17 +150,48 @@
 /* ── The film, over the page ──────────────────────────────────────────── */
 
 html.is-at-cinema { overflow: hidden; }
-.ny-cinema { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(9, 20, 24, .94); overflow: hidden; }
+.ny-cinema {
+  --room: 18.5rem;                              /* the height that is not the film */
+  --show: min(100vw - 2 * var(--gutter), (100dvh - var(--room)) * 16 / 9, 68rem);
+  --who: clamp(6rem, var(--show) * .15, 8.5rem);
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; color: var(--ink);
+  background: linear-gradient(#B4D3DF, #CFE0E2 34%, #E6E9DF 64%, var(--paper) 92%);
+}
+[data-theme="dusk"] .ny-cinema { background: linear-gradient(#123542, var(--paper) 78%); }
 .ny-cinema::backdrop { background: transparent; }
 .ny-cinema[open] { display: grid; place-items: center; }
-/* the biggest 16:9 that leaves the close button its own corner */
-.ny-cinema__screen { position: relative; width: min(100vw, (100dvh - 8rem) * 16 / 9); aspect-ratio: 16 / 9; background: #000; }
+.ny-cinema__show { position: relative; isolation: isolate; width: var(--show); padding-top: calc(var(--who) * 1.04); }
+/* the card's own frame, held straight for a film */
+.ny-cinema__screen { position: relative; aspect-ratio: 16 / 9; border: var(--keyline); border-radius: var(--r-md); overflow: hidden; background: #14100d; box-shadow: 10px 10px 0 var(--coral); }
+.ny-cinema__screen::after { content: ""; position: absolute; inset: 0; background: url("../art/newyear/board.jpg") 50% / cover; pointer-events: none; transition: opacity .35s; }
+.ny-cinema__screen.is-in::after { opacity: 0; }
 .ny-cinema__screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.ny-cinema__x { position: absolute; top: max(.5rem, env(safe-area-inset-top)); right: max(.75rem, env(safe-area-inset-right)); display: grid; place-items: center; width: 3rem; height: 3rem; border: 2px solid #14100d; border-radius: 50%; background: #F0CE84; color: #14100d; cursor: pointer; }
-.ny-cinema__x:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-@media (hover: hover) { .ny-cinema__x:hover { background: #F7DFA6; } }
-/* a phone on its side: every pixel of height goes to the film, and the X sits beside it */
-@media (max-height: 500px) and (orientation: landscape) { .ny-cinema__screen { width: min(100vw - 8rem, 100dvh * 16 / 9); } }
+/* the two of them, looking over the top */
+.ny-cinema__who { position: absolute; z-index: -1; top: 0; left: calc(50% - var(--who) * 1.02); width: var(--who); height: auto; rotate: -7deg; }
+.ny-cinema__who--y { left: calc(50% + var(--who) * .02); rotate: 6deg; }
+.ny-cinema__foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.75rem; }
+.ny-cinema__name { margin: 0; font-family: var(--hand); font-weight: 600; font-size: 1.75rem; line-height: 1.1; color: var(--ink-2); }
+.ny-cinema__foot .btn { flex: none; justify-content: center; gap: .625rem; height: 3.25rem; padding: 0 1.5rem; white-space: nowrap; }
+.ny-cinema__x { position: absolute; top: 1rem; right: var(--gutter); display: flex; align-items: center; gap: .5rem; height: 2.75rem; padding: 0 1rem; border: var(--keyline); border-radius: 99px; background: #FBF5E6; color: #14100d; font: 600 .6875rem/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+.ny-cinema__x:focus-visible { outline: 3px solid #14100d; outline-offset: 3px; }
+[data-theme="dusk"] .ny-cinema__x:focus-visible { outline-color: #FBF5E6; }
+@media (hover: hover) { .ny-cinema__x:hover { background: #F0CE84; } }
+@media (max-width: 639px) {
+  .ny-cinema { --who: 8rem; }
+  .ny-cinema__foot { flex-direction: column; gap: 1.25rem; margin-top: 2rem; text-align: center; }
+  .ny-cinema__name { font-size: 1.625rem; }
+  .ny-cinema__screen { box-shadow: 6px 6px 0 var(--coral); }
+}
+/* a phone on its side: the height goes to the film, and they look round the ends */
+@media (max-height: 520px) and (orientation: landscape) {
+  .ny-cinema { --room: 2.5rem; --show: min(100vw - 17rem, (100dvh - var(--room)) * 16 / 9); --who: 6.5rem; }
+  .ny-cinema__show { padding-top: 0; }
+  .ny-cinema__foot { display: none; }
+  .ny-cinema__screen { box-shadow: 6px 6px 0 var(--coral); }
+  .ny-cinema__who { top: auto; bottom: 8%; left: calc(var(--who) * -.8); rotate: -10deg; }
+  .ny-cinema__who--y { left: auto; right: calc(var(--who) * -.84); rotate: 10deg; }
+  .ny-cinema__x { right: 1rem; }
+}
 
 /* ── Motion ───────────────────────────────────────────────────────────── */
 
@@ -190,10 +221,18 @@ html.is-at-cinema { overflow: hidden; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .ny-cinema[open] { animation: ny-fade .3s both; }
-  .ny-cinema[open] .ny-cinema__screen { animation: ny-curtain .5s var(--ease) both; }
+  .ny-cinema[open] :is(.ny-cinema__screen, .ny-cinema__foot) { animation: ny-curtain .6s var(--ease) both; }
+  /* once the film is up, they pop up behind it */
+  .ny-cinema[open] .ny-cinema__who { --from: 0 75%; animation: ny-peek .7s .45s both; }
+  .ny-cinema[open] .ny-cinema__who--y { animation-delay: .6s; }
+  @media (max-height: 520px) and (orientation: landscape) {
+    .ny-cinema[open] .ny-cinema__who { --from: 70% 0; }
+    .ny-cinema[open] .ny-cinema__who--y { --from: -70% 0; }
+  }
 }
-@keyframes ny-fade { from { opacity: 0; } }
-@keyframes ny-curtain { from { opacity: 0; scale: .9; translate: 0 2rem; } }
+@keyframes ny-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ny-curtain { from { opacity: 0; translate: 0 2rem; } to { opacity: 1; translate: 0 0; } }
+@keyframes ny-peek { 0% { translate: var(--from); animation-timing-function: cubic-bezier(.2, .7, .3, 1); } 60% { translate: 0 -5%; animation-timing-function: ease-in-out; } 100% { translate: 0 0; } }
 @keyframes ny-up { from { opacity: 0; translate: 0 1.5rem; } }
 @keyframes ny-land {
   0%   { opacity: 0; translate: 0 -26%; scale: 1.55; animation-timing-function: cubic-bezier(.55, 0, .9, .55); }
