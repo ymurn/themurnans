@@ -81,8 +81,8 @@ short ones under the hero:
    glyph, one meaning. Re-dealing the state you are already on is still there, it is just
    called tapping it again on the map.
 
-   A state's count (**Ohio · 14 memories**) is worth saying, since six cards out of
-   fourteen is a reason to go back for more. The total across the site is not, so
+   A state's count (**New York · 25 places**) is worth saying, since six cards out of
+   twenty-five is a reason to go back for more. The total across the site is not, so
    **Anywhere** carries no number: the cards under it already say what it means.
 
    Clicking away from the section puts it back to a draw from everywhere, the same as
@@ -488,12 +488,24 @@ a year:
 node tools/build-memories.mjs
 ```
 
+**One memory is one destination.** A year page can tell a trip as one piece, but on the
+map every stop is a card of its own. So a trip with more than one stop needs each of its
+photographs listed in `tools/photo-places.json` (the stop, the day, the month and the
+trip's `place`), and each stop named in `PLACE` in the script. If a trip's `place` changes,
+change it in that list too. When the year page's text leaves a stop out, the trip's `"map"`
+carries David's line for it.
+
+**One place is one card.** Going back to a place adds a visit to its card, not another
+card: Cincinnati is one of Ohio's seven, with every visit a button inside it. Visits group
+by the name the script gives the place, per state, so a new trip joins its old card when
+the two names match. Counts on the map are of places.
+
 It reads the same three sources the rest of the site reads, `assets/js/data.js`, each
 `assets/js/years/20XX.js`, and `assets/js/years/places.js`, and prints what it found:
 
 ```
-96 memories, 29 states
-NY:23  OH:11  WA:9  CA:7  PA:5  DC:5  MD:5  OR:5 ...
+244 memories, 188 places, 40 states
+NY:25  CA:19  WA:13  PA:9  VA:9  FL:8  TX:8  OH:7 ...
 ```
 
 **A memory is filed under a state only when one of its own photographs was taken

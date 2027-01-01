@@ -1,14 +1,14 @@
 /* 2026, month by month, in David's words: whole sentences from his posts,
    cut down but never reworded. Two trips are the exception, as there were no
    posts of his to hand: October 17 to 18 and October 31 were written from the
-   photographs, and Yinja chose to keep them. So were three lines in
-   September's "map": Wind Cave, Scotts Bluff and Fort Laramie.
+   photographs, and Yinja chose to keep them. So is the line in
+   September's "map" for Scotts Bluff and Fort Laramie.
 
    A month's "label" replaces the "One trip" count beside its name, for a
    month whose entry is not a trip. A trip's "highlight" is the page that tells
    it at length; the home page's map would send people there if this year were
    ever hidden again (see years/index.js). A trip's "map" is what the home
-   page's map says at each of its stops, for a road trip told here as one
+   page's map says at each of its stops, for a trip told here as one
    short piece: it never shows on this page.
 
    Photos: each slot is { "src": "...", "cap": "..." }. "src" is a picture in
@@ -33,25 +33,18 @@ window.MW_YEAR = {
    "month": 1,
    "trips": [
     {
-     "dates": "January 1",
-     "place": "Key West & the Florida Keys, FL",
+     "dates": "January 1 to 4",
+     "place": "Key West, the Everglades, Congaree & Humpback Rocks",
      "text": [
-      "We quickly learned on day 1 at Everglades that we could do everything in twoish days, and as we were there for three days decided to visit Key West! We traveled three hours along the Overseas Highway stopping at various scenic viewpoints along the way. After many scenic stops, we arrived in Key West where we walked all over! We saw the “southernmost point in the USA”, we enjoyed amazing Cuban food at El Siboney, and visited the Key West Gardens! We also saw countless roosters (I mean, we could have counted them but we chose not to)."
-     ]
-    },
-    {
-     "dates": "January 2",
-     "place": "The Everglades & Shark Valley, FL",
-     "text": [
-      "So, on Friday morning we stopped at Miccosukee Airboat Rides to complete an incredible airboat tour! Before the tour started Yinja got to hold a baby alligator, and after that we boarded the airboat. As we bought tickets early we were in the front row while the airboat drive zipped all around the Everglades. The airboat driver was very knowledgeable and excellent at finding all the great spots with a ton of alligators! Then, on our tram tour, we saw even more alligators and birds before stopping at the observation tower! We saw some nice views from the tower before continuing the tour and seeing an American crocodile!"
-     ]
-    },
-    {
-     "dates": "January 3 to 4",
-     "place": "Congaree, SC & Humpback Rocks, VA",
-     "text": [
-      "After spending the night in Jacksonville, we decided to visit Congaree! Unlike in November, January brought moody Congaree back! Under a light rain, we took in the sights and sounds along the various trails before continuing north to near Shenandoah. Just south of the park along the Blue Ridge Parkway, we did some hiking up to the Humpback Rocks and we were treated to some awesome views!"
-     ]
+      "We quickly learned on day 1 at Everglades that we could do everything in twoish days, and as we were there for three days decided to visit Key West! We saw the “southernmost point in the USA”, we enjoyed amazing Cuban food at El Siboney, and visited the Key West Gardens! So, on Friday morning we stopped at Miccosukee Airboat Rides to complete an incredible airboat tour! Before the tour started Yinja got to hold a baby alligator, and after that we boarded the airboat.",
+      "Unlike in November, January brought moody Congaree back! Under a light rain, we took in the sights and sounds along the various trails before continuing north to near Shenandoah. Just south of the park along the Blue Ridge Parkway, we did some hiking up to the Humpback Rocks and we were treated to some awesome views!"
+     ],
+     "map": {
+      "Key West": "We saw the “southernmost point in the USA”, we enjoyed amazing Cuban food at El Siboney, and visited the Key West Gardens! We also saw countless roosters (I mean, we could have counted them but we chose not to).",
+      "The Everglades": "So, on Friday morning we stopped at Miccosukee Airboat Rides to complete an incredible airboat tour! Before the tour started Yinja got to hold a baby alligator, and after that we boarded the airboat.",
+      "Congaree": "After spending the night in Jacksonville, we decided to visit Congaree! Unlike in November, January brought moody Congaree back!",
+      "Humpback Rocks": "Just south of the park along the Blue Ridge Parkway, we did some hiking up to the Humpback Rocks and we were treated to some awesome views!"
+     }
     },
     {
      "dates": "January 16 to 19",
@@ -160,23 +153,22 @@ window.MW_YEAR = {
    "month": 6,
    "trips": [
     {
-     "dates": "June 4 to 9",
-     "place": "Yosemite, Sequoia & Kings Canyon, CA",
+     "dates": "June 4 to 15",
+     "place": "Kings Canyon, Sequoia, Yosemite, Sonoma & Lake Tahoe, CA",
      "highlight": "highlights-yinjas-30th.html",
      "text": [
-      "For Yinja’s 30th birthday,  we flew to Fresno (by way of SLC to do a California Adventure! After a night in town, we drove to our first stop: Kings Canyon National Park! The next stop on our trip was Sequoia National Park! We immediately went to look at some sequoias on a less traveled path, and then headed up the mountain to Moro Rock where Yinja made it to the top (too treacherous at the top for David).",
-      "Yosemite has been Yinja’s number one bucket list National Park, and after Sequoia we made it to Wawona in Yosemite! Very early the next morning we parked in Curry Village and hiked the Mist Trail first to a relatively not busy Vernal Falls and other than the view experienced quite the mist before continuing to the top of Nevada Falls! On the return hike it was quite busier, but at Vernal Falls we were treated to a double rainbow!"
-     ]
-    },
-    {
-     "dates": "June 10 to 15",
-     "place": "Sonoma, Lake Tahoe & Napa, CA",
-     "highlight": "highlights-yinjas-30th.html",
-     "text": [
-      "What does one do first when arriving in Santa Rosa? Well, for us, it was to go to Russian River for dinner, and it was such a lovely dinner of pizza and beer. We then called it a night for the big day - Yinja’s 30th! Happy 30th to him! We got up early and drove to our reservation at Muir Woods! We did a rather beautiful and pensive hike through the Redwoods, then headed to the Russian River Valley to visit Russian River Vineyards for an awesome lunch consisting of Sonoman Wines and nice sandwiches.",
-      "The following day, we parked in Incline Village and hiked to Monkey Rock then down to Hidden Beach. Both locales had great views, and after the hike we drove to Olympic Valley to hike Shirley Canyon! It was a popular hike along a creek, and after most everyone turned around we continued farther up the mountain, eventually even hiking through snow to reach the Palisades Tram Summit!",
-      "California was such an awesome trip. Epic hikes, amazing views, great food, and awesome drinks. It was truly a lovely trip!"
-     ]
+      "For Yinja’s 30th birthday,  we flew to Fresno (by way of SLC to do a California Adventure! After a night in town, we drove to our first stop: Kings Canyon National Park! The next stop on our trip was Sequoia National Park! Yosemite has been Yinja’s number one bucket list National Park, and after Sequoia we made it to Wawona in Yosemite!",
+      "Happy 30th to him! We got up early and drove to our reservation at Muir Woods! We did a rather beautiful and pensive hike through the Redwoods, then headed to the Russian River Valley to visit Russian River Vineyards for an awesome lunch consisting of Sonoman Wines and nice sandwiches. The following day, we parked in Incline Village and hiked to Monkey Rock then down to Hidden Beach. California was such an awesome trip. Epic hikes, amazing views, great food, and awesome drinks."
+     ],
+     "map": {
+      "Kings Canyon": "After a night in town, we drove to our first stop: Kings Canyon National Park!",
+      "Sequoia": "The next stop on our trip was Sequoia National Park! We immediately went to look at some sequoias on a less traveled path, and then headed up the mountain to Moro Rock where Yinja made it to the top (too treacherous at the top for David).",
+      "Yosemite": "Yosemite has been Yinja’s number one bucket list National Park, and after Sequoia we made it to Wawona in Yosemite! Very early the next morning we parked in Curry Village and hiked the Mist Trail first to a relatively not busy Vernal Falls and other than the view experienced quite the mist before continuing to the top of Nevada Falls! On the return hike it was quite busier, but at Vernal Falls we were treated to a double rainbow!",
+      "Muir Woods": "We got up early and drove to our reservation at Muir Woods! We did a rather beautiful and pensive hike through the Redwoods, then headed to the Russian River Valley to visit Russian River Vineyards for an awesome lunch consisting of Sonoman Wines and nice sandwiches.",
+      "Russian River Valley": "What does one do first when arriving in Santa Rosa? Well, for us, it was to go to Russian River for dinner, and it was such a lovely dinner of pizza and beer.",
+      "Lake Tahoe": "The following day, we parked in Incline Village and hiked to Monkey Rock then down to Hidden Beach. Both locales had great views, and after the hike we drove to Olympic Valley to hike Shirley Canyon! It was a popular hike along a creek, and after most everyone turned around we continued farther up the mountain, eventually even hiking through snow to reach the Palisades Tram Summit!",
+      "Napa Valley": "California was such an awesome trip. Epic hikes, amazing views, great food, and awesome drinks. It was truly a lovely trip!"
+     }
     },
     {
      "dates": "June 19 to 21",
@@ -190,7 +182,7 @@ window.MW_YEAR = {
     { "src": "continued_trips/2026-06-yosemite/2026-06-yosemite-05.jpg", "cap": "The double rainbow at Vernal Falls, Yosemite" },
     { "src": "continued_trips/2026-06-kings-canyon/2026-06-kings-canyon-02.jpg", "cap": "Mist Falls in Kings Canyon" },
     { "src": "continued_trips/2026-06-sonoma/2026-06-sonoma-02.jpg", "cap": "Muir Woods on Yinja's 30th" },
-    { "src": "continued_trips/2026-06-lake-tahoe/2026-06-lake-tahoe-02.jpg", "cap": "At Lake Tahoe that evening" },
+    { "src": "continued_trips/2026-06-lake-tahoe/2026-06-lake-tahoe-02.jpg", "cap": "At Lake Tahoe" },
     { "src": "continued_trips/2026-06-baltimore/2026-06-baltimore-02.jpg", "cap": "Sherwood Gardens, Baltimore" },
     { "src": "continued_trips/2026-06-baltimore/2026-06-baltimore-09.jpg", "cap": "The Inner Harbor, Baltimore" }
    ],
@@ -220,11 +212,18 @@ window.MW_YEAR = {
    "month": 8,
    "trips": [
     {
-     "dates": "July 31 to August 3",
+     "dates": "July 31 to August 4",
      "place": "The Thousand Islands, the Finger Lakes & Niagara Falls, NY",
      "text": [
       "Yinja’s parents came to visit, and after some time seeing NYC we took them Upstate! The first stop upstate was the Thousand Islands and from Alexandria Bay we did a boat tour! It was a lovely ride up the St Lawrence to  Singer Castle where we were treated to a very interesting and informative tour! We took Yinja’s parents to see waterfalls! Taughannock, Buttermilk, Lucifer, Triphammer, and Itchaca! Surprise! We took Yinja’s parents on an unplanned (to them) trip to Niagara Falls! It was TRULY awesome!"
-     ]
+     ],
+     "map": {
+      "The Thousand Islands": "The first stop upstate was the Thousand Islands and from Alexandria Bay we did a boat tour! It was a lovely ride up the St Lawrence to  Singer Castle where we were treated to a very interesting and informative tour!",
+      "The Finger Lakes": "We took Yinja’s parents to see waterfalls! Taughannock, Buttermilk, Lucifer, Triphammer, and Itchaca!",
+      "Letchworth": "Letchworth’s High and Middle Falls, and all the falls in Rickett’s Glen State Park! Truly so many waterfalls!",
+      "Ricketts Glen": "Letchworth’s High and Middle Falls, and all the falls in Rickett’s Glen State Park! Truly so many waterfalls!",
+      "Niagara Falls": "Surprise! We took Yinja’s parents on an unplanned (to them) trip to Niagara Falls! They were blown away by all the sights at the Falls, but we took them on the Cave of the Winds Tour."
+     }
     },
     {
      "dates": "August 9 to 12",
@@ -253,8 +252,8 @@ window.MW_YEAR = {
      "dates": "September 12 to 21",
      "place": "The Dakotas, Wyoming & Nebraska",
      "text": [
-      "David has always said he wanted to visit the Badlands. So, four years after planning a potential trip to the Black Hills, we finally did it! We first were treated to Prairie Dog Metropolis before crossing over I-94 into a wonderland of colorful hills and amazing views. Devil’s Tower was a very cool place to visit. After Mount Rushmore, we visited the Crazy Horse Memorial.",
-      "The Badlands have quite a few trails and we honestly were able to essentially do them all, save for the Notch Trail which was closed. Our favorite trail was the Saddle Pass trail as it looked awesome and had a more challenging climb! After Badlands, we decided to stop at Wall Drug because why not, and then went to an awesome brewery outside Rapid City called Hairy Cow brewing!"
+      "As long as David and Yinja have been together, David has always spoken about a Badlands trip. Well, we finally made it! We first were treated to Prairie Dog Metropolis before crossing over I-94 into a wonderland of colorful hills and amazing views. We even got to see buffalo! Devil’s Tower was a very cool place to visit. After Mount Rushmore, we visited the Crazy Horse Memorial. Wind Cave is a magical place.",
+      "The Badlands have quite a few trails and we honestly were able to essentially do them all, save for the Notch Trail which was closed. Our favorite trail was the Saddle Pass trail as it looked awesome and had a more challenging climb!"
      ],
      "map": {
       "Theodore Roosevelt": "We first were treated to Prairie Dog Metropolis before crossing over I-94 into a wonderland of colorful hills and amazing views. We even got to see buffalo!",
@@ -264,7 +263,7 @@ window.MW_YEAR = {
       "The Needles": "From Prairie Dog taproom, we drove down the Iron Mountain Highway and David was infatuated with the loops along the road! After Iron Mountain, we traveled to the Needles Highway and that drive was quite impressive.",
       "Jewel Cave": "Jewels! Well, gypsum crystals really. Jewel Cave had a lot of them, and we saw a lot of interesting formations in the Cave!",
       "Black Elk Peak": "The next morning, we had a quick breakfast at the lodge and then began our hike into the Black Elk Wilderness. As we ascended, we saw many amazing sights and views, but the highlight was absolutely at the top of the trail which happens to be the summit of Black Elk Peak, the tallest mountain in South Dakota.",
-      "Wind Cave": "From Black Elk Peak we went underground again at Wind Cave.",
+      "Wind Cave": "Wind Cave is a magical place. According to Lakota tradition, it is where they emerged from the underworld and lived prior to the creation of the world.",
       "Badlands": "The Badlands have quite a few trails and we honestly were able to essentially do them all, save for the Notch Trail which was closed. Our favorite trail was the Saddle Pass trail as it looked awesome and had a more challenging climb! After Badlands, we decided to stop at Wall Drug because why not, and then went to an awesome brewery outside Rapid City called Hairy Cow brewing!",
       "Scotts Bluff": "The next day took us to Agate Fossil Beds and Scotts Bluff in Nebraska and Fort Laramie in Wyoming, with a rainbow on the drive north.",
       "Fort Laramie": "The next day took us to Agate Fossil Beds and Scotts Bluff in Nebraska and Fort Laramie in Wyoming, with a rainbow on the drive north."

@@ -465,7 +465,10 @@ MW.timeline.forEach((c, i) => {
   });
 });
 
-/* ── A road trip, a place at a time ───────────────────────────────────────
+/* ── A trip, a place at a time ────────────────────────────────────────────
+   Yinja's rule: every memory on the home page's map is one destination, even
+   when the year page tells the whole trip as one piece. So a new trip with
+   more than one stop needs its photographs listed in photo-places.json.
    A trip through several parks was one card under three states, so a pick of
    Arizona opened on Texas, and most of what it saw never showed at all. The
    trips listed in tools/photo-places.json come apart instead: one memory per
@@ -549,7 +552,7 @@ const PLACE = {
   'Fort Laramie': ['Fort Laramie, WY', 'WY', /fort laramie/i],
   'Atlanta': ['Atlanta, GA', 'GA', /day in atlanta/i],
   'The Blue Ridge': ['The Blue Ridge, VA', 'VA', /blue ridge/i],
-  'Cincinnati': ['Columbus & Cincinnati, OH', 'OH', /cincinnati/i],
+  '2026-12/Cincinnati': ['Columbus & Cincinnati, OH', 'OH', /cincinnati/i],
   'Pensacola Beach': ['Pensacola Beach & Destin, FL', 'FL', /gulf coast/i],
   'Little River Canyon': ['Little River Canyon, AL', 'AL', /little river/i],
   'Cathedral Caverns': ['Cathedral Caverns, AL', 'AL', /cathedral caverns/i],
@@ -557,6 +560,96 @@ const PLACE = {
   'Honey Island Swamp': ['Honey Island Swamp, LA', 'LA', /swamp/i],
   'New Orleans': ['New Orleans, LA', 'LA', /new orleans/i],
   'Lake Martin': ['Lake Martin & Avery Island, LA', 'LA', /swamp|avery/i],
+  // the shorter trips, a destination at a time
+  'Cincinnati': ['Cincinnati, OH', 'OH', /cincinnati/i],
+  'Columbus': ['Columbus, OH', 'OH', /columbus/i],
+  'Dayton': ['Dayton, OH', 'OH', /dayton/i],
+  'Stow': ['Stow, OH', 'OH', /stow/i],
+  'Hocking Hills': ['Hocking Hills, OH', 'OH', /hocking|cantwell/i],
+  'Covington': ['Covington, KY', 'KY', /wunderbar/i],
+  'Mammoth Cave': ['Mammoth Cave National Park, KY', 'KY', /mammoth|river styx/i],
+  'Holiday World': ['Holiday World, Santa Claus, IN', 'IN', /holiday world/i],
+  'Ferdinand': ['Ferdinand, IN', 'IN'],
+  'Chattanooga': ['Chattanooga, TN', 'TN', /chattanooga/i],
+  'Fall Creek Falls': ['Fall Creek Falls State Park, TN', 'TN'],
+  'Silver Spring': ['Silver Spring, MD', 'MD'],
+  'Washington, DC': ['Washington, DC', 'DC', /\bDC\b/],
+  'Alexandria': ['Alexandria, VA', 'VA', /aslin/i],
+  '2023-02/Shenandoah': ['Shenandoah National Park, VA', 'VA', /overall run/i],
+  'Luray Caverns': ['Luray Caverns, VA', 'VA', /luray/i],
+  'Richmond': ['Richmond, VA', 'VA'],
+  'Humpback Rocks': ['Humpback Rocks, VA', 'VA', /humpback/i],
+  'Blowing Rock': ['Blowing Rock, NC', 'NC', /blowing rock/i],
+  'Harpers Ferry': ['Harpers Ferry, WV', 'WV', /harpers ferry/i],
+  'Asheville': ['Asheville, NC', 'NC'],
+  'Rainbow Falls': ['Rainbow Falls, NC', 'NC', /north carolina/i],
+  'Canton': ['Canton, GA', 'GA', /georgia|cousins/i],
+  'North Georgia': ['The North Georgia Mountains', 'GA', /state parks|a third was/i],
+  'Cloudland Canyon': ['Cloudland Canyon State Park, GA', 'GA', /cloudland/i],
+  'Key West': ['Key West, FL', 'FL', /key west/i],
+  'Clearwater Beach': ['Clearwater Beach, FL', 'FL', /cabana/i],
+  'Lancaster': ['Lancaster, PA', 'PA', /lancaster/i],
+  'Harrisburg': ['Harrisburg, PA', 'PA', /harrisburg/i],
+  'Fallingwater': ['Fallingwater, PA', 'PA', /fallingwater|masterpiece/i],
+  'Pittsburgh': ['Pittsburgh, PA', 'PA', /our hotel in pittsburgh|gluhwein/i],
+  'Longwood Gardens': ['Longwood Gardens, PA', 'PA', /longwood/i],
+  'Ricketts Glen': ['Ricketts Glen State Park, PA', 'PA', /ricketts glen/i],
+  'Worlds End': ['Worlds End State Park, PA', 'PA', /worlds end/i],
+  'Hersheypark': ['Hersheypark, PA', 'PA', /hersheypark/i],
+  'Ithaca': ['Ithaca, NY', 'NY', /ithaca/i],
+  'The Finger Lakes': ['Ithaca & the Finger Lakes, NY', 'NY', /taughannock/i],
+  'Watkins Glen': ['Watkins Glen State Park, NY', 'NY', /watkins/i],
+  'Letchworth': ['Letchworth State Park, NY', 'NY', /letchworth/i],
+  'Niagara Falls': ['Niagara Falls, NY', 'NY', /niagara/i],
+  'The Thousand Islands': ['The Thousand Islands, NY', 'NY', /thousand islands/i],
+  'Saratoga Springs': ['Saratoga Springs, NY', 'NY', /saratoga/i],
+  'The Adirondacks': ['The Adirondacks, NY', 'NY', /fall colors/i],
+  'Troy & Cohoes': ['Troy & Cohoes, NY', 'NY'],
+  'Lake George': ['Lake George, NY', 'NY', /lake george/i],
+  'Ausable Chasm': ['Ausable Chasm, NY', 'NY', /ausable/i],
+  'Thacher Park': ['Thacher State Park, NY', 'NY', /thatcher/i],
+  'Newport': ['Newport, RI', 'RI', /newport/i],
+  'Mystic': ['Mystic, CT', 'CT', /mystic|sea lion/i],
+  'Cape Cod': ['Cape Cod, MA', 'MA'],
+  'Saint-Gaudens': ['Saint-Gaudens National Historical Park, NH', 'NH', /saint-gaudens/i],
+  '2025-07/Stowe': ['Near Stowe, VT', 'VT'],
+  'Mount Mansfield': ['Mount Mansfield, VT', 'VT', /mansfield|strenuous/i],
+  'Woodstock': ['Woodstock, VT', 'VT', /marsh billings/i],
+  'Mount Hunger': ['Mount Hunger, VT', 'VT', /we hiked mt hunger/i],
+  "Camel's Hump": ["Camel's Hump, VT", 'VT', /camels hump/i],
+  'Quebec City': ['Quebec City, QC', 'CA-QC', /quebec city/i],
+  'Montreal': ['Montreal, QC', 'CA-QC'],
+  'Coronado': ['Coronado, CA', 'CA', /coronado|walked the beach/i],
+  'Encinitas': ['Encinitas, CA', 'CA', /encinitas|meditation/i],
+  'Kings Canyon': ['Kings Canyon National Park, CA', 'CA', /kings canyon/i],
+  'Sequoia': ['Sequoia National Park, CA', 'CA', /sequoia/i],
+  'Yosemite': ['Yosemite National Park, CA', 'CA', /yosemite/i],
+  'Muir Woods': ['Muir Woods National Monument, CA', 'CA', /muir woods/i],
+  'Russian River Valley': ['Russian River Valley, CA', 'CA', /russian river/i],
+  'Lake Tahoe': ['Lake Tahoe, CA', 'CA', /tahoe|incline/i],
+  'Napa Valley': ['Napa Valley, CA', 'CA'],
+  // the honeymoon
+  'Sacramento': ['Sacramento, CA', 'CA', /landing in sacramento/i],
+  'Lassen Volcanic': ['Lassen Volcanic National Park, CA', 'CA', /lassen|bumpass/i],
+  'The Redwoods': ['Redwood National & State Parks, CA', 'CA', /redwood/i],
+  'Eureka': ['Eureka, CA', 'CA', /eureka/i],
+  'Crater Lake': ['Crater Lake National Park, OR', 'OR', /crater lake|chipmunks/i],
+  'Multnomah Falls': ['Multnomah Falls, OR', 'OR', /multnomah|few more falls/i],
+  'Hood River': ['Hood River, OR', 'OR', /hood river/i],
+  'Mount Hood': ['Mount Hood, OR', 'OR', /drive to mount hood/i],
+  'Mount St. Helens': ['Mount St. Helens, WA', 'WA', /saint helens is|blown away|coldwater/i],
+  'Mount Rainier': ['Mount Rainier National Park, WA', 'WA', /rainier/i],
+  'North Cascades': ['North Cascades National Park, WA', 'WA', /visitor center|north cascades/i],
+  'Hoquiam': ['Hoquiam, WA', 'WA', /hoquiam/i],
+  'The Olympic Beaches': ['The Olympic Beaches, WA', 'WA', /beaches/i],
+  'Lake Crescent': ['Lake Crescent, WA', 'WA'],
+  'Port Angeles': ['Port Angeles, WA', 'WA', /did we also mention our hotel/i],
+  'Hurricane Ridge': ['Hurricane Ridge, WA', 'WA', /klahhane|hurricane ridge/i],
+  'Hoh Rain Forest': ['Hoh Rain Forest, WA', 'WA', /\bhoh\b|ferns/i],
+  'Rialto Beach': ['Rialto Beach, WA', 'WA', /rialto/i],
+  'Strait of Juan de Fuca': ['Strait of Juan de Fuca, WA', 'WA', /juan de fuca/i],
+  'Bainbridge Island': ['Bainbridge Island, WA', 'WA', /bainbridge|explored the island/i],
+  'Seattle': ['Seattle, WA', 'WA', /fremont/i],
 };
 const sentences = text => [].concat(text).join(' ').split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(Boolean);
 // "March 8, 2024", "March 8 to 9, 2024", "December 31, 2024 to January 1, 2025"
@@ -569,13 +662,15 @@ function daysSpan(days) {
   if (a[1] !== b[1]) return `${on(a)} to ${on(b)}, ${a[0]}`;
   return `${on(a)} to ${b[2]}, ${a[0]}`;
 }
-function byPlace(t, m, year, picks, hidden) {
+function byPlace(t, m, year, picks, hidden, href) {
   const key = `${year}-${String(m.month).padStart(2, '0')}|${t.place}`;
   const mine = Object.entries(PHOTO_PLACE).filter(([, v]) => v[2] === key);
   if (!mine.length) return false;
+  // one name can mean something else on one trip: "2026-12/Cincinnati"
+  const full = name => PLACE[`${key.slice(0, 7)}/${name}`] || PLACE[name];
   const groups = new Map();
   mine.forEach(([web, [name, day]]) => {
-    if (!PLACE[name]) throw new Error(`no full name for ${name} in PLACE`);
+    if (!full(name)) throw new Error(`no full name for ${name} in PLACE`);
     if (!groups.has(name)) groups.set(name, { name, webs: [], days: [] });
     const g = groups.get(name);
     g.webs.push(`continued_trips/${web}`);
@@ -585,7 +680,7 @@ function byPlace(t, m, year, picks, hidden) {
   const own = new Map((m.photos || []).filter(p => p.src).map(p => [p.src, p]));
   const said = sentences(t.text);
   groups.forEach(g => {
-    const [place, st, words] = PLACE[g.name];
+    const [place, st, words] = full(g.name);
     const firstOwn = g.webs.filter(w => own.has(w));
     const rest = g.webs.filter(w => !own.has(w)).sort();
     const pics = [...firstOwn, ...rest].slice(0, 6).map(src => {
@@ -598,11 +693,12 @@ function byPlace(t, m, year, picks, hidden) {
     push({
       place,
       short: g.name,
-      date: daysSpan(g.days),
+      // no day on record for a photograph: the trip's own dates
+      date: g.days.every(Boolean) ? daysSpan(g.days) : dated(t.dates, year),
       year,
       text: about.length ? blurb(about.join(' ')) : blurb(t.text),
       tr: about.length ? undefined : t.place,
-      href: hidden ? (t.highlight || '') : `${year}.html#${MONTHS[m.month - 1].toLowerCase()}`,
+      href: href || (hidden ? (t.highlight || '') : `${year}.html#${MONTHS[m.month - 1].toLowerCase()}`),
       go: hidden && t.highlight ? 'Read the highlight' : '',
       pics,
     });
@@ -624,14 +720,18 @@ YEARS.forEach(({ year, hidden }) => {
   if (H) {
     (H.days || []).forEach(d => {
       const pics = (d.photos || []).filter(p => p.src);
+      // the same id year.js gives the day: two halves of one day are -1 and -2
+      const href = `${year}.html#day-${d.day}${d.part ? `-${String(d.part).replace(/\D/g, '')}` : ''}`;
+      // a day of several stops comes apart like any other trip
+      const month = MONTHS.findIndex(n => d.date.includes(n)) + 1;
+      if (byPlace({ place: d.where, text: d.text, dates: d.date }, { month, photos: d.photos }, year, pics, false, href)) return;
       push({
         place: d.where || d.title,
         short: d.title,
         date: `${d.date}, ${year}`,
         year,
         text: blurb(d.text),
-        // the same id year.js gives the day: two halves of one day are -1 and -2
-        href: `${year}.html#day-${d.day}${d.part ? `-${String(d.part).replace(/\D/g, '')}` : ''}`,
+        href,
         full: d.text,
         pics: pics.map(p => ({ src: p.src, cap: p.cap, pos: p.pos })),
       });
@@ -659,19 +759,42 @@ YEARS.forEach(({ year, hidden }) => {
 });
 
 /* ── Write it out ─────────────────────────────────────────────────────────
-   "by" is state code to the memories filed under it, newest first, so a click
-   on the map is a lookup and nothing more.                                  */
+   "by" is state code to the places in it, so a click on the map is a lookup
+   and nothing more. A place they went back to is one card, not one a visit:
+   "n" is its name and "v" the memories made there, newest first. "c" is how
+   many trips those were, when it is fewer: three days in Seattle on the
+   honeymoon are three memories of one visit.                                */
 
+const when = m => {
+  const [, mon, day] = m.date.match(/([A-Z][a-z]+) (\d+)/g)?.map(x => x.split(' '))
+    .filter(x => MONTHS.includes(x[0])).map(x => [0, MONTHS.indexOf(x[0]) + 1, +x[1]])[0] || [0, 0, 0];
+  return Number((m.date.match(/\d{4}/) || [m.year])[0]) * 10000 + mon * 100 + day;
+};
+// the same place under the names different chapters gave it
+const placeName = (m, s) => String((m.t && m.t[s]) || m.short)
+  .replace(/,? Day \d+$/, '').replace(/ \(yet again\)$/, '')
+  .replace(/^Shenandoah National Park$/, 'Shenandoah');
 const by = {};
-items.forEach((m, i) => m.st.forEach(s => (by[s] ||= []).push(i)));
+items.forEach((m, i) => m.st.forEach(s => {
+  const n = placeName(m, s);
+  const list = (by[s] ||= []);
+  const at = list.find(p => p.n === n);
+  if (at) at.v.push(i); else list.push({ n, v: [i] });
+}));
+Object.values(by).forEach(list => {
+  list.forEach(p => {
+    p.v.sort((a, b) => when(items[b]) - when(items[a]));
+    const trips = new Set(p.v.map(i => (/#day-/.test(items[i].href) ? 'honeymoon' : i))).size;
+    if (trips < p.v.length) p.c = trips;
+  });
+  list.sort((a, b) => when(items[b.v[0]]) - when(items[a.v[0]]));
+});
 
 /* A state with nothing filed under it, but a trip that names it: the panel
    says which trip and links to it, instead of calling it a drive through. */
 const bare = {};
 // a trip with no page to link to yet cannot be the answer, so it is left out
 unfiled.filter(u => !by[u.c] && u.m.href).forEach(u => (bare[u.c] ||= []).push({ n: u.n, y: u.m.year, h: u.m.href }));
-const key = i => `${items[i].year}${items[i].date}`;
-Object.values(by).forEach(list => list.sort((a, b) => (key(a) < key(b) ? 1 : -1)));
 
 const url = src => (src.includes('/') ? `assets/${src}` : `assets/photos/${src}`);
 const j = v => JSON.stringify(v);
@@ -690,7 +813,8 @@ const out = `/* Every trip on the site, filed under the state it happened in, so
    the home page can hand back photographs the moment someone clicks a state.
    Generated by tools/build-memories.mjs from data.js, years/20XX.js and
    years/places.js: run that again after adding a trip, do not edit this.
-   "by" is a state code to the memories under it, newest first. On a memory,
+   "by" is a state code to the places in it: "n" the place, "v" the memories
+   made there, newest first, "c" how many trips, if fewer. On a memory,
    "t" is what to call it when a given state is picked, and a photograph's
    "s" is the state it was taken in, so a trip that crossed a line shows the
    right half of itself under either one. "bare" is a state with nothing
@@ -708,7 +832,7 @@ ${body}
 
 fs.writeFileSync(path.join(ROOT, 'assets/js/memories.js'), out);
 
-console.log(`${items.length} memories, ${Object.keys(by).length} states`);
+console.log(`${items.length} memories, ${Object.values(by).flat().length} places, ${Object.keys(by).length} states`);
 console.log(Object.entries(by).sort((a, b) => b[1].length - a[1].length)
   .map(([s, l]) => `${s}:${l.length}`).join('  '));
 if (unfiled.length) {

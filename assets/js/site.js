@@ -2359,10 +2359,18 @@
       el.parentElement.hidden = !extra.length;
     });
 
-    const count = id => (M.by[id] || []).length;
+    /* Every place, each in its own state: { st, n, v } is the state, the
+       name, and the memories made there, newest first. A place they keep
+       going back to is one card with its visits inside, or Ohio is thirteen
+       cards that all say Cincinnati. */
+    const places = [];
+    const inId = {};
+    Object.keys(M.by).forEach(st => { inId[st] = M.by[st].map(p => places.push({ st, ...p }) - 1); });
+    const count = id => (inId[id] || []).length;
+    const tallied = n => `${n} ${n === 1 ? 'place' : 'places'}`;
     const label = id => {
       const n = count(id);
-      if (n) return `${nameOf(id)}, ${n} ${n === 1 ? 'memory' : 'memories'}`;
+      if (n) return `${nameOf(id)}, ${tallied(n)}`;
       return `${nameOf(id)}, ${FRESH[id] ? 'just been, photographs coming soon' : 'no photographs on the site yet'}`;
     };
     const pick = r => `data-id="${r.id}" tabindex="0" role="button" aria-label="${esc(label(r.id))}"`;
@@ -2390,7 +2398,8 @@
     const ring = $('.memmap__ring', svg);
     const glow = $('.memmap__glow', svg);
     let on = null;      // the state showing, or null for the draw from everywhere
-    let open = null;    // the memory opened inside the panel
+    let open = null;    // the place opened inside the panel
+    let visit = 0;      // and which of the visits to it is showing
 
     /* ── The map as a pop-up (phones) ──────────────────────────────────────
        A phone has no room for the map and the photographs at once, and a map
@@ -2559,13 +2568,13 @@
        deals six, or four on a desktop, and "Show 6 others" swaps in the
        next six, round to the first again after the last: never New York's
        twenty-three at once, and the section never changes height. */
-    let deck = null;    // the picked state's memories, in the order dealt
+    let deck = null;    // the picked state's places, in the order dealt
     let page = 0;       // which deal of them is showing
     const limit = () => (wide() ? MEM_DEAL_WIDE : MEM_DEAL);
     const inRow = () => matchMedia(UPRIGHT).matches || matchMedia(SIDEWAYS).matches;
     const cardsFor = id => {
-      if (!id) return shuffled(M.items.map((_, i) => i)).slice(0, limit());
-      if (!deck) deck = shuffled(M.by[id] || []);
+      if (!id) return shuffled(places.map((_, i) => i)).slice(0, limit());
+      if (!deck) deck = shuffled(inId[id] || []);
       return inRow() ? deck : deck.slice(page * limit(), (page + 1) * limit());
     };
 
@@ -2578,7 +2587,6 @@
        comes after the ones that could. Photographs from the other states
        stay out: they belong to those states' own memories. */
 
-    const titleOf = (m, id) => (id && m.t && m.t[id]) || m.short;
     const inState = (m, id) => (id ? m.pics.filter(p => p.s === id) : []);
     const unplaced = m => m.pics.filter(p => !p.s);
     const forState = (m, id) => {
@@ -2586,18 +2594,39 @@
       return here.length ? here : m.pics;
     };
 
-    const dealt = m => {
-      const mine = inState(m, on);
-      const pool = mine.length ? mine : (on && unplaced(m).length ? unplaced(m) : m.pics);
-      return { m, shot: pool[Math.floor(Math.random() * pool.length)] };
+    // A card shows a photograph from any of the visits, and opens on that one.
+    const dealt = p => {
+      const k = Math.floor(Math.random() * p.v.length);
+      const m = M.items[p.v[k]];
+      const mine = inState(m, p.st);
+      const pool = mine.length ? mine : (unplaced(m).length ? unplaced(m) : m.pics);
+      return { m, k, shot: pool[Math.floor(Math.random() * pool.length)] };
+    };
+    // the photographs one visit shows when it is open
+    const rollOf = (m, st) => forState(m, st).slice(0, 5);
+    const visits = p => p.c || p.v.length;
+
+    /* What to call each visit on its button: the year, or the month with it
+       when a year has two of them, or the day when a month has. */
+    const visitNames = p => {
+      const at = p.v.map(i => M.items[i]).map(m => {
+        const [, mon, day] = m.date.match(/([A-Z][a-z]{2})[a-z]* (\d+)(?!\d)/) || [];
+        return { y: (m.date.match(/\d{4}/) || [m.year])[0], mon, day };
+      });
+      const twice = f => new Set(at.map(f)).size < at.length;
+      const byMonth = a => `${a.mon} ${a.y}`;
+      const named = !twice(a => a.y) ? a => a.y
+        : !twice(byMonth) ? byMonth
+          : a => (at.filter(b => byMonth(b) === byMonth(a)).length > 1 ? `${a.mon} ${a.day}, ${a.y}` : byMonth(a));
+      return at.map(named);
     };
 
     const grid = (id, picks) => {
-      const n = id ? count(id) : M.items.length;
+      const n = id ? count(id) : places.length;
       // A state's count is worth saying: six cards out of fourteen is a reason
       // to go back for more. "96 memories on the site" is a statistic, and
       // the cards under it already say what it means.
-      const tally = n ? `${n} ${n === 1 ? 'memory' : 'memories'}`
+      const tally = n ? tallied(n)
         : FRESH[id] ? 'Just been' : 'Been there';
       const head = `
         <div class="mem__headrow">
@@ -2624,11 +2653,13 @@
       }
 
       const cards = picks.map((i, k) => {
-        const { m, shot } = dealt(M.items[i]);
-        const more = forState(m, id).length - 1;
-        const name = titleOf(m, id);
+        const p = places[i];
+        const { m, k: nth, shot } = dealt(p);
+        const more = p.v.reduce((t, v) => t + rollOf(M.items[v], p.st).length, 0) - 1;
+        const name = p.n;
+        const times = visits(p);
         return `
-          <button class="mem__card" type="button" data-open="${i}"
+          <button class="mem__card" type="button" data-open="${i}" data-nth="${nth}"
                   style="--tilt:${MEM_TILT[k % MEM_TILT.length]}deg;--off:var(${MEM_OFF[k % MEM_OFF.length]})">
             <span class="mem__shot">
               <img ${picAt(shot.u, '(max-width: 699px) 45vw, 300px')} alt="${esc(name)}, ${esc(m.date)}"${shot.p ? ` style="object-position:${esc(shot.p)}"` : ''} loading="lazy" decoding="async">
@@ -2636,7 +2667,7 @@
             </span>
             <span class="mem__label">
               <span class="mem__where">${esc(name)}</span>
-              <span class="mem__when">${esc(m.year)}</span>
+              <span class="mem__when">${times > 1 ? `${times} visits` : esc(m.year)}</span>
             </span>
           </button>`;
       }).join('');
@@ -2649,8 +2680,8 @@
         const last = (page + 1) * limit() >= deck.length;
         const next = last ? Math.min(limit(), deck.length) : Math.min(limit(), deck.length - to);
         more = `<div class="mem__morerow">
-          <span class="mem__range" aria-live="polite">${from}–${to} of ${deck.length}</span>
-          <button class="mem__more" type="button" data-more>${last ? `Back to the first ${next}` : `Show ${next} others`}<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="${last ? 'M13 8a5 5 0 1 1-1.5-3.6M13 2.5v2.9h-2.9' : 'M3 8h9.5M8.5 4l4 4-4 4'}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <span class="mem__range" aria-live="polite">${from === to ? from : `${from}–${to}`} of ${deck.length}</span>
+          <button class="mem__more" type="button" data-more>${last ? `Back to the first ${next}` : `Show ${next} ${next === 1 ? 'other' : 'others'}`}<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="${last ? 'M13 8a5 5 0 1 1-1.5-3.6M13 2.5v2.9h-2.9' : 'M3 8h9.5M8.5 4l4 4-4 4'}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>`;
       }
       return `${head}<div class="mem__grid" data-n="${picks.length}">${cards}</div>${more}`;
@@ -2673,11 +2704,14 @@
     // are ("Boston, MA"). Only the heading: the chapter itself is unchanged.
     const SPELT = new RegExp(`, (${A.regions.filter(r => !r.id.includes('-') && r.id !== 'DC').map(r => r.name).join('|')})$`);
     const coded = place => place.replace(SPELT, (_, n) => `, ${(A.regions.find(r => r.name === n) || {}).id || n}`);
-    const heading = m => {
-      if (!on || m.st.length < 2) return coded(m.place);
+    // A place with several visits has one heading for all of them, so it holds
+    // still while the visits change under it.
+    const heading = p => {
+      const lines = new Set(p.v.map(i => M.items[i]).map(m => (m.st.length < 2 ? coded(m.place) : '')));
+      if (lines.size === 1 && !lines.has('')) return [...lines][0];
       // the state's code, as the place lines have it ("Boston, MA")
-      const t = titleOf(m, on), code = on.replace(/^CA-/, '');
-      return new RegExp(`\\b${code}\\b`).test(t) || t.includes(nameOf(on)) ? t : `${t}, ${code}`;
+      const code = p.st.replace(/^CA-/, '');
+      return new RegExp(`\\b${code}\\b`).test(p.n) || p.n.includes(nameOf(p.st)) ? p.n : `${p.n}, ${code}`;
     };
 
     /* An open memory's two ways on: another memory leads, since that is what
@@ -2686,14 +2720,20 @@
        followed it and found themselves on a timeline they had not asked
        for. */
     const opened = i => {
-      const m = M.items[i];
-      const pics = roll = forState(m, on).slice(0, 5);
+      const p = places[i];
+      const m = M.items[p.v[visit]];
+      const pics = roll = rollOf(m, p.st);
+      const title = heading(p);
       const back = on ? nameOf(on) : 'the pile';
       return `
         <div class="mem__open is-new" style="--off:var(${MEM_OFF[i % MEM_OFF.length]});--n:${Math.max(1, pics.length)}">
-          <button class="mem__back" type="button" data-back>&larr; Back to ${esc(back)}</button>
+          <div class="mem__top">
+            <button class="mem__back" type="button" data-back>&larr; Back to ${esc(back)}</button>
+            ${p.v.length > 1 ? `<div class="mem__visits" role="group" aria-label="Our visits to ${esc(p.n)}">${visitNames(p).map((t, k) => `
+              <button class="mem__visit${k === visit ? ' is-on' : ''}" type="button" data-visit="${k}" aria-pressed="${k === visit}">${esc(t)}</button>`).join('')}</div>` : ''}
+          </div>
           <span class="mem__lead">
-            <img ${picAt(pics[0].u)} alt="${esc(m.place)}"${pics[0].p ? ` style="object-position:${esc(pics[0].p)}"` : ''} decoding="async">
+            <img ${picAt(pics[0].u)} alt="${esc(title)}"${pics[0].p ? ` style="object-position:${esc(pics[0].p)}"` : ''} decoding="async">
             <span class="mem__cap"${pics[0].c ? '' : ' hidden'}>${esc(pics[0].c || '')}</span>
           </span>
           ${pics.length > 1 ? `<div class="mem__shots" style="--n:${pics.length}">${pics.map((p, k) => `
@@ -2701,11 +2741,11 @@
               <img ${picAt(p.u, '(max-width: 699px) 20vw, 120px')} alt=""${p.p ? ` style="object-position:${esc(p.p)}"` : ''} loading="lazy" decoding="async">
             </button>`).join('')}</div>` : ''}
           <div class="mem__head">
-            <h3 class="mem__place">${esc(heading(m))}</h3>
+            <h3 class="mem__place">${esc(title)}</h3>
             <span class="mem__date">${esc(m.date)}</span>
           </div>
           ${m.tr ? `<span class="mem__from">From the trip: ${esc(m.tr)}</span>` : ''}
-          <p class="mem__text">${esc((on && m.x && m.x[on]) || m.text)}</p>
+          <p class="mem__text">${esc((m.x && m.x[p.st]) || m.text)}</p>
           <div class="mem__acts">
             <button class="mem__next" type="button" data-next><svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="1.7" y="1.7" width="16.6" height="16.6" rx="4" stroke="currentColor" stroke-width="1.7"/><circle cx="6.6" cy="6.6" r="1.6" fill="currentColor"/><circle cx="13.4" cy="13.4" r="1.6" fill="currentColor"/><circle cx="10" cy="10" r="1.6" fill="currentColor"/></svg>Pull another memory</button>
             ${m.href ? `<a class="mem__go" href="${esc(m.href)}">${esc(m.go || `Read more in ${m.year}`)} &rarr;</a>` : ''}
@@ -2716,6 +2756,33 @@
     const paint = () => {
       panel.innerHTML = open === null ? grid(on, cardsFor(on)) : opened(open);
       fitPics(panel);
+      // a place with more visits than fit across opens with its own in view
+      const strip = $('.mem__visits', panel);
+      if (strip) center(strip, $('.is-on', strip), 'auto');
+    };
+    const center = (strip, btn, behavior) => strip.scrollTo({
+      left: btn.offsetLeft - strip.offsetLeft - (strip.clientWidth - btn.offsetWidth) / 2, behavior
+    });
+
+    /* Another visit to the same place: only what belongs to the visit
+       changes, and nothing scrolls, so the buttons stay under the finger
+       that is going through them. */
+    const showVisit = k => {
+      const strip = $('.mem__visits', panel);
+      const from = strip.scrollLeft;
+      pin();
+      visit = k;
+      paint();
+      $('.mem__open', panel).classList.remove('is-new');
+      const now = $('.mem__visits', panel), btn = $('.is-on', now);
+      now.scrollLeft = from;
+      btn.focus({ preventScroll: true });
+      center(now, btn, calm ? 'auto' : 'smooth');
+      release(false);
+    };
+    const openAt = (i, k) => {
+      open = i;
+      visit = k === undefined ? Math.floor(Math.random() * places[i].v.length) : k;
     };
 
     /* "Pull another memory": the next one in the same state, in the order
@@ -2725,21 +2792,21 @@
     const pullAnother = () => {
       const pick = list => list[Math.floor(Math.random() * list.length)];
       if (!on) {
-        const all = M.items.map((_, i) => i).filter(i => i !== open);
-        repaint(() => { open = pick(all); });
+        const all = places.map((_, i) => i).filter(i => i !== open);
+        repaint(() => { openAt(pick(all)); });
         return;
       }
-      const here = deck || M.by[on] || [];
+      const here = deck || inId[on] || [];
       if (here.length > 1) {
         const k = here.indexOf(open);
-        repaint(() => { open = here[(k + 1) % here.length]; });
+        repaint(() => { openAt(here[(k + 1) % here.length]); });
         return;
       }
       const filed = Object.keys(M.by).filter(id => id !== on);
       if (!filed.length) return;
       pin();
       show(pick(filed));
-      open = pick(M.by[on]);
+      openAt(pick(inId[on]));
       paint();
       release(nudge());
     };
@@ -2765,11 +2832,11 @@
       void glow.getBoundingClientRect();
       glow.style.removeProperty('animation');
       if (bar) {
-        const n = id ? count(id) : M.items.length;
+        const n = id ? count(id) : places.length;
         $('[data-mem="where"]', bar).textContent = id ? nameOf(id) : 'Anywhere';
         $('[data-mem="count"]', bar).textContent = id
-          ? (n ? `${n} ${n === 1 ? 'memory' : 'memories'}` : FRESH[id] ? 'Just been' : 'Been there')
-          : `${n} memories`;
+          ? (n ? tallied(n) : FRESH[id] ? 'Just been' : 'Been there')
+          : tallied(n);
       }
       paint();
     };
@@ -2925,7 +2992,9 @@
 
     panel.addEventListener('click', e => {
       const card = e.target.closest('[data-open]');
-      if (card) { repaint(() => { open = +card.dataset.open; }); return; }
+      if (card) { repaint(() => { openAt(+card.dataset.open, +card.dataset.nth); }); return; }
+      const again = e.target.closest('[data-visit]');
+      if (again) { if (+again.dataset.visit !== visit) showVisit(+again.dataset.visit); return; }
       if (e.target.closest('[data-roll]')) { rollTo(); return; }
       if (e.target.closest('[data-next]')) { pullAnother(); return; }
       if (e.target.closest('[data-more]')) {

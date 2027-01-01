@@ -4742,6 +4742,37 @@ body[data-page="home"] { overflow-x: hidden; overflow-x: clip; }
   color: var(--ink-3); cursor: pointer;
 }
 @media (hover: hover) { .mem__back:hover { color: var(--ink); } }
+/* The way back, and a button for each visit to a place they have been to more
+   than once. One line of them however many there are (Cincinnati has
+   thirteen): it swipes, and fades at the edges where there is more. */
+.mem__top { display: flex; align-items: center; justify-content: space-between; gap: .5rem 1rem; min-width: 0; }
+.mem__top .mem__back { flex: none; }
+.mem__visits {
+  /* close set beside the way back, so the next one along shows at the edge */
+  display: flex; gap: .25rem;
+  min-width: 0;
+  padding: .25rem 1rem;
+  overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 1rem, #000 calc(100% - 1rem), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 1rem, #000 calc(100% - 1rem), transparent);
+}
+.mem__visits::-webkit-scrollbar { display: none; }
+.mem__visit {
+  flex: none;
+  min-height: 2rem;
+  padding: 0 .5rem;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: none;
+  color: var(--ink-2);
+  font: inherit; font-size: .76rem; font-weight: 500; white-space: nowrap; font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color .25s var(--ease), border-color .25s var(--ease);
+}
+@media (hover: hover) { .mem__visit:hover { border-color: var(--ink); color: var(--ink); } }
+.mem__visit:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.mem__visit.is-on { border-color: var(--deep); background: var(--deep); color: var(--deep-ink); }
+[data-theme="dusk"] .mem__visit.is-on { border-color: var(--gold); background: var(--gold); color: #14110D; }
 .mem__lead {
   position: relative;
   aspect-ratio: 3 / 2;
@@ -4860,6 +4891,11 @@ body[data-page="home"] { overflow-x: hidden; overflow-x: clip; }
      at the foot of home does on a phone. */
   .mem__open { text-align: center; }
   .mem__back, .mem__shots { justify-self: center; }
+  /* stacked and centred; centred only while they fit, or the first would be
+     out of reach off the left edge */
+  .mem__top { flex-direction: column; justify-content: center; }
+  .mem__visits { gap: .5rem; max-width: 100%; box-sizing: border-box; justify-content: safe center; }
+  .mem__visit { min-height: 2.5rem; padding: 0 1rem; }
   .mem__head { justify-items: center; }
   .mem__place { text-wrap: balance; }
   .mem__text { text-wrap: pretty; }
@@ -5342,18 +5378,23 @@ body[data-page="home"] { overflow-x: hidden; overflow-x: clip; }
   .mem__open {
     padding: .75rem .75rem 1rem;
     gap: .5rem;
-    --leadw: min(calc(100cqw - 1.5rem - 4px - var(--thumb) - 1rem - 2px), calc((var(--memscreen) - 4.6rem) * 4 / 3));
+    --leadw: min(calc(100cqw - 1.5rem - 4px - var(--thumb) - 1rem - 2px), calc((var(--memscreen) - 4.6rem - var(--visitrow, 0rem)) * 4 / 3));
     --leadh: calc(var(--leadw) * 3 / 4);
-    --thumb: max(2.25rem, min(3rem, calc((var(--memscreen) - 4.6rem) * 3 / 4 * .9 / var(--n, 4))));
+    --thumb: max(2.25rem, min(3rem, calc((var(--memscreen) - 4.6rem - var(--visitrow, 0rem)) * 3 / 4 * .9 / var(--n, 4))));
     /* the thumbnails' column carries the gap to the photograph (.65rem) */
     grid-template-columns: minmax(0, 1fr) var(--leadw) calc(var(--thumb) + .5rem + 2px + .5rem) minmax(0, 1fr);
     column-gap: 0;
   }
+  /* on a phone's side there is one line to spare, not two: the way back and
+     the visits share it, and the photograph gives up what it takes */
+  .mem__top { flex-direction: row; justify-content: space-between; }
+  .mem__visit { min-height: 2rem; padding: 0 .75rem; }
+  .mem__open:has(.mem__visits) { --visitrow: 1.5rem; }
   .mem__open > :not(.mem__lead, .mem__shots) { grid-column: 1 / -1; }
   .mem__open:not(:has(> .mem__shots)) > .mem__lead { grid-column: 1 / -1; }
   .mem__open > .mem__lead { grid-row: 2; grid-column: 2; aspect-ratio: auto; width: var(--leadw); height: var(--leadh); }
   .mem__open:not(:has(> .mem__shots)) > .mem__lead {
-    --leadw: min(calc(100cqw - 1.5rem - 4px), calc((var(--memscreen) - 4.6rem) * 4 / 3));
+    --leadw: min(calc(100cqw - 1.5rem - 4px), calc((var(--memscreen) - 4.6rem - var(--visitrow, 0rem)) * 4 / 3));
     justify-self: center;
   }
   .mem__open > .mem__shots {
